@@ -84,7 +84,7 @@ class HorizonteNode(models.Model):
     )
     cycle_id = fields.Many2one(
         comodel_name="horizonte.cycle",
-        string="Ciclo Semestral",
+        string="Ciclo Trimestral",
         ondelete="set null",
         tracking=True,
     )
@@ -235,17 +235,19 @@ class HorizonteNode(models.Model):
         for rec in self:
             rec.child_count = len(rec.child_ids)
 
-    @api.depends("node_type", "is_at_risk")
+    @api.depends("node_type", "status")
     def _compute_hierarchy_color(self):
         for rec in self:
-            if rec.is_at_risk:
-                rec.hierarchy_color = 1  # Vermelho/Rosa (Odoo danger)
+            if rec.node_type == "kpi":
+                rec.hierarchy_color = 10  # Verde (KPI)
+            elif rec.status == "off_track":
+                rec.hierarchy_color = 1  # Vermelho (Fora do Ritmo)
+            elif rec.status == "at_risk":
+                rec.hierarchy_color = 2  # Laranja (Em Risco)
             elif rec.node_type == "objective":
-                rec.hierarchy_color = 4  # Azul (Odoo primary)
-            elif rec.node_type == "key_result":
-                rec.hierarchy_color = 2  # Laranja (Odoo warning/accent)
+                rec.hierarchy_color = 4  # Azul (Objetivo)
             else:
-                rec.hierarchy_color = 10  # Verde (Odoo success)
+                rec.hierarchy_color = 3  # Amarelo/Âmbar (KR)
 
     @api.depends("cycle_id", "parent_id.cycle_id", "parent_id.effective_cycle_id")
     def _compute_effective_cycle(self):

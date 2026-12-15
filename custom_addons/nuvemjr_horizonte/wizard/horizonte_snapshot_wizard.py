@@ -153,7 +153,7 @@ class HorizonteSnapshotWizard(models.TransientModel):
     # ── Exportação ──────────────────────────────────────────────────────
     def action_export_snapshot(self):
         self.ensure_one()
-        cycles = self.env["horizonte.cycle"].search([], order="year asc, semester asc")
+        cycles = self.env["horizonte.cycle"].search([], order="year asc, quarter asc")
         eras = self.env["horizonte.era"].search([], order="start_year asc")
         values = self.env["horizonte.value"].search([], order="sequence asc, id asc")
         nodes = self.env["horizonte.node"].search([], order="sequence asc, id asc")
@@ -218,7 +218,7 @@ class HorizonteSnapshotWizard(models.TransientModel):
                     "id": cid,
                     "code": c.code,
                     "year": c.year,
-                    "semester": int(c.semester),
+                    "quarter": int(c.quarter),
                     "start_date": fields.Date.to_string(c.start_date),
                     "end_date": fields.Date.to_string(c.end_date),
                     "created_at": fields.Datetime.to_string(c.create_date).replace(" ", "T") + "Z",
@@ -420,7 +420,7 @@ class HorizonteSnapshotWizard(models.TransientModel):
 
         lines = [
             f"Arquivo: {self.json_filename or 'snapshot.json'} (versão {data.get('version', '?')})",
-            f"• Ciclos Semestrais: {len(data.get('cycles') or [])}",
+            f"• Ciclos Trimestrais: {len(data.get('cycles') or [])}",
             f"• Eras / Missões: {len(missions)}",
             f"• Valores Fundamentais: {len(values)}",
             f"• Objetivos Anuais: {len(objectives)}",
@@ -465,18 +465,39 @@ class HorizonteSnapshotWizard(models.TransientModel):
             Value.search([]).unlink()
             Era.search([]).unlink()
 
-        # 1. Ciclos
+        # 1. Ciclos (suporta `quarter` 1-4 e fallback legado `semester` 1->Q1, 2->Q3)
         cycle_map = {}
         for c_data in data.get("cycles") or []:
             cid = c_data.get("id")
             code = c_data.get("code")
+            raw_quarter = c_data.get("quarter")
+            if raw_quarter in (1, 2, 3, 4, "1", "2", "3", "4"):
+                quarter_val = str(raw_quarter)
+            else:
+                # Fallback para backups legados do Portal Horizonte com `semester` (1->Q1, 2->Q3)
+                legacy_sem = str(c_data.get("semester") or "1")
+                quarter_val = "3" if legacy_sem == "2" else "1"
+                if code and code.endswith("-S1"):
+                    code = f"{code[:-3]}-Q1"
+                elif code and code.endswith("-S2"):
+                    code = f"{code[:-3]}-Q3"
+
             existing = Cycle.search(
-                ["|", ("external_uid", "=", cid), ("code", "=", code)], limit=1
+                [
+                    "|",
+                    ("external_uid", "=", cid),
+                    "|",
+                    ("code", "=", code),
+                    "&",
+                    ("year", "=", int(c_data["year"])),
+                    ("quarter", "=", quarter_val),
+                ],
+                limit=1,
             )
             vals = {
                 "code": code,
                 "year": int(c_data["year"]),
-                "semester": str(c_data["semester"]),
+                "quarter": quarter_val,
                 "start_date": c_data["start_date"],
                 "end_date": c_data["end_date"],
                 "external_uid": cid,

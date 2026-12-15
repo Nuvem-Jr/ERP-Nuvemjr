@@ -9,7 +9,7 @@
 
     <!-- Menu Raiz -->
     <menuitem id="menu_horizonte_root"
-              name="Planejamento Estratégico"
+              name="Plan. Estratégico"
               sequence="55"
               web_icon="nuvemjr_horizonte,static/description/icon.png"
               groups="nuvemjr_horizonte.group_horizonte_viewer"/>
@@ -61,7 +61,7 @@
               groups="nuvemjr_horizonte.group_horizonte_viewer"/>
 
     <menuitem id="menu_horizonte_cycles"
-              name="Ciclos Semestrais"
+              name="Ciclos Trimestrais"
               parent="menu_horizonte_config"
               action="action_horizonte_cycle"
               sequence="10"

@@ -87,7 +87,7 @@ class TestHorizonte(TransactionCase):
             }
         )
 
-        cls.cycle_s2 = cls.env.ref("nuvemjr_horizonte.cycle_2026_s2")
+        cls.cycle_q4 = cls.env.ref("nuvemjr_horizonte.cycle_2026_q4")
 
     def test_01_kpi_and_weighted_rollup_progress(self):
         obj = self.Node.create(
@@ -163,16 +163,16 @@ class TestHorizonte(TransactionCase):
         kr = self.Node.create(
             {
                 "node_type": "key_result",
-                "name": "KR S2",
+                "name": "KR Q4",
                 "parent_id": obj.id,
-                "cycle_id": self.cycle_s2.id,
+                "cycle_id": self.cycle_q4.id,
                 "manual_progress": 10.0,
                 "status": "on_track",
             }
         )
-        oct_18 = date(2026, 10, 18)
-        obj_pace, obj_risk = obj._evaluate_pace_and_risk_for_date(oct_18)
-        kr_pace, kr_risk = kr._evaluate_pace_and_risk_for_date(oct_18)
+        dec_01 = date(2026, 12, 1)
+        obj_pace, obj_risk = obj._evaluate_pace_and_risk_for_date(dec_01)
+        kr_pace, kr_risk = kr._evaluate_pace_and_risk_for_date(dec_01)
 
         self.assertGreater(obj_pace, 75.0)
         self.assertTrue(obj_risk)
@@ -180,11 +180,11 @@ class TestHorizonte(TransactionCase):
         self.assertTrue(kr_risk)
 
         kr.status = "done"
-        _, kr_risk_done = kr._evaluate_pace_and_risk_for_date(oct_18)
+        _, kr_risk_done = kr._evaluate_pace_and_risk_for_date(dec_01)
         self.assertFalse(kr_risk_done)
 
         kr.write({"status": "at_risk", "manual_progress": 95.0})
-        _, kr_risk_manual = kr._evaluate_pace_and_risk_for_date(oct_18)
+        _, kr_risk_manual = kr._evaluate_pace_and_risk_for_date(dec_01)
         self.assertTrue(kr_risk_manual)
 
     def test_03_hierarchy_and_era_constraints(self):
@@ -306,6 +306,7 @@ class TestHorizonte(TransactionCase):
         exported = json.loads(raw_export.decode("utf-8"))
         self.assertEqual(exported["version"], 4)
         self.assertGreaterEqual(len(exported["nodes"]), 74)
+        self.assertTrue(all("quarter" in c for c in exported["cycles"]))
 
     def test_07_rbac_matrix(self):
         obj = self.Node.with_user(self.user_admin).create(

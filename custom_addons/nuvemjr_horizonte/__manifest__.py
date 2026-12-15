@@ -1,10 +1,10 @@
 {
-    "name": "Planejamento Estratégico",
+    "name": "Plan. Estratégico",
     "summary": (
         "Plataforma nativa Odoo para planejamento estratégico, identidade organizacional "
         "(Eras, Missão e Valores), OKRs em cascata e KPIs com check-ins diretos."
     ),
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.2.0",
     "category": "Productivity/Strategy",
     "author": "Nuvem Jr.",
     "license": "LGPL-3",

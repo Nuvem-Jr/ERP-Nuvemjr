@@ -2,7 +2,12 @@
 <templates xml:space="preserve">
     <t t-name="nuvemjr_horizonte.DashboardHierarchyRenderer" t-inherit="web_hierarchy.HierarchyRenderer" t-inherit-mode="primary">
         <xpath expr="//div[hasclass('o_hierarchy_renderer')]" position="attributes">
-            <attribute name="class" add="flex-column align-items-center" separator=" "/>
+            <attribute name="class" remove="justify-content-center" separator=" "/>
+            <attribute name="class" add="flex-column align-items-center justify-content-start h-100 overflow-hidden" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_hierarchy_container')]" position="attributes">
+            <attribute name="class" remove="h-100" separator=" "/>
+            <attribute name="class" add="flex-grow-1 overflow-auto" separator=" "/>
         </xpath>
         <xpath expr="//div[hasclass('o_hierarchy_container')]" position="before">
             <HorizonteDashboard/>

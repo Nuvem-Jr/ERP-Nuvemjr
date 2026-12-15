@@ -118,3 +118,15 @@
         }
     }
 }
+
+.o_hierarchy_renderer:has(> .o_horizonte_dashboard) {
+    > .o_horizonte_dashboard {
+        flex: 0 0 auto;
+    }
+
+    > .o_hierarchy_container {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+    }
+}

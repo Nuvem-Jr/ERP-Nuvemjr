@@ -19,7 +19,7 @@
                             class="btn-secondary"
                             invisible="node_type != 'kpi' or auto_metric == 'manual' or not id"
                             groups="nuvemjr_horizonte.group_horizonte_admin"/>
-                    <field name="status" widget="statusbar" options="{'clickable': '1'}"/>
+                    <field name="status" widget="statusbar" options="{'clickable': '1'}" invisible="node_type == 'kpi'"/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
@@ -39,7 +39,9 @@
                             <field name="checkin_count" widget="statinfo" string="Check-ins"/>
                         </button>
                     </div>
-                    <widget name="web_ribbon" title="Em Risco" bg_color="text-bg-danger" invisible="not is_at_risk"/>
+                    <widget name="web_ribbon" title="Fora do Ritmo" bg_color="text-bg-danger" invisible="node_type == 'kpi' or status != 'off_track'"/>
+                    <widget name="web_ribbon" title="Em Risco" bg_color="text-bg-warning" invisible="node_type == 'kpi' or status != 'at_risk'"/>
+                    <widget name="web_ribbon" title="Concluído" bg_color="text-bg-success" invisible="node_type == 'kpi' or status != 'done'"/>
                     <field name="child_count" invisible="1"/>
                     <field name="is_at_risk" invisible="1"/>
                     <div class="oe_title">
@@ -61,6 +63,7 @@
                         </group>
                         <group>
                             <field name="progress" widget="progressbar"/>
+                            <field name="expected_pace" widget="progressbar" invisible="node_type == 'kpi' or expected_pace == 0"/>
                             <field name="manual_progress" invisible="node_type == 'kpi' or child_count > 0"/>
                             <field name="department_ids" widget="many2many_tags"/>
                             <field name="is_transversal"/>
@@ -93,7 +96,7 @@
                                     <field name="effective_cycle_id" string="Ciclo"/>
                                     <field name="department_ids" widget="many2many_tags"/>
                                     <field name="progress" widget="progressbar"/>
-                                    <field name="status" widget="badge"/>
+                                    <field name="status" widget="badge" invisible="node_type == 'kpi'"/>
                                 </list>
                             </field>
                         </page>
@@ -136,6 +139,7 @@
                 <field name="node_type"/>
                 <field name="hierarchy_color"/>
                 <field name="progress"/>
+                <field name="status"/>
                 <field name="is_at_risk"/>
                 <field name="effective_cycle_id"/>
                 <field name="year"/>
@@ -161,7 +165,13 @@
                                 <div class="hz_hierarchy_title min-w-0 flex-grow-1" t-att-data-tooltip="record.name.value">
                                     <field name="name" class="fw-bold"/>
                                 </div>
-                                <span t-if="record.is_at_risk.raw_value" class="badge text-bg-danger flex-shrink-0">Risco</span>
+                                <field t-if="record.node_type.raw_value !== 'kpi'"
+                                       name="status" widget="badge" class="flex-shrink-0"
+                                       decoration-success="status == 'done'"
+                                       decoration-info="status == 'on_track'"
+                                       decoration-warning="status == 'at_risk'"
+                                       decoration-danger="status == 'off_track'"
+                                       decoration-muted="status == 'not_started'"/>
                             </div>
                             <div class="hz_hierarchy_progress flex-shrink-0">
                                 <field name="progress" widget="progressbar"/>
@@ -187,8 +197,9 @@
         <field name="arch" type="xml">
             <list string="OKRs &amp; KPIs"
                   js_class="horizonte_dashboard_list"
-                  decoration-danger="is_at_risk and status != 'done'"
-                  decoration-success="status == 'done'">
+                  decoration-danger="node_type != 'kpi' and status == 'off_track'"
+                  decoration-warning="node_type != 'kpi' and status == 'at_risk'"
+                  decoration-success="node_type != 'kpi' and status == 'done'">
                 <field name="node_type" widget="badge"/>
                 <field name="name" class="fw-bold"/>
                 <field name="parent_id" optional="show"/>
@@ -197,11 +208,14 @@
                 <field name="department_ids" widget="many2many_tags"/>
                 <field name="assignee_ids" widget="many2many_avatar_user" optional="show"/>
                 <field name="progress" widget="progressbar"/>
+                <field name="expected_pace" widget="progressbar" string="Ritmo Esperado" optional="hide"/>
                 <field name="status" widget="badge"
+                       invisible="node_type == 'kpi'"
                        decoration-success="status == 'done'"
                        decoration-info="status == 'on_track'"
                        decoration-warning="status == 'at_risk'"
-                       decoration-danger="status == 'off_track'"/>
+                       decoration-danger="status == 'off_track'"
+                       decoration-muted="status == 'not_started'"/>
                 <field name="is_at_risk" widget="boolean" string="Em Risco"/>
             </list>
         </field>
@@ -217,12 +231,19 @@
                     class="o_kanban_small_column">
                 <field name="node_type"/>
                 <field name="progress"/>
+                <field name="status"/>
                 <field name="is_at_risk"/>
                 <templates>
                     <t t-name="card">
                         <div class="d-flex justify-content-between align-items-center mb-1">
                             <field name="node_type" widget="badge"/>
-                            <span t-if="record.is_at_risk.raw_value" class="badge text-bg-danger">Em Risco</span>
+                            <field t-if="record.node_type.raw_value !== 'kpi'"
+                                   name="status" widget="badge"
+                                   decoration-success="status == 'done'"
+                                   decoration-info="status == 'on_track'"
+                                   decoration-warning="status == 'at_risk'"
+                                   decoration-danger="status == 'off_track'"
+                                   decoration-muted="status == 'not_started'"/>
                         </div>
                         <field name="name" class="fw-bold d-block mb-1"/>
                         <field name="effective_cycle_id" class="small text-muted d-block mb-2"/>

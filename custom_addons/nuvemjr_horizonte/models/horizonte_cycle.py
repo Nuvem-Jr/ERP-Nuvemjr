@@ -3,14 +3,19 @@ from odoo import api, fields, models
 
 class HorizonteCycle(models.Model):
     _name = "horizonte.cycle"
-    _description = "Ciclo Semestral de Planejamento Estratégico"
-    _order = "year desc, semester desc"
+    _description = "Ciclo Trimestral de Planejamento Estratégico"
+    _order = "year desc, quarter desc"
 
-    code = fields.Char(string="Código", required=True, index=True, help="Ex.: 2026-S1")
+    code = fields.Char(string="Código", required=True, index=True, help="Ex.: 2026-Q1")
     year = fields.Integer(string="Ano", required=True)
-    semester = fields.Selection(
-        selection=[("1", "1º Semestre (S1)"), ("2", "2º Semestre (S2)")],
-        string="Semestre",
+    quarter = fields.Selection(
+        selection=[
+            ("1", "1º Trimestre (Q1)"),
+            ("2", "2º Trimestre (Q2)"),
+            ("3", "3º Trimestre (Q3)"),
+            ("4", "4º Trimestre (Q4)"),
+        ],
+        string="Trimestre",
         required=True,
         default="1",
     )
@@ -39,21 +44,21 @@ class HorizonteCycle(models.Model):
 
     _code_unique = models.Constraint(
         "UNIQUE(code)",
-        "O código do ciclo semestral deve ser único.",
+        "O código do ciclo trimestral deve ser único.",
     )
-    _year_semester_unique = models.Constraint(
-        "UNIQUE(year, semester)",
-        "Já existe um ciclo cadastrado para este ano e semestre.",
+    _year_quarter_unique = models.Constraint(
+        "UNIQUE(year, quarter)",
+        "Já existe um ciclo cadastrado para este ano e trimestre.",
     )
     _date_order_check = models.Constraint(
         "CHECK(end_date > start_date)",
         "A data de término do ciclo deve ser posterior à data de início.",
     )
 
-    @api.depends("code")
+    @api.depends("code", "year", "quarter")
     def _compute_display_name(self):
         for rec in self:
-            rec.display_name = rec.code or f"{rec.year}-S{rec.semester}"
+            rec.display_name = rec.code or f"{rec.year}-Q{rec.quarter}"
 
     def get_elapsed_pct(self, ref_date=None):
         """Retorna o percentual de tempo decorrido (0.0 a 100.0) no ciclo."""
