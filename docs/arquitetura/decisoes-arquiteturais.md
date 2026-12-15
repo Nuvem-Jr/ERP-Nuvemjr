@@ -40,3 +40,12 @@ Registramos aqui as decisões técnicas e de governança mais relevantes do **ER
 - **Contexto:** Se a documentação estivesse hospedada dentro da mesma VPS do Odoo, qualquer queda do servidor, erro de proxy ou manutenção de emergência deixaria a Direx sem acesso justamente aos guias de contingência (*O que fazer se o ERP cair*, inventário do cofre e fluxo de chamados).
 - **Decisão:** Publicar a documentação estática com **MkDocs Material** no **Cloudflare Pages** a partir da branch `main` do repositório, protegida por **Cloudflare Access**.
 - **Consequências:** O portal permanece disponível e independente da saúde da VPS, com deploy automático a cada commit na `main` e sem custo adicional de servidor. Exige apenas manter o controle de e-mails autorizados no Cloudflare Access.
+
+---
+
+## ADR-004: Armazenamento nativo de anexos no `filestore` do Odoo (descarte do `nuvemjr_gdrive_documents`)
+
+- **Status:** Aceita
+- **Contexto:** A VPS de produção contará com 40 GB de armazenamento interno, enquanto a base atual do ERP é enxuta (~13 MB de banco PostgreSQL e ~4,16 MB de anexos históricos extraídos do Odoo Online). Manter um módulo customizado (`nuvemjr_gdrive_documents`) com API do Google Drive e Service Account adicionaria complexidade de desenvolvimento e manutenção entre gestões sem necessidade real de espaço.
+- **Decisão:** Armazenar os anexos operacionais (NFs, contratos, boletos, comprovantes e propostas) diretamente no `filestore` nativo do Odoo (`ir.attachment`), manter arquivos pesados de mídia e Social Media fora do ERP (apenas linkados por URL nas tarefas/projetos) e utilizar o Google Shared Drive exclusivamente para backups diários *off-site*.
+- **Consequências:** Elimina o desenvolvimento e a sustentação de um addon dedicado para documentos na API do Drive, reduzindo a superfície de bugs entre gestões. Exige manter retenção local curta de backups na VPS (ex.: 5 a 7 dias, preservando os 30 dias no Google Shared Drive) para evitar esgotamento dos 40 GB com cópias redundantes do `filestore`.
