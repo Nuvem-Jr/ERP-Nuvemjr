@@ -49,6 +49,7 @@ nav:
       - Chamados e Governança: diretoria/chamados-e-governanca.md
       - Guias Operacionais por Diretoria: diretoria/guias-operacionais.md
   - Arquitetura:
+      - Entendendo o Odoo & OCA: arquitetura/entendendo-odoo.md
       - Visão Geral: arquitetura/visao-geral.md
       - Estrutura do Repositório: arquitetura/estrutura-repositorio.md
       - Dependências OCA & MuK: arquitetura/dependencias-oca.md
