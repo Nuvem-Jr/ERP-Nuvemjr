@@ -3,14 +3,23 @@ site_name: ERP Nuvem Jr. — Documentação
 theme:
   name: material
   language: pt-BR
+  logo: assets/symbol_white.png
+  favicon: assets/favicon.png
+  font:
+    text: Poppins
+    code: JetBrains Mono
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Mudar para modo escuro
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Mudar para modo claro
@@ -21,6 +30,9 @@ theme:
     - search.suggest
     - search.highlight
     - content.code.copy
+
+extra_css:
+  - stylesheets/extra.css
 
 plugins:
   - search

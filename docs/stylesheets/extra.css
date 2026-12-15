@@ -1,0 +1,185 @@
+/* ==========================================================================
+   Identidade Visual Nuvem Jr. (UFSM) — MkDocs Material
+   Tokens: #FFFFFF | #3080F9 | #4172BC | #000000 | #F52A95 | #FFE327
+   Tipografia: Sora (Headings) + Poppins (Corpo / UI)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700&display=swap');
+
+:root {
+  --nuvem-white: #FFFFFF;
+  --nuvem-blue: #3080F9;
+  --nuvem-blue-dark: #4172BC;
+  --nuvem-blue-light: #60A5FA;
+  --nuvem-black: #000000;
+  --nuvem-pink: #F52A95;
+  --nuvem-pink-light: #F472B6;
+  --nuvem-yellow: #FFE327;
+  --nuvem-gradient: linear-gradient(90deg, #3080F9 0%, #F52A95 62%, #FFE327 100%);
+}
+
+/* Tipografia de títulos (Sora) alinhada ao ERP */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-header__title,
+.md-tabs__link {
+  font-family: 'Sora', 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Modo Claro (Default)
+   -------------------------------------------------------------------------- */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #3080F9;
+  --md-primary-fg-color--light: #60A5FA;
+  --md-primary-fg-color--dark: #4172BC;
+  --md-primary-bg-color: #FFFFFF;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.78);
+
+  --md-accent-fg-color: #F52A95;
+  --md-accent-fg-color--transparent: rgba(245, 42, 149, 0.12);
+  --md-accent-bg-color: #FFFFFF;
+
+  --md-typeset-a-color: #3080F9;
+  --md-footer-bg-color: #000000;
+  --md-footer-bg-color--dark: #000000;
+}
+
+/* --------------------------------------------------------------------------
+   Modo Escuro (Slate — Tokens Dark Mode do ERP Nuvem Jr.)
+   -------------------------------------------------------------------------- */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #3080F9;
+  --md-primary-fg-color--light: #60A5FA;
+  --md-primary-fg-color--dark: #4172BC;
+  --md-primary-bg-color: #FFFFFF;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.78);
+
+  --md-accent-fg-color: #F472B6;
+  --md-accent-fg-color--transparent: rgba(245, 42, 149, 0.16);
+
+  --md-default-bg-color: #121316;
+  --md-default-bg-color--light: rgba(18, 19, 22, 0.85);
+  --md-default-bg-color--lighter: rgba(18, 19, 22, 0.54);
+  --md-default-bg-color--lightest: rgba(18, 19, 22, 0.07);
+
+  --md-default-fg-color: #F4F4F5;
+  --md-default-fg-color--light: #A1A1AA;
+  --md-default-fg-color--lighter: #6B7280;
+  --md-default-fg-color--lightest: #2A2D36;
+
+  --md-code-bg-color: #181A20;
+  --md-code-fg-color: #F4F4F5;
+  --md-typeset-a-color: #60A5FA;
+  --md-typeset-table-color: #2A2D36;
+  --md-typeset-table-color--light: rgba(42, 45, 54, 0.5);
+
+  --md-footer-bg-color: #000000;
+  --md-footer-bg-color--dark: #000000;
+}
+
+/* --------------------------------------------------------------------------
+   Navbar e Barra de Abas (Preto Profundo #000000 + Linha Tri-Color)
+   -------------------------------------------------------------------------- */
+.md-header,
+.md-tabs {
+  background-color: var(--nuvem-black);
+  color: var(--nuvem-white);
+}
+
+.md-tabs {
+  position: relative;
+  border-bottom: none;
+}
+
+.md-tabs::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--nuvem-gradient);
+  pointer-events: none;
+}
+
+/* Em telas menores (onde .md-tabs fica oculto), aplica a linha no próprio header */
+@media screen and (max-width: 76.1875em) {
+  .md-header {
+    position: sticky;
+  }
+
+  .md-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--nuvem-gradient);
+    pointer-events: none;
+  }
+}
+
+/* Hover amarelo e aba ativa azul na barra superior */
+.md-tabs__link {
+  opacity: 0.82;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.md-tabs__link:hover,
+.md-tabs__link:focus {
+  color: var(--nuvem-yellow);
+  opacity: 1;
+}
+
+.md-tabs__item--active .md-tabs__link {
+  color: var(--nuvem-white);
+  opacity: 1;
+  font-weight: 700;
+}
+
+.md-header__button:hover {
+  color: var(--nuvem-yellow);
+  opacity: 1;
+}
+
+/* Logo no header */
+.md-header__button.md-logo img {
+  height: 1.5rem;
+  width: auto;
+}
+
+/* Campo de busca sobre header preto */
+.md-search__form {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+}
+
+.md-search__form:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Navegação lateral ativa */
+.md-nav__link--active {
+  font-weight: 600;
+}
+
+/* Links no texto com hover rosa Nuvem */
+.md-typeset a:hover {
+  color: var(--md-accent-fg-color);
+}
+
+/* Rodapé com detalhe sutil superior */
+.md-footer {
+  border-top: 2px solid transparent;
+  border-image: var(--nuvem-gradient) 1;
+}
