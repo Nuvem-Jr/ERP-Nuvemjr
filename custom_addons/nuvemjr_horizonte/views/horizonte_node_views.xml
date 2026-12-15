@@ -352,6 +352,7 @@
     <!-- Window Actions -->
     <record id="action_horizonte_all_nodes" model="ir.actions.act_window">
         <field name="name">OKRs</field>
+        <field name="path">okrs</field>
         <field name="res_model">horizonte.node</field>
         <field name="view_mode">hierarchy,kanban,list,form</field>
         <field name="search_view_id" ref="view_horizonte_node_search"/>
@@ -359,6 +360,7 @@
 
     <record id="action_horizonte_checkin_queue" model="ir.actions.act_window">
         <field name="name">Check-ins (KPIs)</field>
+        <field name="path">okr-checkins</field>
         <field name="res_model">horizonte.node</field>
         <field name="view_mode">list,form</field>
         <field name="domain">[('node_type', '=', 'kpi')]</field>
@@ -372,6 +374,7 @@
 
     <record id="action_horizonte_analytics" model="ir.actions.act_window">
         <field name="name">Análise Estratégica</field>
+        <field name="path">okr-analytics</field>
         <field name="res_model">horizonte.node</field>
         <field name="view_mode">graph,pivot,list,form</field>
         <field name="search_view_id" ref="view_horizonte_node_search"/>

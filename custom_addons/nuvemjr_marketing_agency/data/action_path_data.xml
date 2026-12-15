@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Padronização de URLs amigáveis (field path) em inglês para módulos OCA e nativos -->
+
+    <!-- Subscriptions (subscription_oca) -->
+    <record id="subscription_oca.sale_subscription_action" model="ir.actions.act_window">
+        <field name="path">subscriptions</field>
+    </record>
+    <record id="subscription_oca.sale_subscription_template_act_window" model="ir.actions.act_window">
+        <field name="path">subscription-templates</field>
+    </record>
+    <record id="subscription_oca.subscription_product_template_action" model="ir.actions.act_window">
+        <field name="path">subscription-products</field>
+    </record>
+    <record id="subscription_oca.subscription_stage_action" model="ir.actions.act_window">
+        <field name="path">subscription-stages</field>
+    </record>
+    <record id="subscription_oca.subscription_tag_action" model="ir.actions.act_window">
+        <field name="path">subscription-tags</field>
+    </record>
+    <record id="subscription_oca.subscription_close_reason_action" model="ir.actions.act_window">
+        <field name="path">subscription-close-reasons</field>
+    </record>
+
+    <!-- Appraisals (hr_appraisal_oca) -->
+    <record id="hr_appraisal_oca.hr_appraisal_action_form" model="ir.actions.act_window">
+        <field name="path">appraisals</field>
+    </record>
+    <record id="hr_appraisal_oca.hr_appraisal_template_action_form" model="ir.actions.act_window">
+        <field name="path">appraisal-templates</field>
+    </record>
+    <record id="hr_appraisal_oca.hr_appraisal_tag_action_form" model="ir.actions.act_window">
+        <field name="path">appraisal-tags</field>
+    </record>
+    <record id="hr_appraisal_oca.action_hr_appraisal_config_settings" model="ir.actions.act_window">
+        <field name="path">appraisal-settings</field>
+    </record>
+
+    <!-- Link Tracker & UTM -->
+    <record id="link_tracker.link_tracker_action" model="ir.actions.act_window">
+        <field name="path">link-tracker</field>
+    </record>
+    <record id="utm.utm_campaign_action" model="ir.actions.act_window">
+        <field name="path">utm-campaigns</field>
+    </record>
+    <record id="utm.utm_medium_action" model="ir.actions.act_window">
+        <field name="path">utm-mediums</field>
+    </record>
+    <record id="utm.utm_source_action" model="ir.actions.act_window">
+        <field name="path">utm-sources</field>
+    </record>
+    <record id="utm.action_view_utm_stage" model="ir.actions.act_window">
+        <field name="path">utm-stages</field>
+    </record>
+    <record id="utm.action_view_utm_tag" model="ir.actions.act_window">
+        <field name="path">utm-tags</field>
+    </record>
+
+    <!-- Social Media (social_media_base) -->
+    <record id="social_media_base.social_statistics_dashboard_action" model="ir.actions.client">
+        <field name="path">social-statistics-dashboard</field>
+    </record>
+
+    <!-- Accounting & Date Range OCA -->
+    <record id="account_reconcile_oca.account_account_reconcile_act_window" model="ir.actions.act_window">
+        <field name="path">reconcile</field>
+    </record>
+    <record id="account_statement_import_sheet_file.action_statement_import_sheet_report_mappings" model="ir.actions.act_window">
+        <field name="path">statement-sheet-mappings</field>
+    </record>
+    <record id="date_range.date_range_action" model="ir.actions.act_window">
+        <field name="path">date-ranges</field>
+    </record>
+    <record id="date_range.date_range_type_action" model="ir.actions.act_window">
+        <field name="path">date-range-types</field>
+    </record>
+</odoo>

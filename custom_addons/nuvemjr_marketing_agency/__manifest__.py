@@ -64,6 +64,9 @@
         "account_statement_import_sheet_file",
         "account_statement_import_sheet_file_xlsx",
         "spreadsheet_dashboard_account",
+        "date_range",
+        "link_tracker",
+        "utm",
     ],
     "data": [
         "security/nuvemjr_security.xml",
@@ -73,6 +76,7 @@
         "data/hr_department_data.xml",
         "data/user_role_data.xml",
         "data/security_menu_data.xml",
+        "data/action_path_data.xml",
         "data/analytic_data.xml",
         "data/crm_data.xml",
         "data/project_data.xml",

@@ -100,6 +100,7 @@
 
     <record id="action_horizonte_era" model="ir.actions.act_window">
         <field name="name">Eras &amp; Missão</field>
+        <field name="path">okr-eras</field>
         <field name="res_model">horizonte.era</field>
         <field name="view_mode">kanban,list,form</field>
     </record>
@@ -203,6 +204,7 @@
 
     <record id="action_horizonte_value" model="ir.actions.act_window">
         <field name="name">Valores Fundamentais</field>
+        <field name="path">okr-values</field>
         <field name="res_model">horizonte.value</field>
         <field name="view_mode">kanban,list,form</field>
     </record>

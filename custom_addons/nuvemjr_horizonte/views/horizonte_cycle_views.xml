@@ -59,6 +59,7 @@
 
     <record id="action_horizonte_cycle" model="ir.actions.act_window">
         <field name="name">Ciclos Trimestrais</field>
+        <field name="path">okr-cycles</field>
         <field name="res_model">horizonte.cycle</field>
         <field name="view_mode">list,form</field>
     </record>
