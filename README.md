@@ -5,6 +5,7 @@ Configuracao como codigo do ERP da **Nuvem Jr.** (Empresa Junior de Consultoria 
 ## Estrutura do Projeto
 
 - `custom_addons/nuvemjr_marketing_agency/` — Modulo principal de configuracao da Nuvem Jr. (diretorias, cargos, CRM, 7 templates de projeto, catalogo de servicos, templates de proposta, contratos recorrentes, DRE no MIS Builder e 1 fluxo `[Exemplo]`).
+- `custom_addons/nuvemjr_horizonte/` — Modulo de visao estrategica e hierarquia de metas (OKRs/iniciativas).
 - `vendor/` — Modulos externos para Odoo 20.0:
   - `muk_web/` (`muk-it/odoo-modules` @ `20.0`) -> `muk_web_theme`
   - `oca_server_ux/` (`OCA/server-ux` @ `20.0`) -> `date_range`
@@ -16,10 +17,37 @@ Configuracao como codigo do ERP da **Nuvem Jr.** (Empresa Junior de Consultoria 
   - `oca_hr/` (`OCA/hr` PR `#1636` @ `20.0-mig-hr_appraisal_oca`) -> `hr_appraisal_oca`
   - `oca_l10n_brazil/` (`OCA/l10n-brazil` @ `20.0` + PR `#5247`) -> `l10n_br_base`, `l10n_br_coa`, `l10n_br_crm`, `l10n_br_zip`
 - `odoo.conf` — Configuracao local com todos os `addons_path` para CLI (`odoo-bin`).
-- `scripts/install_nuvemjr.ps1` — Faz backup via `pg_dump` e instala/atualiza o modulo `nuvemjr_marketing_agency`.
-- `scripts/update_odoo_service_conf.ps1` — Atualiza o `odoo.conf` do servico Windows `odoo-server-20.0` (requer PowerShell como Administrador).
+- `scripts/*.sh` — Scripts Bash para operacao na VPS Ubuntu (`erp.vitorkunz.com.br`): `install_nuvemjr.sh`, `update_odoo_service_conf.sh` e `setup_cloudflare_tunnel.sh`.
+- `scripts/*.ps1` — Scripts PowerShell para operacao local no Windows (`erp1.vitorkunz.com.br`).
 
-## Ativando no Servico Windows (`http://localhost:8069`)
+## Operacao na VPS Ubuntu (`https://erp.vitorkunz.com.br`)
+
+### Atualizando o codigo e os modulos
+
+```bash
+git -C /opt/odoo/erp-nuvemjr pull --ff-only
+sudo /opt/odoo/erp-nuvemjr/scripts/install_nuvemjr.sh -u
+```
+
+### Atualizando `/etc/odoo.conf` e validando dependencias
+
+```bash
+sudo /opt/odoo/erp-nuvemjr/scripts/update_odoo_service_conf.sh
+```
+
+### Cloudflare Tunnel (VPS)
+
+```bash
+# Verificar status do cloudflared e do Odoo:
+/opt/odoo/erp-nuvemjr/scripts/setup_cloudflare_tunnel.sh --mode check
+
+# Configurar Named Tunnel como servico systemd:
+sudo /opt/odoo/erp-nuvemjr/scripts/setup_cloudflare_tunnel.sh --mode named --token "<TOKEN_CLOUDFLARE>" --install-service
+```
+
+## Operacao Local no Windows (`https://erp1.vitorkunz.com.br`)
+
+### Ativando no Servico Windows (`http://localhost:8069`)
 
 Abra o **PowerShell como Administrador** e execute:
 
@@ -28,46 +56,18 @@ Set-ExecutionPolicy -Scope Process Bypass -Force
 & "c:\Odoo ERP\scripts\update_odoo_service_conf.ps1"
 ```
 
-## Atualizando o Modulo Customizado
+### Atualizando o Modulo Customizado
 
 ```powershell
 & "c:\Odoo ERP\scripts\install_nuvemjr.ps1" -UpdateOnly
 ```
 
-## Fase 0 — Acesso Remoto (Cloudflare Tunnel) e Backups
-
-1. **Aplicar `proxy_mode = True` e `list_db = False` no serviço Windows** (PowerShell como Administrador):
+### Cloudflare Tunnel (Windows)
 
 ```powershell
-Set-ExecutionPolicy -Scope Process Bypass -Force
-& "c:\Odoo ERP\scripts\update_odoo_service_conf.ps1"
-```
+# Verificar infraestrutura:
+& "c:\Odoo ERP\scripts\setup_cloudflare_tunnel.ps1" -Mode Check
 
-2. **Instalar dependências Python e verificar infraestrutura** (PowerShell como Administrador para `-InstallPythonDeps`):
-
-```powershell
-& "c:\Odoo ERP\scripts\setup_cloudflare_tunnel.ps1" -Mode Check -InstallPythonDeps
-```
-
-3. **Expor o Odoo via Cloudflare Tunnel para os diretores**:
-
-```powershell
-# Teste rápido com URL temporária:
-& "c:\Odoo ERP\scripts\setup_cloudflare_tunnel.ps1" -Mode Quick
-
-# Produção com domínio fixo + Cloudflare Access (em PowerShell como Administrador para instalar como serviço):
+# Produção com domínio fixo (em PowerShell como Administrador para instalar como serviço):
 & "c:\Odoo ERP\scripts\setup_cloudflare_tunnel.ps1" -Mode Named -TunnelToken "<TOKEN_CLOUDFLARE>" -InstallService
-```
-
-4. **Backup diário do banco e filestore (local + Google Drive Shared Drive)**:
-
-```powershell
-# Backup local imediato:
-& "c:\Odoo ERP\scripts\backup_to_gdrive.ps1" -SkipDriveUpload
-
-# Backup + envio para Shared Drive (usando Service Account JSON):
-& "c:\Odoo ERP\scripts\backup_to_gdrive.ps1" -ServiceAccountJson "C:\caminho\sa.json" -DriveFolderId "<ID_DA_PASTA_DRIVE>"
-
-# Agendar backup diário às 03:00 (PowerShell como Administrador):
-& "c:\Odoo ERP\scripts\backup_to_gdrive.ps1" -RegisterScheduledTask -ServiceAccountJson "C:\caminho\sa.json" -DriveFolderId "<ID_DA_PASTA_DRIVE>"
 ```
