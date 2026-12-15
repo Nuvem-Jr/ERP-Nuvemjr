@@ -48,6 +48,10 @@ nav:
       - Transição Anual (Passagem de Bastão): diretoria/transicao-anual.md
       - Chamados e Governança: diretoria/chamados-e-governanca.md
       - Guias Operacionais por Diretoria: diretoria/guias-operacionais.md
+      - Primeiros Passos no Odoo: diretoria/primeiros-passos.md
+      - Guia — Comercial: diretoria/guia-comercial.md
+      - Guia — Projetos: diretoria/guia-projetos.md
+      - Guia — Gestão de Pessoas (GP): diretoria/guia-gestao-de-pessoas.md
   - Arquitetura:
       - Entendendo o Odoo & OCA: arquitetura/entendendo-odoo.md
       - Visão Geral: arquitetura/visao-geral.md

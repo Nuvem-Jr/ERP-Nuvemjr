@@ -1,62 +1,59 @@
-# Guias Operacionais por Diretoria
+# Guias operacionais por diretoria
 
-Esta página centraliza o índice dos futuros **playbooks operacionais** de cada diretoria da Nuvem Jr. no ERP. À medida que os processos forem validados com cada área, cada seção receberá o passo a passo ilustrado com capturas de tela.
+Aqui ficam os guias de uso de cada área da Nuvem Jr. no ERP. Os manuais de **Comercial**, **Projetos** e **Gestão de Pessoas (GP)** já estão prontos; os das outras frentes entram à medida que os fluxos forem fechados com as diretorias.
+
+!!! tip "Novo(a) no ERP?"
+    Se esta é a sua primeira vez abrindo o Odoo, leia primeiro [Primeiros passos no Odoo](primeiros-passos.md) para aprender login, busca, filtros, diferença entre **Registrar Nota** e **Enviar Mensagem** no Chatter e check-ins de OKRs.
 
 ---
 
 ## Presidência / Estratégia
 
-Fluxos principais esperados:
+Fluxos previstos para esta frente:
 
-- **Acompanhamento de Metas e OKRs:** cadastro do ciclo anual, atualização de resultados-chave e leitura de indicadores. <!-- TODO: adicionar passo a passo e prints -->
-- **Painel Executivo e Reuniões de Direx:** consulta consolidada de saúde comercial, financeira e de projetos. <!-- TODO: adicionar passo a passo e prints -->
-- **Governança e Contratos Institucionais:** registro de atas, documentos oficiais e aprovações estratégicas. <!-- TODO: adicionar passo a passo e prints -->
+- **Acompanhamento de metas e OKRs:** cadastro do ciclo anual, atualização de resultados-chave e leitura de indicadores. <!-- TODO: adicionar passo a passo e prints -->
+- **Painel executivo e reuniões de Direx:** consulta de saúde comercial, financeira e de projetos. <!-- TODO: adicionar passo a passo e prints -->
+- **Governança e contratos institucionais:** registro de atas, documentos oficiais e aprovações estratégicas. <!-- TODO: adicionar passo a passo e prints -->
 
 ---
 
 ## Comercial
 
-Fluxos principais esperados:
+Cobre do cadastro do lead no funil (com consulta automática de CNPJ, tags e motivos de perda) até o envio de propostas pelos 7 templates, confirmação do pedido, criação de Retainers, aviso ao Adm-Fin e passagem de bastão para Projetos.
 
-- **Do Lead até a Proposta Comercial:** qualificação de oportunidades no funil, registro de reuniões de diagnóstico e envio de proposta. <!-- TODO: adicionar passo a passo e prints -->
-- **Aprovação e Assinatura de Contrato:** geração do contrato a partir da proposta aprovada e acompanhamento até a assinatura. <!-- TODO: adicionar passo a passo e prints -->
-- **Passagem de Bastão (Comercial → Projetos):** transferência de escopo, prazos e informações do cliente para o time de execução. <!-- TODO: adicionar passo a passo e prints -->
+[Abrir guia completo de Comercial](guia-comercial.md)
 
 ---
 
 ## Projetos
 
-Fluxos principais esperados:
+Explica como receber o projeto gerado pela venda ou usar os 7 templates oficiais, organizar o Kanban de tarefas com dependências e recorrência, apontar horas dentro das tarefas (com alerta especial para `NJR-DESIGN`), compartilhar entregas no portal `/my` e encerrar com pesquisa de satisfação (NPS).
 
-- **Abertura e Planejamento do Projeto:** criação do projeto após contrato assinado, definição de etapas, marcos e alocação da equipe. <!-- TODO: adicionar passo a passo e prints -->
-- **Acompanhamento de Tarefas e Apontamento de Horas:** atualização semanal de status, bloqueios e registro de entregas. <!-- TODO: adicionar passo a passo e prints -->
-- **Encerramento e Pesquisa de Satisfação (NPS):** formalização da entrega final com o cliente e registro de lições aprendidas. <!-- TODO: adicionar passo a passo e prints -->
+[Abrir guia completo de Projetos](guia-projetos.md)
 
 ---
 
 ## Marketing
 
-Fluxos principais esperados:
+Fluxos previstos para esta frente:
 
-- **Gestão de Campanhas e Entrada de Leads:** registro da origem dos leads (site, eventos, indicações) e acompanhamento de conversão. <!-- TODO: adicionar passo a passo e prints -->
-- **Calendário de Conteúdo e Eventos:** organização de entregas de marketing, materiais institucionais e ações de marca. <!-- TODO: adicionar passo a passo e prints -->
+- **Gestão de campanhas e entrada de leads:** registro da origem dos leads (site, eventos, indicações) e acompanhamento de conversão. <!-- TODO: adicionar passo a passo e prints -->
+- **Calendário de conteúdo e eventos:** organização de entregas de marketing, materiais institucionais e ações de marca. <!-- TODO: adicionar passo a passo e prints -->
 
 ---
 
 ## Administrativo-Financeiro
 
-Fluxos principais esperados:
+Fluxos previstos para esta frente:
 
-- **Faturamento e Emissão de Cobrança (QR Code Pix):** geração de faturas a partir dos contratos/parcelas e envio de cobrança ao cliente. <!-- TODO: adicionar passo a passo e prints -->
-- **Contas a Pagar e Reembolsos:** lançamento de despesas, aprovações da diretoria e controle de vencimentos. <!-- TODO: adicionar passo a passo e prints -->
-- **Conciliação Bancária e Fechamento Mensal:** conferência do extrato com os lançamentos do ERP e geração do relatório financeiro mensal. <!-- TODO: adicionar passo a passo e prints -->
+- **Faturamento e emissão de cobrança (QR Code Pix):** geração de faturas a partir dos contratos ou parcelas e envio de cobrança ao cliente. <!-- TODO: adicionar passo a passo e prints -->
+- **Contas a pagar e reembolsos:** lançamento de despesas, aprovações da diretoria e controle de vencimentos. <!-- TODO: adicionar passo a passo e prints -->
+- **Conciliação bancária e fechamento mensal:** conferência do extrato com os lançamentos do ERP e geração do relatório financeiro mensal. <!-- TODO: adicionar passo a passo e prints -->
 
 ---
 
-## RH / Pessoas
+## Gestão de Pessoas (GP)
 
-Fluxos principais esperados:
+Detalha o funil de Recrutamento e publicação de vagas no site, onboarding com sincronização automática de roles (e as travas de permissão para Direx e Adm-Fin), habilidades, avaliações semestrais/1:1s/Trainee, acompanhamento da Planilha de Horas, eventos internos e Offboarding com transferência de pendências para Alumni, Conselho ou bloqueio.
 
-- **Processo Seletivo e Onboarding de Novos Membros:** cadastro do novo membro, criação de acessos e inclusão na diretoria/cargo. <!-- TODO: adicionar passo a passo e prints -->
-- **Desenvolvimento, Avaliações e Acompanhamento:** registro de feedbacks, 1:1s, trilhas de capacitação e histórico na EJ. <!-- TODO: adicionar passo a passo e prints -->
-- **Desligamento e Transição para Alumni:** encerramento de ciclo no ERP e ajuste de permissões conforme o checklist de transição. <!-- TODO: adicionar passo a passo e prints -->
+[Abrir guia completo de Gestão de Pessoas (GP)](guia-gestao-de-pessoas.md)
