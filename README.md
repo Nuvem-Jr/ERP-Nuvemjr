@@ -19,6 +19,23 @@ Configuracao como codigo do ERP da **Nuvem Jr.** (Empresa Junior de Consultoria 
 - `odoo.conf` — Configuracao local com todos os `addons_path` para CLI (`odoo-bin`).
 - `scripts/*.sh` — Scripts Bash para operacao na VPS Ubuntu (`erp.vitorkunz.com.br`): `install_nuvemjr.sh`, `update_odoo_service_conf.sh` e `setup_cloudflare_tunnel.sh`.
 - `scripts/*.ps1` — Scripts PowerShell para operacao local no Windows (`erp1.vitorkunz.com.br`).
+- `docs/`, `mkdocs.yml`, `requirements-docs.txt` — Portal de documentacao do ERP em **MkDocs Material** (paginas iniciais e secao `Diretoria & Gestao`).
+
+## Documentacao (MkDocs Material)
+
+- **Portal online:** [`https://docs.vitorkunz.com.br`](https://docs.vitorkunz.com.br) (publicado via **Cloudflare Pages** a partir da branch `main` e protegido por **Cloudflare Access**).
+- **Pre-visualizacao local:**
+
+```bash
+pip install -r requirements-docs.txt
+mkdocs serve
+```
+
+Para gerar os arquivos estaticos em `site/` (ignorado pelo Git):
+
+```bash
+mkdocs build
+```
 
 ## Operacao na VPS Ubuntu (`https://erp.vitorkunz.com.br`)
 

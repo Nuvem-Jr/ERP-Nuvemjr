@@ -43,3 +43,8 @@ markdown_extensions:
 
 nav:
   - Início: index.md
+  - Diretoria & Gestão:
+      - Manual do Proprietário: diretoria/manual-do-proprietario.md
+      - Transição Anual (Passagem de Bastão): diretoria/transicao-anual.md
+      - Chamados e Governança: diretoria/chamados-e-governanca.md
+      - Guias Operacionais por Diretoria: diretoria/guias-operacionais.md
