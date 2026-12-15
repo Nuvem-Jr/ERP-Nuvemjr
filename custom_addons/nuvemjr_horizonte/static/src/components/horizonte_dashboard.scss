@@ -4,8 +4,10 @@
         max-width: 280px;
     }
 
-    .o_horizonte_mission_line {
-        max-width: 260px;
+    .o_horizonte_mission_banner {
+        .o_horizonte_mission_line {
+            color: var(--bs-body-color, inherit);
+        }
     }
 
     .o_horizonte_obj_card {

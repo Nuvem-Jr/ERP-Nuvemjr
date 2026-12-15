@@ -22,6 +22,9 @@
     <record id="utm.menu_link_tracker_root" model="ir.ui.menu">
         <field name="group_ids" eval="[(6, 0, [ref('base.group_system'), ref('mass_mailing.group_mass_mailing_user'), ref('group_nuvemjr_conselheiro')])]"/>
     </record>
+    <record id="link_tracker.link_tracker_menu_main" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_system'), ref('mass_mailing.group_mass_mailing_user'), ref('group_nuvemjr_conselheiro')])]"/>
+    </record>
 
     <!-- Garante visualização dos demais menus raiz de negócio para o Conselheiro -->
     <record id="crm.crm_menu_root" model="ir.ui.menu">
@@ -51,6 +54,16 @@
 
     <!-- Oculta Aplicativos e Testes de quem não é Administrador / Direitos de Acesso -->
     <record id="base.menu_management" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_system'), ref('base.group_erp_manager')])]"/>
+    </record>
+    <!-- Garante submenus de Aplicativos visíveis para Administradores mesmo sem Modo Desenvolvedor -->
+    <record id="base.menu_view_base_module_update" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_system'), ref('base.group_erp_manager')])]"/>
+    </record>
+    <record id="base.menu_view_base_module_upgrade" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_system'), ref('base.group_erp_manager')])]"/>
+    </record>
+    <record id="base_import_module.menu_view_base_module_import" model="ir.ui.menu">
         <field name="group_ids" eval="[(6, 0, [ref('base.group_system'), ref('base.group_erp_manager')])]"/>
     </record>
     <record id="base.menu_tests" model="ir.ui.menu">

@@ -1,5 +1,5 @@
 {
-    "name": "Horizonte OKRs",
+    "name": "Planejamento Estratégico",
     "summary": (
         "Plataforma nativa Odoo para planejamento estratégico, identidade organizacional "
         "(Eras, Missão e Valores), OKRs em cascata e KPIs com check-ins diretos."
@@ -36,8 +36,12 @@
             "nuvemjr_horizonte/static/src/views/horizonte_views.xml",
         ],
         "web.assets_backend_lazy": [
+            "nuvemjr_horizonte/static/src/views/horizonte_hierarchy_view.scss",
             "nuvemjr_horizonte/static/src/views/horizonte_hierarchy_view.js",
             "nuvemjr_horizonte/static/src/views/horizonte_hierarchy_view.xml",
+        ],
+        "web.assets_backend_lazy_dark": [
+            "nuvemjr_horizonte/static/src/views/horizonte_hierarchy_view.scss",
         ],
     },
     "installable": True,

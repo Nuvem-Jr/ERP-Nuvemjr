@@ -1,0 +1,120 @@
+// Estilos dos cartões da visão hierárquica nativa (web_hierarchy) no Horizonte OKRs
+
+.o_hierarchy_node_container:has(.hz_hierarchy_body) {
+    width: 340px !important;
+    min-height: 220px !important;
+    height: auto !important;
+
+    .o_hierarchy_node {
+        height: auto !important;
+        min-height: 190px;
+        overflow: hidden;
+
+        .o_hierarchy_node_content {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+
+        .hz_hierarchy_header {
+            flex-shrink: 0;
+        }
+
+        .hz_hierarchy_body {
+            height: auto !important;
+            min-height: 128px;
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            overflow: hidden;
+
+            .hz_hierarchy_title {
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                line-height: 1.35;
+                max-height: 2.7em;
+                word-break: break-word;
+
+                .o_field_widget {
+                    display: inline;
+                }
+            }
+
+            .hz_hierarchy_progress {
+                width: 100%;
+
+                .o_field_progressbar {
+                    display: block;
+                    width: 100%;
+                }
+
+                .o_progressbar {
+                    width: 100%;
+                    padding-inline: 0;
+                }
+
+                .progress {
+                    flex: 1 1 0%;
+                    min-width: 60px;
+                    height: 8px;
+                }
+            }
+
+            .hz_hierarchy_kpi_line {
+                line-height: 1.25;
+            }
+
+            .hz_hierarchy_tags {
+                width: 100%;
+                min-width: 0;
+
+                .o_field_many2many_tags {
+                    display: block;
+                    width: 100%;
+                }
+
+                .o_field_tags {
+                    display: flex !important;
+                    width: 100%;
+                    flex-wrap: nowrap;
+                    align-items: center;
+                    gap: 0.25rem;
+                    max-width: 100%;
+                    overflow: hidden;
+                }
+
+                .o_tag {
+                    max-width: 100%;
+                    min-width: 0;
+                    flex-shrink: 1;
+
+                    .o_tag_badge_text {
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                    }
+                }
+
+                .hz_tags_overflow_pill {
+                    flex-shrink: 0;
+                    cursor: help;
+                    padding: 0.2rem 0.5rem;
+                    font-size: 0.72rem;
+                    font-weight: 700;
+                    line-height: 1.2;
+                    background-color: var(--bs-secondary-bg, #e9ecef);
+                    color: var(--bs-body-color, #212529);
+                    border: 1px solid var(--border-color, #dee2e6);
+                }
+            }
+        }
+
+        .o_hierarchy_node_button {
+            flex-shrink: 0;
+        }
+    }
+}

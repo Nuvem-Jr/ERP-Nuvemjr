@@ -9,7 +9,7 @@
 
     <!-- Menu Raiz -->
     <menuitem id="menu_horizonte_root"
-              name="Horizonte OKRs"
+              name="Planejamento Estratégico"
               sequence="55"
               web_icon="nuvemjr_horizonte,static/description/icon.png"
               groups="nuvemjr_horizonte.group_horizonte_viewer"/>

@@ -56,7 +56,7 @@
                                    required="node_type != 'objective'"
                                    domain="node_type == 'key_result' and [('node_type', '=', 'objective')] or [('node_type', 'in', ('key_result', 'objective'))]"
                                    readonly="id and not context.get('allow_reparent')"/>
-                            <field name="year" invisible="node_type != 'objective'" required="node_type == 'objective'"/>
+                            <field name="year" options="{'enable_formatting': False}" invisible="node_type != 'objective'" required="node_type == 'objective'"/>
                             <field name="cycle_id" invisible="node_type == 'objective'"/>
                         </group>
                         <group>
@@ -145,27 +145,33 @@
                 <field name="unit"/>
                 <templates>
                     <t t-name="hierarchy-box">
-                        <div t-attf-class="o_hierarchy_node_header d-flex justify-content-between align-items-center px-2 py-1 o_hierarchy_node_color_{{ record.hierarchy_color.raw_value }}">
+                        <div t-attf-class="o_hierarchy_node_header hz_hierarchy_header d-flex justify-content-between align-items-center px-2 py-1 o_hierarchy_node_color_{{ record.hierarchy_color.raw_value }}">
                             <span class="fw-semibold small text-truncate">
                                 <t t-if="record.node_type.raw_value === 'objective'">Objetivo</t>
                                 <t t-elif="record.node_type.raw_value === 'key_result'">KR</t>
                                 <t t-else="">KPI</t>
                             </span>
-                            <span class="small opacity-75">
+                            <span class="small opacity-75 text-nowrap">
                                 <t t-if="record.effective_cycle_id.value" t-out="record.effective_cycle_id.value"/>
                                 <t t-elif="record.year.raw_value" t-out="record.year.raw_value"/>
                             </span>
                         </div>
-                        <div class="o_hierarchy_node_body d-flex flex-column gap-1 p-2">
-                            <div class="d-flex justify-content-between align-items-start gap-1">
-                                <field name="name" class="fw-bold"/>
+                        <div class="o_hierarchy_node_body hz_hierarchy_body d-flex flex-column p-2">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div class="hz_hierarchy_title min-w-0 flex-grow-1" t-att-data-tooltip="record.name.value">
+                                    <field name="name" class="fw-bold"/>
+                                </div>
                                 <span t-if="record.is_at_risk.raw_value" class="badge text-bg-danger flex-shrink-0">Risco</span>
                             </div>
-                            <field name="progress" widget="progressbar"/>
-                            <div t-if="record.node_type.raw_value === 'kpi'" class="small text-muted">
+                            <div class="hz_hierarchy_progress flex-shrink-0">
+                                <field name="progress" widget="progressbar"/>
+                            </div>
+                            <div t-if="record.node_type.raw_value === 'kpi'" class="hz_hierarchy_kpi_line small text-muted text-truncate flex-shrink-0">
                                 <field name="current_value"/> / <field name="target_value"/> <field name="unit"/>
                             </div>
-                            <field name="department_ids" widget="many2many_tags"/>
+                            <div class="hz_hierarchy_tags flex-shrink-0 mt-auto">
+                                <field name="department_ids" widget="many2many_tags"/>
+                            </div>
                         </div>
                     </t>
                 </templates>
@@ -186,7 +192,7 @@
                 <field name="node_type" widget="badge"/>
                 <field name="name" class="fw-bold"/>
                 <field name="parent_id" optional="show"/>
-                <field name="effective_year" string="Ano"/>
+                <field name="effective_year" string="Ano" options="{'enable_formatting': False}"/>
                 <field name="effective_cycle_id" string="Ciclo"/>
                 <field name="department_ids" widget="many2many_tags"/>
                 <field name="assignee_ids" widget="many2many_avatar_user" optional="show"/>
