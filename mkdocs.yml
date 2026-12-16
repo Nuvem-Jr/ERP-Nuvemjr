@@ -78,3 +78,4 @@ nav:
       - VPS e Segurança: operacoes/vps-e-seguranca.md
       - Cloudflare Tunnel: operacoes/cloudflare-tunnel.md
       - Backups e Restore (DR): operacoes/backups-e-restore.md
+  - Roadmap: roadmap.md

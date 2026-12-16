@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sincroniza o database Public Roadmap do Notion para ROADMAP.md."""
+"""Sincroniza o database Public Roadmap do Notion para docs/roadmap.md."""
 
 from __future__ import annotations
 
@@ -144,10 +144,13 @@ def render_markdown(rows: list[dict], sync_date: str) -> str:
     phases.sort(key=lambda r: (r["date_sort"], r["title"]))
 
     lines: list[str] = [
-        "# Roadmap — ERP Nuvem Jr. (Odoo 20.0 Community)",
+        "# Roadmap do ERP Nuvem Jr.",
         "",
-        f"> Fonte: [Notion — Roadmap Odoo Community]({NOTION_PAGE_URL})  ",
+        f"> Fonte: [Notion: Roadmap Odoo Community]({NOTION_PAGE_URL})  ",
         f"> Última sincronização automática: **{sync_date}**",
+        "",
+        "Esta página é sincronizada automaticamente a cada hora com o banco `Public Roadmap` no Notion.",
+        "Para reportar um bug ou sugerir uma funcionalidade, use os formulários em [Chamados e governança](diretoria/chamados-e-governanca.md).",
         "",
         "---",
         "",
@@ -230,7 +233,8 @@ def main() -> int:
 
     database_id = os.environ.get("NOTION_DATABASE_ID", DEFAULT_DATABASE_ID).strip()
     repo_root = Path(__file__).resolve().parent.parent
-    output_path = repo_root / "ROADMAP.md"
+    output_path = repo_root / "docs" / "roadmap.md"
+    output_path.parent.mkdir(parents=True, exist_ok=True)
 
     pages = query_database(token, database_id)
     rows = [parse_row(p) for p in pages]
@@ -242,11 +246,11 @@ def main() -> int:
     if output_path.exists():
         existing = output_path.read_text(encoding="utf-8")
         if _strip_sync_line(existing) == _strip_sync_line(rendered):
-            print("Nenhuma alteração detectada no Notion; ROADMAP.md mantido.")
+            print("Nenhuma alteração detectada no Notion; docs/roadmap.md mantido.")
             return 0
 
     output_path.write_text(rendered, encoding="utf-8", newline="\n")
-    print(f"ROADMAP.md atualizado ({len(rows)} itens sincronizados).")
+    print(f"docs/roadmap.md atualizado ({len(rows)} itens sincronizados).")
     return 0
 
 
