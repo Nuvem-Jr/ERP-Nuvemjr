@@ -1,7 +1,7 @@
 # Roadmap — ERP Nuvem Jr. (Odoo 20.0 Community)
 
 > Fonte: [Notion — Roadmap Odoo Community](https://puffy-nerine-153.notion.site/Roadmap-Odoo-Community-9b413b772d6483a9b70101e1b974aaf4)  
-> Última sincronização automática: **15/12/2026 14:59 (BRT)**
+> Última sincronização automática: **16/12/2026 05:23 (BRT)**
 
 ---
 
@@ -43,7 +43,7 @@
 | --- | --- | --- | --- | --- | --- |
 | Cadastrar usuários pessoais da Direx 2027 e validar permissões | 06/01/2027 | Configurações, Funcionários | P1 🔥 | Solicitação de Acesso | Como perfis e regras já estão configurados (hr_role_sync), cadastrar hr.employee e res.users da Direx 2027, disparar convites por e-mail, expor ambiente via setup_cloudflare_tunnel.ps1 -Mode Quick e validar permissões por cargo. |
 | Criar guias de uso, tutoriais por diretoria | 12/03/2027 | Outros, Configurações | P2 | Documentação | Publicar playbooks práticos com passo a passo e capturas de tela para cada diretoria (Planejamento Estratégico, CRM/Vendas, Projetos/Social Media, Faturamento/Assinaturas e Funcionários/Avaliações), incluindo tabela "Como Era vs. Como Fica" para onboarding dos membros. |
-| Acesso de Vendos na pagina Inicial | — | Outros, Sites, Configurações | — | — | — |
+| Acesso de Vendos na pagina Inicial | — | Outros, Sites, Configurações | P2 | Bug | — |
 
 ---
 
@@ -52,7 +52,6 @@
 | Item | Data alvo | Módulo / Diretoria | Prioridade | Tipo | Detalhes |
 | --- | --- | --- | --- | --- | --- |
 | Conduzir UAT final no VPS com Direx e Gestão 2027, testar restore e realizar Go-Live | 25/03/2027 | Outros | P1 🔥 | Infraestrutura / Operação | Validar fluxos ponta a ponta com Direx e Gestão 2026 no domínio definitivo (OFX, Pix, Drive, MCP, e-mails e guias), executar teste real de restore de backup, desativar instância local e manter ClickUp/Odoo Online read-only no período de corte. |
-| Implementar módulo nuvemjr_gdrive_documents (Repositório Shared Drive) | 19/02/2027 | Outros | P2 | Funcionalidade | Criar addon com Google Drive API via Service Account, hierarquia automática Clientes/ e Financeiro/, modelo nuvemjr.gdrive.document, Smart Buttons em Faturamento, Projetos e Assinaturas e wizard de upload/link. |
 | (Condicional) Migrar ambiente de testes para laptop antigo dedicado (24/7) | 15/01/2027 | Outros | P3 | Infraestrutura / Operação | Apenas se a Direx 2027 confirmar uso contínuo antes da ida para o VPS. Exportar pg_dump, filestore e vendor/, configurar energia, Ethernet e serviços automáticos no laptop dedicado e subir Quick Tunnel. |
 | Migrar domínio definitivo para erp.nuvemjr.com.br (DNS, SSL e base URL) | 17/02/2027 | Outros, Configurações | P3 | Infraestrutura / Operação | Apontar registro DNS erp.nuvemjr.com.br com certificado SSL ativo para o serviço do Odoo no VPS, congelar web.base.url (web.base.url.freeze = True), atualizar website.domain em hooks.py e validar roteamento de WebSocket (/websocket). |
 | Ajustar templates visuais no editor nativo de Sites do Odoo | 31/03/2027 | Sites, Eventos, Pesquisas, Recrutamento | P3 | Melhoria | Refinar blocos, espaçamentos, tipografia e responsividade das páginas públicas (Home, Eventos, Vagas e Portal /my) diretamente no Website Builder nativo do Odoo 20 e sincronizar ajustes com website_templates.xml. |
@@ -100,6 +99,7 @@
 | Item | Data | Módulo / Diretoria | Prioridade | Motivo da Rejeição |
 | --- | --- | --- | --- | --- |
 | Configuração do módulo fiscal da OCA (l10n_br_fiscal) | 06/12/2026 | Faturamento | P2 | Rejeitado por apresentar complexidade excessiva para a rotina e manutenção da Nuvem Jr. Foi substituído pelo lookup leve de CNPJ via BrasilAPI/ReceitaWS (l10n_br_cnpj_lookup.py), mantendo o fluxo fiscal fora do Odoo. |
+| Implementar módulo nuvemjr_gdrive_documents (Repositório Shared Drive) | 19/02/2027 | Outros | P2 | Criar addon com Google Drive API via Service Account, hierarquia automática Clientes/ e Financeiro/, modelo nuvemjr.gdrive.document, Smart Buttons em Faturamento, Projetos e Assinaturas e wizard de upload/link. |
 | Configuração operacional do módulo de Timesheet (apontamento de horas) | 05/12/2026 | Projetos, Funcionários, Faturamento | P3 | Embora o módulo esteja instalado na base, a configuração e adoção operacional foram rejeitadas pois a Nuvem Jr. não realiza acompanhamento de horas trabalhadas por projeto na sua gestão atual. |
 | Integração do CRM com o WhatsApp | 09/12/2026 | CRM, Vendas, Configurações | P4 | Rejeitado devido à complexidade técnica de manutenção ou ao custo elevado de módulos pagos/API oficial, além do risco de bloqueio do número de WhatsApp da EJ em conectores não oficiais por violação dos Termos de Serviço da Meta. |
 | Integração automática e API extraoficial com o Portal da Brasil Júnior (BJ) | 10/12/2026 | Faturamento, Assinaturas, Avaliações, Configurações, Outros | P5 | Rejeitado por ser excessivamente técnico para manter entre gestões e por depender diretamente da estabilidade, lentidão e mudanças frequentes e inconsistentes do Portal da Brasil Júnior. |
