@@ -136,3 +136,13 @@ restrict_nuvemjr_appraisal_template_non_user,Nuvem Jr. Restrict hr.appraisal.tem
 restrict_nuvemjr_appraisal_tag_non_user,Nuvem Jr. Restrict hr.appraisal.tag for non-appraisal users,hr.appraisal.tag,,r,"[(1, '=', 1)] if (user.has_group('base.group_system') or user.has_group('hr_appraisal_oca.group_appraisal_user')) else [(0, '=', 1)]"
 restrict_nuvemjr_appraisal_template_write,Nuvem Jr. Restrict Write hr.appraisal.template,hr.appraisal.template,,cud,"[(1, '=', 1)] if (user.has_group('base.group_system') or user.has_group('hr_appraisal_oca.group_appraisal_hr_officer')) else [(0, '=', 1)]"
 restrict_nuvemjr_appraisal_tag_write,Nuvem Jr. Restrict Write hr.appraisal.tag,hr.appraisal.tag,,cud,"[(1, '=', 1)] if (user.has_group('base.group_system') or user.has_group('hr_appraisal_oca.group_appraisal_hr_officer')) else [(0, '=', 1)]"
+restrict_nuvemjr_appraisal_project_isolation,Nuvem Jr. Project Appraisal Context Isolation,hr.appraisal,,crud,"[(1, '=', 1)] if (user.has_group('base.group_system') or user.has_group('hr_appraisal_oca.group_appraisal_hr_officer')) else ['|', ('project_id', '=', False), '|', ('employee_id.user_id', '=', user.id), ('manager_ids.user_id', 'in', [user.id])]"
+access_nuvemjr_project_member_user,Nuvem Jr. Project Member Read,nuvemjr.project.member,base.group_user,r,
+access_nuvemjr_project_member_conselheiro,Nuvem Jr. Conselheiro Read nuvemjr.project.member,nuvemjr.project.member,nuvemjr_marketing_agency.group_nuvemjr_conselheiro,r,
+access_nuvemjr_project_member_proj_mgr,Nuvem Jr. Project Member Project Manager,nuvemjr.project.member,project.group_project_manager,crud,
+access_nuvemjr_project_member_hr_officer,Nuvem Jr. Project Member HR Officer,nuvemjr.project.member,hr_appraisal_oca.group_appraisal_hr_officer,crud,
+restrict_nuvemjr_conselheiro_project_member,Nuvem Jr. Conselheiro Restrict Write nuvemjr.project.member,nuvemjr.project.member,,cud,"[(0, '=', 1)] if (user.has_group('nuvemjr_marketing_agency.group_nuvemjr_conselheiro') and not user.has_group('base.group_system')) else [(1, '=', 1)]"
+access_nuvemjr_proj_appraisal_wiz_user,Nuvem Jr. Project Appraisal Wizard User,nuvemjr.project.appraisal.wizard,hr_appraisal_oca.group_appraisal_user,crud,
+access_nuvemjr_proj_appraisal_wiz_hr,Nuvem Jr. Project Appraisal Wizard HR Officer,nuvemjr.project.appraisal.wizard,hr_appraisal_oca.group_appraisal_hr_officer,crud,
+access_nuvemjr_proj_appraisal_wiz_line_user,Nuvem Jr. Project Appraisal Wizard Line User,nuvemjr.project.appraisal.wizard.line,hr_appraisal_oca.group_appraisal_user,crud,
+access_nuvemjr_proj_appraisal_wiz_line_hr,Nuvem Jr. Project Appraisal Wizard Line HR Officer,nuvemjr.project.appraisal.wizard.line,hr_appraisal_oca.group_appraisal_hr_officer,crud,

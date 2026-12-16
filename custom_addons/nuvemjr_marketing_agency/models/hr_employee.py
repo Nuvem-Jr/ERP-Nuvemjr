@@ -9,6 +9,11 @@ class HrEmployee(models.Model):
         string="Avaliações",
         compute="_compute_nuvemjr_appraisal_count",
     )
+    nuvemjr_project_member_ids = fields.One2many(
+        "nuvemjr.project.member",
+        "employee_id",
+        string="Projetos",
+    )
 
     @api.depends_context("uid")
     def _compute_nuvemjr_appraisal_count(self):
@@ -109,6 +114,27 @@ class HrEmployeePublic(models.Model):
         compute="_compute_nuvemjr_appraisal_ids",
         groups="hr_appraisal_oca.group_appraisal_user",
     )
+    nuvemjr_project_member_ids = fields.Many2many(
+        comodel_name="nuvemjr.project.member",
+        string="Projetos",
+        compute="_compute_nuvemjr_project_member_ids",
+    )
+
+    @api.depends_context("uid")
+    def _compute_nuvemjr_project_member_ids(self):
+        if not self.ids:
+            for employee in self:
+                employee.nuvemjr_project_member_ids = False
+            return
+        members = self.env["nuvemjr.project.member"].search(
+            [("employee_id", "in", self.ids)],
+            order="active desc, date_start desc, id desc",
+        )
+        by_emp = {}
+        for member in members:
+            by_emp.setdefault(member.employee_id.id, []).append(member.id)
+        for employee in self:
+            employee.nuvemjr_project_member_ids = by_emp.get(employee.id, [])
 
     @api.depends_context("uid")
     def _compute_nuvemjr_appraisal_count(self):

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Formulário de Avaliação: campos Projeto e Papel no Projeto -->
+    <record id="nuvemjr_hr_appraisal_project_form" model="ir.ui.view">
+        <field name="name">nuvemjr.hr.appraisal.project.form</field>
+        <field name="model">hr.appraisal</field>
+        <field name="inherit_id" ref="hr_appraisal_oca.hr_appraisal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field
+                    name="project_id"
+                    readonly="state != '1_new'"
+                    options="{'no_create': True}"
+                />
+                <field
+                    name="project_role"
+                    invisible="not project_id"
+                    readonly="state != '1_new'"
+                    required="project_id"
+                />
+                <field name="appraisal_scope" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Lista de Avaliações: colunas de Projeto e Papel -->
+    <record id="nuvemjr_hr_appraisal_project_list" model="ir.ui.view">
+        <field name="name">nuvemjr.hr.appraisal.project.list</field>
+        <field name="model">hr.appraisal</field>
+        <field name="inherit_id" ref="hr_appraisal_oca.hr_appraisal_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field name="project_id" optional="show"/>
+                <field name="project_role" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Kanban de Avaliações: indicação visual de Projeto -->
+    <record id="nuvemjr_hr_appraisal_project_kanban" model="ir.ui.view">
+        <field name="name">nuvemjr.hr.appraisal.project.kanban</field>
+        <field name="model">hr.appraisal</field>
+        <field name="inherit_id" ref="hr_appraisal_oca.hr_appraisal_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='manager_ids']" position="after">
+                <field name="project_id"/>
+                <field name="project_role"/>
+            </xpath>
+            <xpath expr="//field[@name='department_id']/parent::div" position="after">
+                <div t-if="record.project_id.raw_value" class="mt-1">
+                    <span class="badge text-bg-primary me-1">
+                        <field name="project_id"/>
+                    </span>
+                    <span class="badge text-bg-light text-muted" t-if="record.project_role.raw_value">
+                        <field name="project_role"/>
+                    </span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Busca de Avaliações: filtros por Contexto e Projeto -->
+    <record id="nuvemjr_hr_appraisal_project_search" model="ir.ui.view">
+        <field name="name">nuvemjr.hr.appraisal.project.search</field>
+        <field name="model">hr.appraisal</field>
+        <field name="inherit_id" ref="hr_appraisal_oca.hr_appraisal_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='job_id']" position="after">
+                <field name="project_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='my_appraisals']" position="after">
+                <filter
+                    string="Avaliações que Conduzo"
+                    name="nuvemjr_appraisals_as_manager"
+                    domain="[('manager_ids.user_id', 'in', [uid])]"
+                />
+                <separator/>
+                <filter
+                    string="Avaliações de Projeto"
+                    name="nuvemjr_project_appraisals"
+                    domain="[('project_id', '!=', False)]"
+                />
+                <filter
+                    string="Avaliações de Diretoria"
+                    name="nuvemjr_department_appraisals"
+                    domain="[('project_id', '=', False)]"
+                />
+            </xpath>
+            <xpath expr="//filter[@name='groupby_job']" position="after">
+                <filter
+                    string="Projeto"
+                    name="nuvemjr_groupby_project"
+                    context="{'group_by': 'project_id'}"
+                />
+                <filter
+                    string="Contexto"
+                    name="nuvemjr_groupby_scope"
+                    context="{'group_by': 'appraisal_scope'}"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

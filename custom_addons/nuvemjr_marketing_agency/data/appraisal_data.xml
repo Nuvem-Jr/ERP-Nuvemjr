@@ -106,4 +106,66 @@
             </div>
         </field>
     </record>
+
+    <!-- Template 4: Avaliação de Projeto — Projetista -->
+    <record id="appraisal_tmpl_projeto_projetista" model="hr.appraisal.template">
+        <field name="description">Avaliação de Projeto — Projetista</field>
+        <field name="appraisal_employee_feedback_template" type="html">
+            <div>
+                <h3>Autoavaliação no Projeto — Projetista</h3>
+                <p><strong>1. Principais entregas e responsabilidades assumidas no projeto:</strong></p>
+                <p></p>
+                <p><strong>2. Cumprimento de prazos, qualidade e organização nas tarefas:</strong></p>
+                <p></p>
+                <p><strong>3. Comunicação e colaboração com a coordenação e o restante da equipe:</strong></p>
+                <p></p>
+                <p><strong>4. Principais aprendizados e pontos de melhoria para os próximos projetos:</strong></p>
+                <p></p>
+            </div>
+        </field>
+        <field name="appraisal_manager_feedback_template" type="html">
+            <div>
+                <h3>Avaliação da Coordenação do Projeto</h3>
+                <p><strong>1. Qualidade técnica e consistência das entregas realizadas:</strong></p>
+                <p></p>
+                <p><strong>2. Autonomia, comprometimento com prazos e proatividade:</strong></p>
+                <p></p>
+                <p><strong>3. Trabalho em equipe, comunicação e abertura a feedbacks:</strong></p>
+                <p></p>
+                <p><strong>4. Destaques positivos e recomendações para os próximos projetos:</strong></p>
+                <p></p>
+            </div>
+        </field>
+    </record>
+
+    <!-- Template 5: Avaliação de Projeto — Coordenador -->
+    <record id="appraisal_tmpl_projeto_coordenador" model="hr.appraisal.template">
+        <field name="description">Avaliação de Projeto — Coordenador</field>
+        <field name="appraisal_employee_feedback_template" type="html">
+            <div>
+                <h3>Autoavaliação no Projeto — Coordenador</h3>
+                <p><strong>1. Condução do escopo, cronograma e qualidade das entregas ao cliente:</strong></p>
+                <p></p>
+                <p><strong>2. Gestão da equipe de projetistas (delegação, acompanhamento e feedbacks):</strong></p>
+                <p></p>
+                <p><strong>3. Relacionamento com o cliente e gestão de riscos/imprevistos:</strong></p>
+                <p></p>
+                <p><strong>4. Aprendizados de liderança e pontos de evolução:</strong></p>
+                <p></p>
+            </div>
+        </field>
+        <field name="appraisal_manager_feedback_template" type="html">
+            <div>
+                <h3>Avaliação da Diretoria de Projetos</h3>
+                <p><strong>1. Planejamento, controle de escopo, prazos e ritos do projeto:</strong></p>
+                <p></p>
+                <p><strong>2. Liderança, apoio técnico/emocional e engajamento dos projetistas:</strong></p>
+                <p></p>
+                <p><strong>3. Qualidade da entrega final, postura e experiência percebida pelo cliente:</strong></p>
+                <p></p>
+                <p><strong>4. Pontos fortes e direcionamentos para próximas coordenações:</strong></p>
+                <p></p>
+            </div>
+        </field>
+    </record>
 </odoo>

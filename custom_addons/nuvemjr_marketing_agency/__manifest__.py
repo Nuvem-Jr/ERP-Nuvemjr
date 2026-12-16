@@ -5,7 +5,7 @@
         "(Empresa Júnior de Comunicação Social da UFSM): identidade visual oficial, "
         "CRM, Vendas, Projetos, Retainers, Gente & Gestão e Contabilidade/DRE OCA."
     ),
-    "version": "20.0.1.11.2",
+    "version": "20.0.1.12.0",
     "category": "Services/Marketing Agency",
     "author": "Nuvem Jr.",
     "license": "LGPL-3",
@@ -88,9 +88,11 @@
         "data/demo_flow_data.xml",
         "views/hr_offboarding_views.xml",
         "views/hr_appraisal_employee_views.xml",
+        "views/hr_appraisal_project_views.xml",
         "views/hr_role_sync_views.xml",
         "views/l10n_br_cnpj_lookup_views.xml",
         "views/project_project_views.xml",
+        "wizard/project_appraisal_wizard_views.xml",
         "views/subscription_security_views.xml",
         "views/web_layout.xml",
         "views/website_templates.xml",

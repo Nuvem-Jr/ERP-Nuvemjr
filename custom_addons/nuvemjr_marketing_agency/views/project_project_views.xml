@@ -80,6 +80,65 @@
         </field>
     </record>
 
+    <!-- Aba Equipe do Projeto, botão Gerar Avaliações e smart button de Avaliações -->
+    <record id="view_edit_project_nuvemjr_team_appraisals" model="ir.ui.view">
+        <field name="name">project.project.form.nuvemjr.team.appraisals</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="priority">105</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='stage_id']" position="before">
+                <field name="can_generate_project_appraisals" invisible="1"/>
+                <button
+                    name="action_open_project_appraisal_wizard"
+                    string="Gerar Avaliações"
+                    type="object"
+                    class="btn-secondary"
+                    invisible="is_template or not can_generate_project_appraisals"
+                />
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_open_project_appraisals"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="assignment"
+                    groups="hr_appraisal_oca.group_appraisal_user"
+                    invisible="is_template"
+                >
+                    <field name="nuvemjr_appraisal_count" widget="statinfo" string="Avaliações"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook/page[@name='description']" position="after">
+                <page name="nuvemjr_team" string="Equipe do Projeto" invisible="is_template">
+                    <div class="mb-2 d-flex justify-content-between align-items-center" invisible="not can_generate_project_appraisals">
+                        <span class="text-muted">
+                            Cadastre os Coordenadores e Projetistas alocados neste projeto. O Gerente do Projeto entra automaticamente como Coordenador.
+                        </span>
+                        <button
+                            name="action_open_project_appraisal_wizard"
+                            type="object"
+                            string="Gerar Avaliações da Equipe"
+                            class="btn-primary"
+                            icon="assignment"
+                        />
+                    </div>
+                    <field name="nuvemjr_member_ids" nolabel="1">
+                        <list editable="bottom">
+                            <field name="employee_id" widget="many2one_avatar_employee"/>
+                            <field name="role"/>
+                            <field name="department_id"/>
+                            <field name="job_id" optional="hide"/>
+                            <field name="date_start"/>
+                            <field name="date_end" optional="hide"/>
+                            <field name="active" optional="hide"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
     <!-- Mantém Cliente visível também nas tarefas de projetos não faturáveis ou templates -->
     <record id="view_project_task_form_partner_always_visible" model="ir.ui.view">
         <field name="name">project.task.form.nuvemjr.partner</field>

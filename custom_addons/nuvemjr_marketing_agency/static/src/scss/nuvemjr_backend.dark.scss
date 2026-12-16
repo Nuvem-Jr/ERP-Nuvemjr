@@ -455,3 +455,48 @@ body.o_web_client {
     background: #1F222A;
     border-color: #3A3F4B;
 }
+
+// -----------------------------------------------------------------------------
+// Avaliações de Desempenho (hr_appraisal_oca) — Coluna da Liderança em Azul Escuro
+// Sobrescreve o background inline #e7e9ed do hr_appraisal_oca no modo escuro.
+// -----------------------------------------------------------------------------
+.o_web_client .o_form_view {
+    div[style*="background-color: #e7e9ed"],
+    div[style*="background-color:#e7e9ed"],
+    div[style*="background-color: rgb(231, 233, 237)"],
+    div:has(> .row [name="manager_feedback"]),
+    div:has(> .row [name="appraisal_manager_feedback_template"]) {
+        background-color: #16243D !important;
+        border: 1px solid rgba(96, 165, 250, 0.24);
+        border-radius: 8px;
+        color: #F4F4F5 !important;
+
+        .o_form_label,
+        .o_field_html,
+        .note-editable,
+        .o-html-field {
+            color: #F4F4F5 !important;
+        }
+
+        h1, h2, h3, h4, strong {
+            color: #FFFFFF !important;
+        }
+
+        .text-muted {
+            color: #CBD5E1 !important;
+        }
+
+        button[name="action_publish_manager_feedback"] {
+            background-color: rgba(48, 128, 249, 0.22) !important;
+            border-color: rgba(96, 165, 250, 0.45) !important;
+            color: #93C5FD !important;
+
+            &:hover,
+            &:focus-visible {
+                background-color: rgba(48, 128, 249, 0.35) !important;
+                border-color: #60A5FA !important;
+                color: #FFFFFF !important;
+            }
+        }
+    }
+}

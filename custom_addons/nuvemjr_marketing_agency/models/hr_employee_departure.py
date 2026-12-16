@@ -122,7 +122,14 @@ class HrEmployeeDeparture(models.Model):
         employee = self.employee_id.sudo()
         old_user = employee.user_id.sudo()
         new_user = self.handover_user_id.sudo()
-        summary = {"tasks": 0, "projects": 0, "leads": 0, "activities": 0, "hr_links": 0}
+        summary = {
+            "tasks": 0,
+            "projects": 0,
+            "project_members": 0,
+            "leads": 0,
+            "activities": 0,
+            "hr_links": 0,
+        }
 
         if old_user and new_user and old_user != new_user:
             tasks = self.env["project.task"].sudo().search(
@@ -186,6 +193,58 @@ class HrEmployeeDeparture(models.Model):
             managed_depts.write({"manager_id": new_emp_id})
             summary["hr_links"] += len(managed_depts)
 
+        stage_concluido = self.env.ref(
+            "nuvemjr_marketing_agency.project_stage_concluido", raise_if_not_found=False
+        )
+        stage_cancelado = self.env.ref(
+            "nuvemjr_marketing_agency.project_stage_cancelado", raise_if_not_found=False
+        )
+        closed_stage_ids = [s.id for s in (stage_concluido, stage_cancelado) if s]
+        member_domain = [
+            ("employee_id", "=", employee.id),
+            ("active", "=", True),
+            ("project_id.active", "=", True),
+            ("project_id.is_template", "=", False),
+        ]
+        if closed_stage_ids:
+            member_domain.append(("project_id.stage_id", "not in", closed_stage_ids))
+        Member = (
+            self.env["nuvemjr.project.member"]
+            .sudo()
+            .with_context(active_test=False, skip_nuvemjr_member_sync=True)
+        )
+        active_memberships = Member.search(member_domain)
+        today = fields.Date.context_today(self)
+        for membership in active_memberships:
+            membership.write({"active": False, "date_end": today})
+            if (
+                membership.role == "coordenador"
+                and handover_emp
+                and handover_emp != employee
+            ):
+                replacement = Member.search(
+                    [
+                        ("project_id", "=", membership.project_id.id),
+                        ("employee_id", "=", handover_emp.id),
+                    ],
+                    limit=1,
+                )
+                if replacement:
+                    replacement.write(
+                        {"role": "coordenador", "active": True, "date_end": False}
+                    )
+                else:
+                    Member.create(
+                        {
+                            "project_id": membership.project_id.id,
+                            "employee_id": handover_emp.id,
+                            "role": "coordenador",
+                            "active": True,
+                            "date_start": today,
+                        }
+                    )
+            summary["project_members"] += 1
+
         return summary
 
     def _log_offboarding_chatter(self, employee, outcome_label, summary):
@@ -201,6 +260,7 @@ class HrEmployeeDeparture(models.Model):
             "<li><strong>Motivo:</strong> %(reason)s</li>"
             "<li><strong>Responsável de transferência:</strong> %(handover)s</li>"
             "<li><strong>Itens transferidos:</strong> %(tasks)s tarefas, %(projects)s projetos, "
+            "%(project_members)s participações em equipes de projetos, "
             "%(leads)s oportunidades, %(activities)s atividades, %(hr_links)s vínculos de gestão</li>"
             "</ul>"
         ) % {
@@ -209,6 +269,7 @@ class HrEmployeeDeparture(models.Model):
             "handover": handover_text,
             "tasks": summary["tasks"],
             "projects": summary["projects"],
+            "project_members": summary.get("project_members", 0),
             "leads": summary["leads"],
             "activities": summary["activities"],
             "hr_links": summary["hr_links"],

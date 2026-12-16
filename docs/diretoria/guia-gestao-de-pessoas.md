@@ -121,8 +121,18 @@ Na ficha do membro em `Funcionários`, use a aba `Currículo` para registrar for
 | `Avaliação de Desempenho Semestral — Nuvem Jr.` | Avaliação formal do semestre | Autoavaliação (entregas, cultura MEJ, fortalezas, PDI) e Avaliação da Liderança/GP. |
 | `Acompanhamento 1:1 Mensal` | Check-in mensal de bem-estar | Visão do Membro (motivação, equilíbrio Nuvem Jr. x UFSM x vida pessoal, travas) e Visão da Liderança. |
 | `Avaliação de Processo Trainee` | Acompanhamento e efetivação de trainees | Autoavaliação do Trainee (aprendizados, integração, diretoria de interesse) e Parecer de GP/Mentoria. |
+| `Avaliação de Projeto — Projetista` | Fim de projeto ou ciclo de retainer | Autoavaliação do Projetista e Avaliação da Coordenação do Projeto (qualidade técnica, prazos, colaboração). |
+| `Avaliação de Projeto — Coordenador` | Fim de projeto ou ciclo de retainer | Autoavaliação do Coordenador e Avaliação da Diretoria de Projetos (escopo, liderança da equipe, cliente). |
 
 As 5 tags oficiais disponíveis são `Avaliação Semestral`, `1:1 Mensal`, `Processo Trainee`, `Feedback de Projeto` e `PDI / Desenvolvimento`. Cada avaliação anda por três estados: `Novo`, `Pendente` (enquanto avaliado e liderança preenchem) e `Concluído`.
+
+#### Avaliações por Projeto e Isolamento de Contexto
+
+- Na ficha do membro (aba **Projetos**), GP e a equipe consultam em quais projetos o membro atua ou atuou como **Coordenador do Projeto** ou **Projetista**.
+- Quando uma avaliação está vinculada a um `Projeto`, o sistema seleciona automaticamente o template e a tag `Feedback de Projeto`, além de preencher os avaliadores pelo papel no projeto (`Coordenador(es)` para Projetistas; `Gerente` do departamento `Projetos` para Coordenadores).
+- **Isolamento total por contexto:** em avaliações de projeto, apenas o avaliado, os avaliadores daquele projeto e GP/Direx conseguem visualizar o registro (supervisores da diretoria de origem não têm acesso, mantendo os feedbacks de projeto separados dos 1:1s e da semestral de diretoria).
+- **Pré-requisito de configuração:** mantenha o campo `Gerente` do departamento `Projetos` (em `Funcionários > Departamentos > Projetos`) preenchido com a liderança da Diretoria de Projetos para que as avaliações de Coordenadores já apontem para o avaliador correto.
+- **No Offboarding:** ao desligar um membro com projetos ativos, o sistema encerra automaticamente sua participação na `Equipe do Projeto` (preservando o histórico com data de fim) e, se ele era Coordenador, transfere a coordenação para o responsável escolhido em `Transferir pendências para`.
 
 <!-- TODO: print da aba Avaliações na ficha do funcionário com botão Nova Avaliação -->
 

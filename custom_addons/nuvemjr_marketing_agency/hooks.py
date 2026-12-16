@@ -1361,6 +1361,91 @@ def ensure_subscription_and_appraisal_setup(env):
                 tmpl.sudo().with_context(lang=lang_code).write(vals)
 
 
+def ensure_project_appraisal_setup(env):
+    """Garante os templates de avaliação de projeto e backfill de Coordenadores na equipe."""
+    Template = env["hr.appraisal.template"].sudo()
+    IrModelData = env["ir.model.data"].sudo()
+
+    template_specs = [
+        (
+            "appraisal_tmpl_projeto_projetista",
+            "Avaliação de Projeto — Projetista",
+            (
+                "<div><h3>Autoavaliação no Projeto — Projetista</h3>"
+                "<p><strong>1. Principais entregas e responsabilidades assumidas no projeto:</strong></p><p></p>"
+                "<p><strong>2. Cumprimento de prazos, qualidade e organização nas tarefas:</strong></p><p></p>"
+                "<p><strong>3. Comunicação e colaboração com a coordenação e o restante da equipe:</strong></p><p></p>"
+                "<p><strong>4. Principais aprendizados e pontos de melhoria para os próximos projetos:</strong></p><p></p>"
+                "</div>"
+            ),
+            (
+                "<div><h3>Avaliação da Coordenação do Projeto</h3>"
+                "<p><strong>1. Qualidade técnica e consistência das entregas realizadas:</strong></p><p></p>"
+                "<p><strong>2. Autonomia, comprometimento com prazos e proatividade:</strong></p><p></p>"
+                "<p><strong>3. Trabalho em equipe, comunicação e abertura a feedbacks:</strong></p><p></p>"
+                "<p><strong>4. Destaques positivos e recomendações para os próximos projetos:</strong></p><p></p>"
+                "</div>"
+            ),
+        ),
+        (
+            "appraisal_tmpl_projeto_coordenador",
+            "Avaliação de Projeto — Coordenador",
+            (
+                "<div><h3>Autoavaliação no Projeto — Coordenador</h3>"
+                "<p><strong>1. Condução do escopo, cronograma e qualidade das entregas ao cliente:</strong></p><p></p>"
+                "<p><strong>2. Gestão da equipe de projetistas (delegação, acompanhamento e feedbacks):</strong></p><p></p>"
+                "<p><strong>3. Relacionamento com o cliente e gestão de riscos/imprevistos:</strong></p><p></p>"
+                "<p><strong>4. Aprendizados de liderança e pontos de evolução:</strong></p><p></p>"
+                "</div>"
+            ),
+            (
+                "<div><h3>Avaliação da Diretoria de Projetos</h3>"
+                "<p><strong>1. Planejamento, controle de escopo, prazos e ritos do projeto:</strong></p><p></p>"
+                "<p><strong>2. Liderança, apoio técnico/emocional e engajamento dos projetistas:</strong></p><p></p>"
+                "<p><strong>3. Qualidade da entrega final, postura e experiência percebida pelo cliente:</strong></p><p></p>"
+                "<p><strong>4. Pontos fortes e direcionamentos para próximas coordenações:</strong></p><p></p>"
+                "</div>"
+            ),
+        ),
+    ]
+    for xmlid_name, desc, emp_html, mgr_html in template_specs:
+        full_xmlid = f"nuvemjr_marketing_agency.{xmlid_name}"
+        rec = env.ref(full_xmlid, raise_if_not_found=False)
+        if not rec:
+            rec = Template.search([("description", "=", desc)], limit=1)
+            if not rec:
+                rec = Template.create(
+                    {
+                        "description": desc,
+                        "appraisal_employee_feedback_template": emp_html,
+                        "appraisal_manager_feedback_template": mgr_html,
+                    }
+                )
+            IrModelData.create(
+                {
+                    "name": xmlid_name,
+                    "module": "nuvemjr_marketing_agency",
+                    "model": "hr.appraisal.template",
+                    "res_id": rec.id,
+                    "noupdate": True,
+                }
+            )
+
+    active_projects = (
+        env["project.project"]
+        .sudo()
+        .search(
+            [
+                ("active", "=", True),
+                ("is_template", "=", False),
+                ("user_id", "!=", False),
+            ]
+        )
+    )
+    if active_projects:
+        active_projects._sync_user_id_to_project_member()
+
+
 def _clean_migrated_sub_line_name(raw_name):
     """Normaliza descrição de linha de fatura futura removendo sufixos de mês específico."""
     import re
@@ -1539,6 +1624,7 @@ def post_init_hook(env):
     ensure_nuvemjr_roles_and_mappings(env)
     ensure_horizonte_department_metadata(env)
     ensure_subscription_and_appraisal_setup(env)
+    ensure_project_appraisal_setup(env)
     deduplicate_brazilian_cities(env)
     apply_nuvemjr_brazilian_localization(env)
     apply_nuvemjr_website_setup(env)

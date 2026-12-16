@@ -88,7 +88,18 @@ O quadro principal tem 6 etapas:
 
 Para categorizar os projetos, use as tags oficiais: `Social Media`, `Tráfego Pago`, `Real Time`, `Eventos`, `Branding`, `Design`, `Foto & Vídeo`, `Capacitação` e `Retainer Mensal`.
 
-Antes de começar a execução, abra as configurações do projeto para definir quem é o Gerente do Projeto, preencher a Data planejada (início e fim) e cadastrar os Marcos (Milestones) das entregas principais.
+Antes de começar a execução, abra as configurações do projeto para definir quem é o Gerente do Projeto, preencher a Data planejada (início e fim), cadastrar os Marcos (Milestones) das entregas principais e montar a equipe na aba **Equipe do Projeto**.
+
+### Equipe do Projeto (Coordenadores e Projetistas) e Avaliações
+
+Como os membros da Nuvem Jr. atuam em projetos independentemente da sua diretoria de origem, cada projeto conta com a aba **Equipe do Projeto** para registrar quem atua como **Coordenador do Projeto** e quem atua como **Projetista**:
+
+- **Sincronização automática:** ao definir ou alterar o `Gerente do Projeto`, o membro entra automaticamente como `Coordenador do Projeto` na aba `Equipe do Projeto` (e é possível adicionar co-coordenadores se o projeto tiver mais de um).
+- **Quem avalia quem no projeto:**
+  - **Projetistas** são avaliados pelo(s) **Coordenador(es) do Projeto**.
+  - **Coordenadores do Projeto** são avaliados pela **Liderança da Diretoria de Projetos** (`Gerente` configurado no departamento `Projetos` — caso ele mesmo seja o coordenador, o sistema usa seu supervisor direto como fallback).
+- **Como gerar avaliações:** clique no botão **Gerar Avaliações** no topo do projeto (ou **Gerar Avaliações da Equipe** dentro da aba `Equipe do Projeto`). No encerramento de projetos pontuais ou ao fechar um ciclo em retainers mensais, revise a lista de membros, a `Data Limite` e escolha se deseja criar em rascunho ou confirmar e notificar na hora.
+- **Privacidade:** as avaliações de projeto são totalmente isoladas por contexto — apenas o avaliado, os avaliadores daquela avaliação e Gestão de Pessoas / Diretoria Executiva têm acesso. O supervisor da diretoria de origem não enxerga a avaliação de projeto do seu liderado, e o Coordenador do Projeto não enxerga os 1:1s ou avaliações semestrais de diretoria dos seus projetistas.
 
 ---
 
