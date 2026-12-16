@@ -1,4 +1,4 @@
-site_name: ERP Nuvem Jr. — Documentação
+site_name: ERP Nuvem Jr. - Documentação
 
 theme:
   name: material
@@ -63,12 +63,18 @@ nav:
       - Primeiros Passos no Odoo: diretoria/primeiros-passos.md
       - "De-para: ClickUp para o Odoo": diretoria/comparativo-clickup-odoo.md
       - Roteiro de Testes da Diretoria: diretoria/roteiro-testes-diretoria.md
-      - Guia — Comercial: diretoria/guia-comercial.md
-      - Guia — Projetos: diretoria/guia-projetos.md
-      - Guia — Gestão de Pessoas (GP): diretoria/guia-gestao-de-pessoas.md
+      - Guia Comercial: diretoria/guia-comercial.md
+      - Guia de Projetos: diretoria/guia-projetos.md
+      - Guia de Gestão de Pessoas (GP): diretoria/guia-gestao-de-pessoas.md
   - Arquitetura:
       - Entendendo o Odoo & OCA: arquitetura/entendendo-odoo.md
       - Visão Geral: arquitetura/visao-geral.md
       - Estrutura do Repositório: arquitetura/estrutura-repositorio.md
       - Dependências OCA & MuK: arquitetura/dependencias-oca.md
       - Decisões Arquiteturais (ADRs): arquitetura/decisoes-arquiteturais.md
+  - Operações & VPS:
+      - Setup Local & Homologação: operacoes/setup-local.md
+      - Deploy e Rollback: operacoes/deploy-e-rollback.md
+      - VPS e Segurança: operacoes/vps-e-seguranca.md
+      - Cloudflare Tunnel: operacoes/cloudflare-tunnel.md
+      - Backups e Restore (DR): operacoes/backups-e-restore.md

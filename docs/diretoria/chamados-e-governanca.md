@@ -1,6 +1,6 @@
 # Chamados e Governança
 
-Para evitar solicitações perdidas em conversas paralelas no WhatsApp, toda demanda de suporte, correção ou evolução do **ERP Nuvem Jr.** segue um fluxo único de governança entre a Nuvem Jr. e a EJ parceira de desenvolvimento.
+Para evitar solicitações perdidas em conversas paralelas no WhatsApp, toda demanda de suporte, correção ou evolução do **ERP Nuvem Jr.** segue um fluxo único de governança entre a Nuvem Jr. e a equipe de desenvolvimento.
 
 ---
 
@@ -12,15 +12,15 @@ Cabe ao Ponto Focal Interno:
 
 1. **Receber as demandas** dos membros e diretorias da Nuvem Jr.
 2. **Filtrar dúvidas operacionais** (verificando se já não existe resposta nos [Guias Operacionais](guias-operacionais.md) ou se é apenas questão de permissão/uso).
-3. **Priorizar o que realmente importa** para a gestão antes de acionar a EJ parceira.
-4. **Formalizar o chamado** no canal oficial combinado, garantindo que a descrição tenha todas as informações necessárias para o time técnico agir sem idas e vindas.
+3. **Priorizar o que realmente importa** para a gestão antes de acionar a equipe de desenvolvimento.
+4. **Formalizar o chamado** nos formulários oficiais no Notion, garantindo que a descrição tenha todas as informações necessárias para o time técnico agir sem idas e vindas.
 
 !!! info "Regra de ouro da comunicação"
-    Membros não devem abrir demandas técnicas diretamente com desenvolvedores da EJ parceira no WhatsApp privado. Em caso de **emergência real (ERP fora do ar)**, acione o Ponto Focal Interno imediatamente para que ele dispare o chamado urgente.
+    Membros não devem abrir demandas técnicas diretamente com desenvolvedores no WhatsApp privado. Em caso de **emergência real (ERP fora do ar)**, acione o Ponto Focal Interno imediatamente para que ele dispare o chamado urgente.
 
 ---
 
-## Taxonomia de Chamados
+## Categorias de chamados
 
 Ao abrir um chamado, classifique-o em um dos tipos abaixo e inclua as informações correspondentes:
 
@@ -37,25 +37,36 @@ Ao abrir um chamado, classifique-o em um dos tipos abaixo e inclua as informaç�
 
 ---
 
-## Template copiável de chamado
+## Como abrir um chamado (formulários no Notion)
 
-Copie o modelo abaixo, preencha os campos e envie ao Ponto Focal Interno (ou registre diretamente no quadro oficial de chamados):
+Os chamados de **bug** e de **solicitação de função (feature request)** são abertos diretamente pelos formulários oficiais no Notion. Campos de gestão como **Prioridade**, **Status** e **Data alvo** não precisam ser preenchidos por quem abre o chamado: eles são definidos e atualizados pelo time de desenvolvimento no quadro `Public Roadmap`.
 
-```text
-[TIPO]: Bug (Urgente) / Bug (Normal) / Melhoria / Nova Feature / Acesso / Dados / Infra / Docs
-[TÍTULO CURTO]: Ex.: Erro ao gerar QR Code Pix na fatura #123
+### 1. Reportar um bug
 
-1. O que aconteceu:
-Descreva de forma objetiva o problema ou a necessidade.
+- **Formulário:** [Abrir chamado de Bug no Notion](https://puffy-nerine-153.notion.site/28813b772d64822692b00168449f5eca?pvs=105)
+- **Campos do formulário:**
+  - `Título`: resumo curto do problema encontrado.
+  - `Tipo` *(múltipla escolha)*: categoria do chamado.
+  - `Seu email`: usado para agradecer e avisar quando o bug for resolvido.
+  - `Como reproduzir o bug`: descreva como o erro aconteceu e o passo a passo que você fez até chegar nele.
 
-2. Onde aconteceu:
-Informe o módulo, menu ou tela do ERP (e cole o link da página, se houver).
+### 2. Solicitação de função (feature request)
 
-3. Print ou evidência:
-Anexe captura de tela ou copie a mensagem de erro exibida.
+- **Formulário:** [Abrir Solicitação de Função no Notion](https://puffy-nerine-153.notion.site/c7413b772d64830d87eb8162f69ec52c?pvs=105)
+- **Campos do formulário:**
+  - `Seu email`: para informar o andamento da solicitação assim que possível.
+  - `Nome para a sua ideia`: título curto da funcionalidade ou melhoria.
+  - `Dê mais detalhes`: qual problema resolve e como deveria funcionar.
+  - `Módulo` *(múltipla escolha)*: em qual área ou módulo do ERP a ideia se encaixa.
+  - `Anexo`: print, rascunho ou arquivo de apoio (opcional).
 
-4. Urgência e impacto:
-- Baixa (pode esperar o próximo ciclo)
-- Média (atrapalha a rotina, mas há contorno)
-- Alta (trava operação crítica ou impede o uso do sistema)
-```
+!!! note "Respostas públicas na web"
+    No formulário de **Solicitação de Função**, as respostas ficam visíveis no quadro público do roadmap na web. Não inclua senhas, dados pessoais de clientes ou informações confidenciais na descrição ou nos anexos.
+
+### Classificação interna do time de desenvolvimento
+
+Após a abertura do chamado, a equipe técnica define:
+
+- **Prioridade:** `P1 🔥` (mais crítica), `P2`, `P3`, `P4` ou `P5` (menor urgência).
+- **Status:** `Considerando` (padrão inicial), `Planejando`, `Proxima na Fila`, `Em progesso`, `Em Teste`, `Implementado` ou `Rejeitado`.
+- **Data alvo:** previsão de entrega ou revisão quando o item entra no planejamento.

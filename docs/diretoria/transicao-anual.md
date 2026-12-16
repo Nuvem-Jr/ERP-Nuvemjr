@@ -11,7 +11,7 @@ Este checklist é **obrigatório em toda troca de Diretoria Executiva (Direx)**.
 
 - [ ] Transferir a propriedade/administração principal do **cofre de senhas institucional** para a nova Direx e revogar acessos de quem deixou a gestão.
 - [ ] Revisar os **gestores e donos do Google Shared Drive** onde ficam os backups do ERP e documentos estratégicos.
-- [ ] Conferir na **Cloudflare** quem possui acesso à conta da Nuvem Jr., garantindo que apenas a nova Direx (e os responsáveis necessários da EJ parceira) permaneçam autorizados.
+- [ ] Conferir na **Cloudflare** quem possui acesso à conta da Nuvem Jr., garantindo que apenas a nova Direx (e os responsáveis necessários da equipe de desenvolvimento) permaneçam autorizados.
 - [ ] Conferir na **Organização do GitHub da Nuvem Jr.** que pelo menos dois membros da nova Direx estão como *Owners* e remover ex-diretores que não precisam mais de acesso administrativo.
 - [ ] Validar que todos os itens da tabela de **Inventário de Contas e Cofre** no [Manual do Proprietário](manual-do-proprietario.md) estão atualizados e acessíveis pela nova gestão.
 
@@ -26,11 +26,11 @@ Este checklist é **obrigatório em toda troca de Diretoria Executiva (Direx)**.
 
 ---
 
-## 3. Alinhamento com a EJ Parceira
+## 3. Alinhamento com a Equipe de Desenvolvimento
 
-- [ ] Realizar a **reunião anual de handoff (1 hora)** entre a Direx entrante, a Direx sainte e a liderança da EJ parceira para repassar contexto, histórico e prioridades do ano.
-- [ ] Solicitar formalmente à EJ parceira a **rotação e limpeza de chaves SSH na VPS** (removendo chaves de ex-desenvolvedores da parceira que não atuam mais no projeto).
-- [ ] Confirmar e registrar quem são os novos **Pontos Focais** de ambos os lados (Ponto Focal Interno da Nuvem Jr. e Ponto Focal Técnico da EJ parceira).
+- [ ] Realizar a **reunião anual de handoff (1 hora)** entre a Direx entrante, a Direx sainte e os responsáveis da equipe de desenvolvimento para repassar contexto, histórico e prioridades do ano.
+- [ ] Solicitar formalmente à equipe de desenvolvimento a **rotação e limpeza de chaves SSH na VPS** (removendo chaves de ex-desenvolvedores que não atuam mais no projeto).
+- [ ] Confirmar e registrar quem são os novos **Pontos Focais** de ambos os lados (Ponto Focal Interno da Nuvem Jr. e Ponto Focal Técnico da equipe de desenvolvimento).
 - [ ] Revisar o canal oficial de abertura de chamados e o combinado de prazos/SLAs para bugs e melhorias.
 
 ---

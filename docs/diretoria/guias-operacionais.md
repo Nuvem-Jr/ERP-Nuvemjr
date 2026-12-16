@@ -54,6 +54,6 @@ Fluxos previstos para esta frente:
 
 ## Gestão de Pessoas (GP)
 
-Detalha o funil de Recrutamento e publicação de vagas no site, onboarding com sincronização automática de roles (e as travas de permissão para Direx e Adm-Fin), habilidades, avaliações semestrais/1:1s/Trainee, acompanhamento da Planilha de Horas, eventos internos e Offboarding com transferência de pendências para Alumni, Conselho ou bloqueio.
+Detalha o funil de Recrutamento e publicação de vagas no site, onboarding com sincronização automática de roles (e as travas de permissão para Direx e Adm-Fin), habilidades, avaliações semestrais/1:1s/Trainee, eventos internos e Offboarding com transferência de pendências para Alumni, Conselho ou bloqueio (além de nota sobre `Planilha de Horas`, opcional e não utilizada hoje).
 
 [Abrir guia completo de Gestão de Pessoas (GP)](guia-gestao-de-pessoas.md)

@@ -21,7 +21,7 @@ O **ERP Nuvem Jr.** é construído como **configuração como código** sobre o 
 
 ```mermaid
 flowchart LR
-    U["Usuários\n(Nuvem Jr. / EJ Parceira)"] --> CF["Cloudflare Access & Tunnel\n(Borda + Túnel Seguro)"]
+    U["Usuários\n(Nuvem Jr. / Equipe de Desenvolvimento)"] --> CF["Cloudflare Access & Tunnel\n(Borda + Túnel Seguro)"]
     CF --> VPS["VPS Ubuntu\n(ERP isolado do site institucional)"]
     VPS --> ODOO["Odoo 20.0 + PostgreSQL"]
     ODOO -->|"Backup diário"| GDRIVE["Google Shared Drive\n(Conta Nuvem Jr.)"]
