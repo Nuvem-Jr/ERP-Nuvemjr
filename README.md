@@ -1,4 +1,4 @@
-# ERP Nuvem Jr. — Odoo 20.0 Community
+# ERP Nuvem Jr. Odoo 20.0 Community
 
 Configuracao como codigo do ERP da **Nuvem Jr.** (Empresa Junior de Consultoria em Marketing) sobre **Odoo 20.0 Community**.
 
