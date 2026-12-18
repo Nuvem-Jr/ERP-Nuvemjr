@@ -76,6 +76,7 @@
         "data/res_config_settings.xml",
         "data/hr_department_data.xml",
         "data/user_role_data.xml",
+        "data/home_action_data.xml",
         "data/security_menu_data.xml",
         "data/action_path_data.xml",
         "data/analytic_data.xml",
@@ -91,6 +92,7 @@
         "views/hr_appraisal_employee_views.xml",
         "views/hr_appraisal_project_views.xml",
         "views/hr_role_sync_views.xml",
+        "views/res_groups_views.xml",
         "views/l10n_br_cnpj_lookup_views.xml",
         "views/project_project_views.xml",
         "wizard/project_appraisal_wizard_views.xml",
@@ -120,6 +122,7 @@
             "nuvemjr_marketing_agency/static/src/scss/nuvemjr_backend.scss",
             "nuvemjr_marketing_agency/static/src/xml/color_scheme_systray.xml",
             "nuvemjr_marketing_agency/static/src/js/color_scheme_systray.js",
+            "nuvemjr_marketing_agency/static/src/js/apps_menu_auto_open.js",
         ],
         "web.assets_web_dark": [
             (

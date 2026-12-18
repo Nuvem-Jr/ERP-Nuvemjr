@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Exposição dos campos de ação inicial no formulário padrão de res.groups -->
+    <record id="view_groups_form_inherit_nuvemjr_home_action" model="ir.ui.view">
+        <field name="name">res.groups.form.inherit.nuvemjr.home.action</field>
+        <field name="model">res.groups</field>
+        <field name="inherit_id" ref="base.view_groups_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="before">
+                <group string="Página Inicial (Nuvem Jr.)" name="nuvemjr_home_action">
+                    <group>
+                        <field name="home_action_id" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="home_action_priority"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Exposição dos mesmos campos no formulário de Roles (base_user_role) -->
+    <record id="view_res_users_role_form_inherit_nuvemjr_home_action" model="ir.ui.view">
+        <field name="name">res.users.role.form.inherit.nuvemjr.home.action</field>
+        <field name="model">res.users.role</field>
+        <field name="inherit_id" ref="base_user_role.view_res_users_role_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="before">
+                <group string="Página Inicial (Nuvem Jr.)" name="nuvemjr_home_action">
+                    <group>
+                        <field name="home_action_id" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="home_action_priority"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

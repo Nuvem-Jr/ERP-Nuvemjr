@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+    <!--
+        Configuração como Código — Página Inicial por Grupo/Role (Nuvem Jr.)
+
+        Ordem de resolução no ir.http.session_info():
+          1. Ação Inicial individual do usuário (res.users.action_id).
+          2. Ação Inicial do grupo/role (home_action_id) com menor
+             (home_action_priority, sequence, id) entre user.sudo().all_group_ids.
+          3. Fallback: painel de apps do muk_web_theme (/odoo?open_apps=1).
+
+        Observação técnica:
+          As Roles são criadas em data/user_role_data.xml com noupdate="1".
+          Por isso, usamos <function model="res.users.role" name="write"> aqui
+          para aplicar declarativamente home_action_id e home_action_priority
+          a cada atualização (-u) sem alterar o flag noupdate nem os implied_ids
+          das Roles. Como res.users.role usa _inherits={"res.groups": "group_id"},
+          a escrita atualiza diretamente o res.groups associado.
+    -->
+
+    <!-- Comercial -> Funil do CRM -->
+    <function model="res.users.role" name="write">
+        <value eval="[ref('nuvemjr_marketing_agency.role_nuvemjr_comercial')]"/>
+        <value eval="{
+            'home_action_id': ref('crm.crm_lead_action_pipeline'),
+            'home_action_priority': 10,
+        }"/>
+    </function>
+
+    <!-- GP (Gestão de Pessoas) -> Painel de Funcionários -->
+    <function model="res.users.role" name="write">
+        <value eval="[ref('nuvemjr_marketing_agency.role_nuvemjr_gp')]"/>
+        <value eval="{
+            'home_action_id': ref('hr.open_view_employee_list_my'),
+            'home_action_priority': 10,
+        }"/>
+    </function>
+
+    <!--
+        Exemplos comentados para inclusão futura de outras diretorias:
+
+    Projetos -> Lista/Kanban de Projetos:
+    <function model="res.users.role" name="write">
+        <value eval="[ref('nuvemjr_marketing_agency.role_nuvemjr_projetos')]"/>
+        <value eval="{
+            'home_action_id': ref('project.open_view_project_all'),
+            'home_action_priority': 10,
+        }"/>
+    </function>
+
+    Marketing -> Campanhas / Email Marketing:
+    <function model="res.users.role" name="write">
+        <value eval="[ref('nuvemjr_marketing_agency.role_nuvemjr_marketing')]"/>
+        <value eval="{
+            'home_action_id': ref('mass_mailing.mailing_mailing_action_mail'),
+            'home_action_priority': 10,
+        }"/>
+    </function>
+
+    Financeiro (Administrativo-Financeiro) -> Painel Contábil:
+    <function model="res.users.role" name="write">
+        <value eval="[ref('nuvemjr_marketing_agency.role_nuvemjr_adm_fin')]"/>
+        <value eval="{
+            'home_action_id': ref('account.open_account_journal_dashboard_kanban'),
+            'home_action_priority': 10,
+        }"/>
+    </function>
+
+    Diretoria Executiva -> Dashboards (maior prioridade = menor número):
+    <function model="res.users.role" name="write">
+        <value eval="[ref('nuvemjr_marketing_agency.role_nuvemjr_diretoria')]"/>
+        <value eval="{
+            'home_action_id': ref('spreadsheet_dashboard.ir_actions_dashboard_action'),
+            'home_action_priority': 5,
+        }"/>
+    </function>
+    -->
+</odoo>

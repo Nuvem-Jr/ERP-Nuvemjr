@@ -18,6 +18,15 @@ list_db = False
 
 Os scripts `update_odoo_service_conf.ps1` e `update_odoo_service_conf.sh` garantem automaticamente essas duas configurações.
 
+### Regra obrigatória na Cloudflare (`X-Forwarded-Host`)
+
+No **Odoo 20.0**, o middleware `ProxyFix` só é ativado quando **`proxy_mode = True` e o cabeçalho `X-Forwarded-Host` está presente** na requisição. Como o **Cloudflare Tunnel (`cloudflared`)** não envia `X-Forwarded-Host` por padrão, sem essa regra o Odoo gera redirecionamentos e URLs de callback (como `/auth_oauth/signin` no Login com Google) com **`http://`** em vez de **`https://`**, causando erro `redirect_uri_mismatch`.
+
+Configure na zona Cloudflare (**Rules → Transform Rules → Modify Request Header**, fase `http_request_late_transform`):
+
+- **Expressão:** `(http.host in {"erp.vitorkunz.com.br" "erp1.vitorkunz.com.br"})`
+- **Ação:** `Set dynamic` → header `X-Forwarded-Host` = `http.host`
+
 ---
 
 ## 2. Uso do script `setup_cloudflare_tunnel`
@@ -90,6 +99,7 @@ Conecta o ambiente ao túnel nomeado criado no painel **Cloudflare Zero Trust �
 Quando a Nuvem Jr. realizar a virada dos domínios temporários para o domínio definitivo:
 
 - [ ] No **Cloudflare Zero Trust → Tunnels**, configurar o *Public Hostname* `erp.nuvemjr.com.br` apontando para `http://127.0.0.1:8069`.
+- [ ] Na zona `nuvemjr.com.br` (**Rules → Transform Rules → Modify Request Header**), criar a regra que define `X-Forwarded-Host = http.host` para `erp.nuvemjr.com.br`.
 - [ ] No **Cloudflare Pages** (`erp-nuvemjr-docs`), associar o domínio customizado `docs.nuvemjr.com.br` e confirmar o registro DNS `CNAME` proxied na zona `nuvemjr.com.br`.
 - [ ] No **Cloudflare Access**, replicar/atualizar as aplicações protegidas e as políticas de e-mails liberados para `docs.nuvemjr.com.br` (e quaisquer rotas restritas em `*.nuvemjr.com.br`).
 - [ ] No Odoo (`?debug=1` → Parâmetros do Sistema), atualizar `web.base.url` para `https://erp.nuvemjr.com.br` e confirmar `web.base.url.freeze = True`.
