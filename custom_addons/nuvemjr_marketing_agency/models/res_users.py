@@ -1,4 +1,10 @@
-from odoo import Command, fields, models
+import logging
+
+from odoo import Command, api, fields, models
+
+_logger = logging.getLogger(__name__)
+
+NUVEMJR_GOOGLE_OAUTH_DOMAIN = "nuvemjr.com.br"
 
 
 class ResUsers(models.Model):
@@ -78,3 +84,61 @@ class ResUsers(models.Model):
                 }
             )
             user.set_groups_from_roles(force=True)
+
+    @api.model
+    def _try_link_existing_nuvemjr_google_user(self, provider, oauth_uid, validation):
+        """Vincula com segurança um usuário ativo @nuvemjr.com.br já existente no 1º login Google."""
+        if not oauth_uid:
+            return False
+        if validation.get("email_verified") is not True:
+            return False
+
+        email = (validation.get("email") or "").strip().lower()
+        domain_suffix = f"@{NUVEMJR_GOOGLE_OAUTH_DOMAIN}"
+        if not email.endswith(domain_suffix):
+            return False
+
+        hosted_domain = validation.get("hd")
+        if hosted_domain and str(hosted_domain).strip().lower() != NUVEMJR_GOOGLE_OAUTH_DOMAIN:
+            return False
+
+        Users = self.sudo()
+        existing_binding = Users.with_context(active_test=False).search(
+            [("oauth_provider_id", "=", provider), ("oauth_uid", "=", oauth_uid)],
+            limit=1,
+        )
+        if existing_binding:
+            return False
+
+        candidates = Users.with_context(active_test=True).search(
+            [("login", "=ilike", email)],
+            limit=2,
+        )
+        if len(candidates) != 1:
+            return False
+
+        candidate = candidates[0]
+        if candidate.oauth_uid or candidate.oauth_provider_id:
+            return False
+
+        candidate.write(
+            {
+                "oauth_provider_id": provider,
+                "oauth_uid": oauth_uid,
+            }
+        )
+        _logger.info(
+            "Vinculada conta Google OAuth ao usuário existente %s (id=%s).",
+            candidate.login,
+            candidate.id,
+        )
+        return True
+
+    @api.model
+    def _auth_oauth_signin(self, provider, validation, params):
+        google_provider = self.env.ref("auth_oauth.provider_google", raise_if_not_found=False)
+        if google_provider and provider == google_provider.id:
+            oauth_uid = validation.get("user_id")
+            if oauth_uid:
+                self._try_link_existing_nuvemjr_google_user(provider, oauth_uid, validation)
+        return super()._auth_oauth_signin(provider, validation, params)

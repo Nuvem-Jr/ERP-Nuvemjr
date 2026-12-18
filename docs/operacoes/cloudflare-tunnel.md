@@ -93,4 +93,5 @@ Quando a Nuvem Jr. realizar a virada dos domínios temporários para o domínio 
 - [ ] No **Cloudflare Pages** (`erp-nuvemjr-docs`), associar o domínio customizado `docs.nuvemjr.com.br` e confirmar o registro DNS `CNAME` proxied na zona `nuvemjr.com.br`.
 - [ ] No **Cloudflare Access**, replicar/atualizar as aplicações protegidas e as políticas de e-mails liberados para `docs.nuvemjr.com.br` (e quaisquer rotas restritas em `*.nuvemjr.com.br`).
 - [ ] No Odoo (`?debug=1` → Parâmetros do Sistema), atualizar `web.base.url` para `https://erp.nuvemjr.com.br` e confirmar `web.base.url.freeze = True`.
+- [ ] No **Google Cloud Console** (cliente OAuth do Login com Google), adicionar `https://erp.nuvemjr.com.br/auth_oauth/signin` nos *Authorized redirect URIs* e remover as URIs temporárias após validar o acesso.
 - [ ] Testar login, carregamento de assets/CSS, geração de links em e-mails e desativar/redirecionar as rotas temporárias de `*.vitorkunz.com.br`.

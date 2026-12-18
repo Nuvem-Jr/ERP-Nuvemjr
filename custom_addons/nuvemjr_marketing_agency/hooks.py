@@ -1614,6 +1614,19 @@ def migrate_future_draft_invoices_to_subscriptions(env):
         moves.write({"subscription_id": sub.id, "invoice_origin": sub.name})
 
 
+def ensure_google_oauth_setup(env):
+    """Aplica hardening padrão do Login com Google sem sobrescrever client_id ou web.base.url."""
+    openerp_provider = env.ref("auth_oauth.provider_openerp", raise_if_not_found=False)
+    if openerp_provider and openerp_provider.enabled:
+        openerp_provider.sudo().write({"enabled": False})
+
+    icp = env["ir.config_parameter"].sudo()
+    if not icp.get_bool("auth_oauth.authorization_header"):
+        icp.set_bool("auth_oauth.authorization_header", True)
+    if icp.get_str("auth_signup.invitation_scope") != "b2b":
+        icp.set_str("auth_signup.invitation_scope", "b2b")
+
+
 def post_init_hook(env):
     _configure_crm_stages(env)
     _link_service_income_account(env)
@@ -1634,3 +1647,4 @@ def post_init_hook(env):
     migrate_existing_members_to_roles(env)
     ensure_test_role_users(env)
     _set_default_sidebar_invisible(env)
+    ensure_google_oauth_setup(env)
