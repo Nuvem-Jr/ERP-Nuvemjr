@@ -1,4 +1,4 @@
-# Guia de Marketing — Social Media (Buffer)
+# Guia Operacional: Diretoria de Marketing
 
 Este guia explica como o time de Marketing da Nuvem Jr. usa o módulo **Social Media** do ERP para planejar, publicar, agendar e acompanhar os resultados do Instagram (e futuros canais conectados ao Buffer) diretamente pelo Odoo.
 
