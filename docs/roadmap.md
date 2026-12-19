@@ -1,7 +1,7 @@
 # Roadmap do ERP Nuvem Jr.
 
 > Fonte: [Notion: Roadmap Odoo Community](https://puffy-nerine-153.notion.site/Roadmap-Odoo-Community-9b413b772d6483a9b70101e1b974aaf4)  
-> Última sincronização automática: **19/12/2026 17:00 (BRT)**
+> Última sincronização automática: **19/12/2026 19:53 (BRT)**
 
 Esta página é sincronizada automaticamente a cada hora com o banco `Public Roadmap` no Notion.
 Para reportar um bug ou sugerir uma funcionalidade, use os formulários em [Chamados e governança](diretoria/chamados-e-governanca.md).
@@ -37,8 +37,8 @@ Para reportar um bug ou sugerir uma funcionalidade, use os formulários em [Cham
 | Item | Data alvo | Módulo / Diretoria | Prioridade | Tipo | Detalhes |
 | --- | --- | --- | --- | --- | --- |
 | Configurar Shared Drive do Google, Service Account e agendar backup diário automático | 18/12/2026 | Configurações | P1 🔥 | Infraestrutura / Operação | Criar Shared Drive no Google Workspace, habilitar Google Drive API no Google Cloud, gerar Service Account JSON como Gerenciador de Conteúdo e agendar backup diário às 03:00 via scripts/backup_to_gdrive.ps1 -RegisterScheduledTask. |
+| Pagina de Login do Portal de Documentação | 22/12/2026 | Outros | P2 | Documentação | — |
 | Criar guias de uso, tutoriais por diretoria | 12/03/2027 | Outros, Configurações | P2 | Documentação | Publicar playbooks práticos com passo a passo e capturas de tela para cada diretoria (Planejamento Estratégico, CRM/Vendas, Projetos/Social Media, Faturamento/Assinaturas e Funcionários/Avaliações), incluindo tabela "Como Era vs. Como Fica" para onboarding dos membros. |
-| Pagina de Login do Portal de Documentação | — | — | — | — | — |
 
 ---
 
