@@ -1,0 +1,666 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* social_media_buffer
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 13:54+0000\n"
+"PO-Revision-Date: 2026-12-19 13:55+0000\n"
+"Last-Translator: Nuvem Jr.\n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_account.py:0
+msgid "Account %(account)s has no Buffer channel ID configured."
+msgstr "A conta %(account)s não possui um ID de canal do Buffer configurado."
+
+#. module: social_media_buffer
+#: model:ir.model,name:social_media_buffer.model_social_account
+msgid "Account Linked to a Social Media"
+msgstr "Conta vinculada a uma rede social"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account_buffer_channel__already_linked
+msgid "Already Linked"
+msgstr "Já vinculado"
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_media.py:0
+#: code:addons/social_media_buffer/wizards/wizard_social_account.py:0
+msgid "Associate %(media)s account"
+msgstr "Associar conta %(media)s"
+
+#. module: social_media_buffer
+#: model:ir.model,name:social_media_buffer.model_wizard_social_account
+msgid "Associate Social Media Account"
+msgstr "Associar conta de rede social"
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_post.py:0
+msgid ""
+"At least one image or video is required when posting to Instagram via "
+"Buffer."
+msgstr ""
+"É obrigatório anexar pelo menos uma imagem ou vídeo ao publicar no Instagram "
+"via Buffer."
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_account__buffer_scheduling_type__automatic
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__wizard_social_account__buffer_scheduling_type__automatic
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__wizard_social_account_buffer_channel__scheduling_type__automatic
+msgid "Automatic"
+msgstr "Automático"
+
+#. module: social_media_buffer
+#: model_terms:ir.ui.view,arch_db:social_media_buffer.wizard_social_account_view_form_inherit_buffer
+msgid "Available Buffer Channels"
+msgstr "Canais disponíveis no Buffer"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account_buffer_channel__avatar_url
+msgid "Avatar Url"
+msgstr "URL do avatar"
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_account__buffer_service__bluesky
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__wizard_social_account_buffer_channel__service__bluesky
+msgid "Bluesky"
+msgstr "Bluesky"
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_media__media_type__buffer
+#: model_terms:ir.ui.view,arch_db:social_media_buffer.social_account_view_form_inherit_buffer
+msgid "Buffer"
+msgstr "Buffer"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account__buffer_api_key
+msgid "Buffer API Key"
+msgstr "Chave da API do Buffer"
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_account.py:0
+msgid "Buffer API key is missing on account %(account)s."
+msgstr "A chave da API do Buffer está ausente na conta %(account)s."
+
+#. module: social_media_buffer
+#: model_terms:ir.ui.view,arch_db:social_media_buffer.social_account_view_form_inherit_buffer
+msgid "Buffer Channel ID"
+msgstr "ID do canal no Buffer"
+
+#. module: social_media_buffer
+#: model:ir.model,name:social_media_buffer.model_wizard_social_account_buffer_channel
+msgid "Buffer Channel Selection Line"
+msgstr "Linha de seleção de canal do Buffer"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account__buffer_channel_ids
+msgid "Buffer Channels"
+msgstr "Canais do Buffer"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account__buffer_channels_fetched
+msgid "Buffer Channels Fetched"
+msgstr "Canais do Buffer carregados"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_account__buffer_organization_id
+msgid "Buffer Organization ID"
+msgstr "ID da organização no Buffer"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_account__buffer_service
+msgid "Buffer Service"
+msgstr "Serviço no Buffer"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_post_account__buffer_post_status
+msgid "Buffer Status"
+msgstr "Status no Buffer"
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_post_account.py:0
+msgid "Buffer did not return a post ID for the publication."
+msgstr "O Buffer não retornou um ID para a publicação."
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_account.py:0
+msgid ""
+"Buffer's upload service rejected your API key (missing 'assets:write' "
+"scope?), and your Odoo base URL (%(url)s) is local so Buffer cannot download"
+" the file directly. Enable 'assets:write' on your Buffer API key or expose "
+"Odoo via HTTPS (e.g., Cloudflare Tunnel)."
+msgstr ""
+"O serviço de upload do Buffer recusou sua chave de API (falta o escopo "
+"'assets:write'?) e a URL base do seu Odoo (%(url)s) é local, impedindo que o "
+"Buffer baixe o arquivo diretamente. Ative o escopo 'assets:write' na sua "
+"chave do Buffer ou exponha o Odoo via HTTPS (ex.: Cloudflare Tunnel)."
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_account.py:0
+msgid "Channel %(ref)s was not found in your Buffer account."
+msgstr "O canal %(ref)s não foi encontrado na sua conta do Buffer."
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account_buffer_channel__channel_id
+msgid "Channel ID"
+msgstr "ID do canal"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account_buffer_channel__name
+msgid "Channel Name"
+msgstr "Nome do canal"
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_post.py:0
+msgid ""
+"Click 'Post' to send this scheduled post directly to Buffer's queue (it will"
+" be published automatically by Buffer even if Odoo is offline)."
+msgstr ""
+"Clique em 'Postar' para enviar este post agendado diretamente para a fila "
+"do Buffer (ele será publicado automaticamente pelo Buffer mesmo que o Odoo "
+"esteja offline)."
+
+#. module: social_media_buffer
+#: model:ir.model,name:social_media_buffer.model_social_post
+msgid "Content to Publish on Social Media"
+msgstr "Conteúdo para publicar em redes sociais"
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_account.py:0
+msgid "Could not delete the post from Buffer: %(error)s"
+msgstr "Não foi possível excluir o post do Buffer: %(error)s"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account_buffer_channel__create_uid
+msgid "Created by"
+msgstr "Criado por"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account_buffer_channel__create_date
+msgid "Created on"
+msgstr "Criado em"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_account__display_name
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_media__display_name
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_post__display_name
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_post_account__display_name
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account__display_name
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account_buffer_channel__display_name
+msgid "Display Name"
+msgstr "Nome de exibição"
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_account__buffer_service__facebook
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__wizard_social_account_buffer_channel__service__facebook
+msgid "Facebook"
+msgstr "Facebook"
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_post__buffer_instagram_post_type__post
+msgid "Feed (Post / Carousel)"
+msgstr "Feed (Post / Carrossel)"
+
+#. module: social_media_buffer
+#: model_terms:ir.ui.view,arch_db:social_media_buffer.wizard_social_account_view_form_inherit_buffer
+msgid "Fetch Channels from Buffer"
+msgstr "Buscar canais do Buffer"
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/wizards/wizard_social_account.py:0
+msgid "Fetch your Buffer channels and select at least one channel to link."
+msgstr "Busque seus canais do Buffer e selecione pelo menos um para vincular."
+
+#. module: social_media_buffer
+#: model:ir.model.fields,help:social_media_buffer.field_social_post__buffer_instagram_post_type
+msgid ""
+"Format used when publishing to Instagram channels connected via Buffer."
+msgstr ""
+"Formato utilizado ao publicar em canais do Instagram conectados via Buffer."
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_account__buffer_service__googlebusiness
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__wizard_social_account_buffer_channel__service__googlebusiness
+msgid "Google Business"
+msgstr "Google Meu Negócio"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account_buffer_channel__username
+msgid "Handle / Username"
+msgstr "Arroba / Usuário"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_post__has_buffer_instagram
+msgid "Has Buffer Instagram"
+msgstr "Possui Instagram via Buffer"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_account__id
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_media__id
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_post__id
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_post_account__id
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account__id
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account_buffer_channel__id
+msgid "ID"
+msgstr "ID"
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_account__buffer_service__instagram
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__wizard_social_account_buffer_channel__service__instagram
+msgid "Instagram"
+msgstr "Instagram"
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_post.py:0
+msgid ""
+"Instagram (via Buffer) accepts at most %(limit)s characters per caption, and"
+" this post has %(length)s."
+msgstr ""
+"O Instagram (via Buffer) aceita no máximo %(limit)s caracteres por legenda, "
+"e este post tem %(length)s."
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_post.py:0
+msgid "Instagram Feed posts accept at most 1 video via Buffer."
+msgstr "Posts no Feed do Instagram aceitam no máximo 1 vídeo via Buffer."
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_post.py:0
+msgid ""
+"Instagram Feed posts via Buffer cannot mix images and videos in the same "
+"post."
+msgstr ""
+"Posts no Feed do Instagram via Buffer não podem misturar imagens e vídeos na "
+"mesma publicação."
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_post__buffer_instagram_post_type
+#: model_terms:ir.ui.view,arch_db:social_media_buffer.social_post_view_form_inherit_buffer
+msgid "Instagram Format"
+msgstr "Formato no Instagram"
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_post.py:0
+msgid "Instagram Reels require exactly 1 video and no images."
+msgstr "Reels do Instagram exigem exatamente 1 vídeo e nenhuma imagem."
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_post.py:0
+msgid "Instagram Stories accept a single image or a single video."
+msgstr "Stories do Instagram aceitam apenas uma imagem ou um único vídeo."
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_post.py:0
+msgid ""
+"Instagram carousels accept at most %(limit)s images, and this post has "
+"%(count)s."
+msgstr ""
+"Carrosséis do Instagram aceitam no máximo %(limit)s imagens, e este post tem "
+"%(count)s."
+
+#. module: social_media_buffer
+#: model:ir.module.module,summary:base.module_social_media_buffer
+msgid ""
+"Integration with Buffer's GraphQL API (Instagram Feed/Reels/Stories and "
+"other Buffer channels)."
+msgstr ""
+"Integração com a API GraphQL do Buffer (Instagram Feed/Reels/Stories e "
+"outros canais do Buffer)."
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account_buffer_channel__write_uid
+msgid "Last Updated by"
+msgstr "Última atualização por"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account_buffer_channel__write_date
+msgid "Last Updated on"
+msgstr "Última atualização em"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,help:social_media_buffer.field_social_post_account__buffer_post_status
+msgid ""
+"Latest status returned by Buffer (e.g., scheduled, sent, draft, error)."
+msgstr ""
+"Último status retornado pelo Buffer (ex.: scheduled, sent, draft, error)."
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account_buffer_channel__selected
+msgid "Link"
+msgstr "Vincular"
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/wizards/wizard_social_account.py:0
+msgid "Linked %(count)s Buffer channel(s): %(names)s"
+msgstr "%(count)s canal(is) do Buffer vinculado(s): %(names)s"
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_account__buffer_service__linkedin
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__wizard_social_account_buffer_channel__service__linkedin
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_account__buffer_service__mastodon
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__wizard_social_account_buffer_channel__service__mastodon
+msgid "Mastodon"
+msgstr "Mastodon"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_media__media_type
+msgid "Media Type"
+msgstr "Tipo de rede social"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account_buffer_channel__service
+msgid "Network"
+msgstr "Rede"
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/wizards/wizard_social_account.py:0
+msgid ""
+"No channels were found in the Buffer account associated with this API key."
+msgstr ""
+"Nenhum canal foi encontrado na conta do Buffer associada a esta chave de API."
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_account.py:0
+msgid "No remote Buffer ID."
+msgstr "Sem ID remoto no Buffer."
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__wizard_social_account_buffer_channel__scheduling_type__notification
+msgid "Notification"
+msgstr "Notificação"
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_account__buffer_scheduling_type__notification
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__wizard_social_account__buffer_scheduling_type__notification
+msgid "Notification (Mobile Reminder)"
+msgstr "Notificação (lembrete no celular)"
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_post.py:0
+msgid ""
+"Odoo is using a local base URL (%(url)s). Buffer media upload works directly"
+" if your API key has the 'assets:write' scope; otherwise expose Odoo via "
+"HTTPS (e.g., Cloudflare Tunnel)."
+msgstr ""
+"O Odoo está usando uma URL base local (%(url)s). O envio de mídia ao Buffer "
+"funciona diretamente se sua chave tiver o escopo 'assets:write'; caso "
+"contrário, exponha o Odoo via HTTPS (ex.: Cloudflare Tunnel)."
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account_buffer_channel__organization_name
+msgid "Organization"
+msgstr "Organização"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account_buffer_channel__organization_id
+msgid "Organization ID"
+msgstr "ID da organização"
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_account__buffer_service__other
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__wizard_social_account_buffer_channel__service__other
+msgid "Other"
+msgstr "Outro"
+
+#. module: social_media_buffer
+#: model_terms:ir.ui.view,arch_db:social_media_buffer.wizard_social_account_view_form_inherit_buffer
+msgid "Paste your Buffer personal API key..."
+msgstr "Cole sua chave pessoal da API do Buffer..."
+
+#. module: social_media_buffer
+#: model:ir.model.fields,help:social_media_buffer.field_wizard_social_account__buffer_api_key
+msgid ""
+"Personal API key generated at publish.buffer.com / developers.buffer.com."
+msgstr ""
+"Chave pessoal da API gerada em publish.buffer.com / developers.buffer.com."
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_account__buffer_service__pinterest
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__wizard_social_account_buffer_channel__service__pinterest
+msgid "Pinterest"
+msgstr "Pinterest"
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/wizards/wizard_social_account.py:0
+msgid "Please enter the new Buffer API Key."
+msgstr "Informe a nova chave da API do Buffer."
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/wizards/wizard_social_account.py:0
+msgid "Please enter your Buffer API Key first."
+msgstr "Informe sua chave da API do Buffer primeiro."
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/wizards/wizard_social_account.py:0
+msgid "Please enter your Buffer API Key."
+msgstr "Informe sua chave da API do Buffer."
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_account.py:0
+msgid "Post deleted from Buffer successfully."
+msgstr "Post excluído do Buffer com sucesso."
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_account.py:0
+msgid "Post was already removed from Buffer."
+msgstr "O post já havia sido removido do Buffer."
+
+#. module: social_media_buffer
+#: model:ir.model,name:social_media_buffer.model_social_post_account
+msgid "Publication of a Post on a Social Account"
+msgstr "Publicação de um post em uma conta social"
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_post__buffer_instagram_post_type__reel
+msgid "Reels"
+msgstr "Reels"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account__buffer_save_api_key
+msgid "Save as default Buffer API Key"
+msgstr "Salvar como chave padrão da API do Buffer"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account_buffer_channel__scheduling_type
+msgid "Scheduling"
+msgstr "Agendamento"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_account__buffer_scheduling_type
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account__buffer_scheduling_type
+msgid "Scheduling Type"
+msgstr "Tipo de agendamento"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_post__buffer_instagram_share_to_feed
+#: model_terms:ir.ui.view,arch_db:social_media_buffer.social_post_view_form_inherit_buffer
+msgid "Share Reel to Feed"
+msgstr "Compartilhar Reel no Feed"
+
+#. module: social_media_buffer
+#: model:ir.module.module,shortdesc:base.module_social_media_buffer
+msgid "Social Media Buffer"
+msgstr "Redes Sociais — Buffer"
+
+#. module: social_media_buffer
+#: model:ir.model,name:social_media_buffer.model_social_media
+msgid "Social Media Supported by the System"
+msgstr "Redes sociais suportadas pelo sistema"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,help:social_media_buffer.field_wizard_social_account__buffer_save_api_key
+msgid ""
+"Store this API key in System Parameters so administrators can link "
+"additional Buffer channels without pasting it again."
+msgstr ""
+"Armazena esta chave de API nos Parâmetros do Sistema para que "
+"administradores vinculem novos canais do Buffer sem precisar colá-la "
+"novamente."
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_post__buffer_instagram_post_type__story
+msgid "Story"
+msgstr "Story"
+
+#. module: social_media_buffer
+#: model_terms:ir.ui.view,arch_db:social_media_buffer.social_account_view_form_inherit_buffer
+msgid "Test Buffer Key"
+msgstr "Testar chave do Buffer"
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_account.py:0
+msgid "The Buffer API key is valid."
+msgstr "A chave da API do Buffer é válida."
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_account__buffer_service__threads
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__wizard_social_account_buffer_channel__service__threads
+msgid "Threads"
+msgstr "Threads"
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_account__buffer_service__tiktok
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__wizard_social_account_buffer_channel__service__tiktok
+msgid "TikTok"
+msgstr "TikTok"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,help:social_media_buffer.field_social_post__has_buffer_instagram
+msgid ""
+"True when at least one selected account is an Instagram channel via Buffer."
+msgstr ""
+"Verdadeiro quando pelo menos uma conta selecionada é um canal do Instagram "
+"via Buffer."
+
+#. module: social_media_buffer
+#: model:ir.model.fields,help:social_media_buffer.field_social_account__buffer_service
+msgid "Underlying social network connected inside Buffer."
+msgstr "Rede social real conectada dentro do Buffer."
+
+#. module: social_media_buffer
+#: model:ir.model.fields,help:social_media_buffer.field_social_account__buffer_scheduling_type
+msgid ""
+"Use 'Automatic' for Business/Creator accounts eligible for auto-publishing, "
+"or 'Notification' for personal profiles that require mobile confirmation."
+msgstr ""
+"Use 'Automático' para contas Business/Creator com publicação automática, ou "
+"'Notificação' para perfis pessoais que exigem confirmação no celular."
+
+#. module: social_media_buffer
+#: model_terms:ir.ui.view,arch_db:social_media_buffer.social_account_view_form_inherit_buffer
+msgid ""
+"Verify that this account's Buffer API key is accepted by api.buffer.com."
+msgstr ""
+"Verifica se a chave da API do Buffer desta conta é aceita por "
+"api.buffer.com."
+
+#. module: social_media_buffer
+#: model:ir.model.fields,help:social_media_buffer.field_social_post__buffer_instagram_share_to_feed
+msgid "Whether an Instagram Reel should also appear on the main profile grid."
+msgstr "Define se o Reel do Instagram também deve aparecer no feed do perfil."
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_wizard_social_account_buffer_channel__wizard_id
+msgid "Wizard"
+msgstr "Assistente"
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_account__buffer_service__twitter
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__wizard_social_account_buffer_channel__service__twitter
+msgid "X (Twitter)"
+msgstr "X (Twitter)"
+
+#. module: social_media_buffer
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__social_account__buffer_service__youtube
+#: model:ir.model.fields.selection,name:social_media_buffer.selection__wizard_social_account_buffer_channel__service__youtube
+msgid "YouTube"
+msgstr "YouTube"
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_account.py:0
+msgid "(No caption)"
+msgstr "(Sem legenda)"
+
+#. module: social_media_buffer
+#: model_terms:ir.ui.view,arch_db:social_media_buffer.social_account_view_form_inherit_buffer
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: social_media_buffer
+#: model_terms:ir.ui.view,arch_db:social_media_buffer.social_account_view_form_inherit_buffer
+msgid "Import posts and metrics from the last 30 days from Buffer."
+msgstr "Importa posts e métricas dos últimos 30 dias do Buffer."
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_post_account__buffer_follows_count
+msgid "New Follows"
+msgstr "Novos seguidores"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,field_description:social_media_buffer.field_social_account__buffer_new_follows_30d
+msgid "New Follows (30 days)"
+msgstr "Novos seguidores (30 dias)"
+
+#. module: social_media_buffer
+#: model:ir.model.fields,help:social_media_buffer.field_social_post_account__buffer_follows_count
+msgid "New followers gained from this post as reported by Buffer (Instagram)."
+msgstr "Novos seguidores ganhos a partir deste post segundo o Buffer (Instagram)."
+
+#. module: social_media_buffer
+#: model_terms:ir.ui.view,arch_db:social_media_buffer.social_account_view_form_inherit_buffer
+msgid "Sync Posts (30 days)"
+msgstr "Sincronizar Posts (30 dias)"
+
+#. module: social_media_buffer
+#. odoo-python
+#: code:addons/social_media_buffer/models/social_account.py:0
+msgid ""
+"Synchronized %(count)s Buffer post(s) and statistics from the last 30 days."
+msgstr ""
+"%(count)s post(s) e estatísticas do Buffer dos últimos 30 dias sincronizados."
+
+#. module: social_media_buffer
+#: model:ir.model.fields,help:social_media_buffer.field_social_account__buffer_new_follows_30d
+msgid ""
+"Total new followers gained from Buffer posts published in the last 30 days."
+msgstr ""
+"Total de novos seguidores ganhos com os posts do Buffer publicados nos últimos 30 dias."

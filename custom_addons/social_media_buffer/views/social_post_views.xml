@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Nuvem Jr.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="social_post_view_form_inherit_buffer" model="ir.ui.view">
+        <field name="name">social.post.view.form.inherit.buffer</field>
+        <field name="model">social.post</field>
+        <field name="inherit_id" ref="social_media_base.social_post_view_form" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//div[hasclass('o_social_form_grid')]"
+                position="inside"
+            >
+                <field name="has_buffer_instagram" invisible="1" />
+                <div
+                    class="o_social_form_field"
+                    invisible="not has_buffer_instagram"
+                >
+                    <label
+                        for="buffer_instagram_post_type"
+                        class="o_form_label"
+                    >Instagram Format</label>
+                    <field
+                        name="buffer_instagram_post_type"
+                        nolabel="1"
+                        readonly="state != 'draft' or content_locked"
+                    />
+                </div>
+                <div
+                    class="o_social_form_field"
+                    invisible="not has_buffer_instagram or buffer_instagram_post_type != 'reel'"
+                >
+                    <label
+                        for="buffer_instagram_share_to_feed"
+                        class="o_form_label"
+                    >Share Reel to Feed</label>
+                    <field
+                        name="buffer_instagram_share_to_feed"
+                        nolabel="1"
+                        readonly="state != 'draft' or content_locked"
+                    />
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -66,12 +66,14 @@ nav:
       - Guia Comercial: diretoria/guia-comercial.md
       - Guia de Projetos: diretoria/guia-projetos.md
       - Guia de Gestão de Pessoas (GP): diretoria/guia-gestao-de-pessoas.md
+      - Guia de Marketing (Social Media): diretoria/guia-marketing-social-media.md
   - Arquitetura:
       - Entendendo o Odoo & OCA: arquitetura/entendendo-odoo.md
       - Visão Geral: arquitetura/visao-geral.md
       - Estrutura do Repositório: arquitetura/estrutura-repositorio.md
       - Dependências OCA & MuK: arquitetura/dependencias-oca.md
       - Decisões Arquiteturais (ADRs): arquitetura/decisoes-arquiteturais.md
+      - Integração Social Media (Buffer): arquitetura/integracao-social-media-buffer.md
   - Operações & VPS:
       - Setup Local & Homologação: operacoes/setup-local.md
       - Deploy e Rollback: operacoes/deploy-e-rollback.md

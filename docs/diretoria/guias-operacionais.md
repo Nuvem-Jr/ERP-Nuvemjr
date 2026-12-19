@@ -35,10 +35,9 @@ Explica como receber o projeto gerado pela venda ou usar os 7 templates oficiais
 
 ## Marketing
 
-Fluxos previstos para esta frente:
+Explica como usar o módulo **Social Media** integrado ao **Buffer** para criar, validar, publicar e agendar conteúdos do Instagram (**Feed**, **Carrossel**, **Reels** e **Stories**), acompanhar o calendário editorial, sincronizar posts e métricas dos últimos 30 dias, consultar o painel **Estatísticas** e atualizar manualmente o total de **Seguidores**.
 
-- **Gestão de campanhas e entrada de leads:** registro da origem dos leads (site, eventos, indicações) e acompanhamento de conversão. <!-- TODO: adicionar passo a passo e prints -->
-- **Calendário de conteúdo e eventos:** organização de entregas de marketing, materiais institucionais e ações de marca. <!-- TODO: adicionar passo a passo e prints -->
+[Abrir guia completo de Marketing (Social Media)](guia-marketing-social-media.md)
 
 ---
 

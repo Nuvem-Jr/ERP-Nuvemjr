@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Nuvem Jr.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <record id="social_media_buffer" model="social.media">
+        <field name="name">Buffer</field>
+        <field name="media_type">buffer</field>
+        <field
+            name="description"
+        >Publique e agende posts no Instagram (Feed, Carrossel, Reels e Stories) e em outros canais sociais pela API do Buffer.</field>
+        <field
+            name="image"
+            type="bytes"
+            file="social_media_buffer/static/description/icon.png"
+        />
+    </record>
+</odoo>

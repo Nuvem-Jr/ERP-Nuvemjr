@@ -11,7 +11,8 @@ O repositório centraliza toda a configuração como código do **ERP Nuvem Jr.*
 ├── custom_addons/
 │   ├── nuvemjr_marketing_agency/   # Módulo principal (diretorias, cargos, CRM, 7 templates de projeto,
 │   │                               # catálogo de serviços, templates de proposta, contratos, DRE e fluxo [Exemplo])
-│   └── nuvemjr_horizonte/          # Módulo de visão estratégica e hierarquia de metas (OKRs/iniciativas)
+│   ├── nuvemjr_horizonte/          # Módulo de visão estratégica e hierarquia de metas (OKRs/iniciativas)
+│   └── social_media_buffer/        # Conector GraphQL/tus para Buffer (Instagram Feed/Reels/Stories, sync 30d e estatísticas)
 ├── vendor/                         # Módulos externos (OCA e MuK) fixados para Odoo 20.0
 ├── scripts/
 │   ├── *.sh                        # Operação na VPS Ubuntu (instalação/update, odoo.conf, Cloudflare Tunnel, backup)

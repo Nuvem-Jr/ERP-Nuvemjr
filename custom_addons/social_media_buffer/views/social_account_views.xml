@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Nuvem Jr.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="social_account_view_form_inherit_buffer" model="ir.ui.view">
+        <field name="name">social.account.view.form.inherit.buffer</field>
+        <field name="model">social.account</field>
+        <field name="inherit_id" ref="social_media_base.social_account_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='account_configuration']" position="inside">
+                <group string="Buffer" invisible="media_type != 'buffer'">
+                    <field name="buffer_service" readonly="1" />
+                    <field name="buffer_scheduling_type" />
+                    <field name="follower_count" string="Followers" />
+                    <field name="buffer_new_follows_30d" readonly="1" />
+                    <field
+                        name="buffer_organization_id"
+                        readonly="1"
+                        groups="base.group_system"
+                    />
+                    <field name="remote_ref" string="Buffer Channel ID" readonly="1" />
+                </group>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_sync_buffer_posts"
+                    type="object"
+                    string="Sync Posts (30 days)"
+                    class="btn-secondary"
+                    invisible="media_type != 'buffer' or not can_manage_account"
+                    title="Import posts and metrics from the last 30 days from Buffer."
+                />
+                <button
+                    name="action_validate_access_token"
+                    type="object"
+                    string="Test Buffer Key"
+                    invisible="media_type != 'buffer' or not can_manage_account"
+                    title="Verify that this account's Buffer API key is accepted by api.buffer.com."
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
