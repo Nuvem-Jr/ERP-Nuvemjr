@@ -35,14 +35,14 @@ flowchart LR
         Tus["Upload Service (tus)<br/>https://uploads.buffer.com/uploads"]
     end
 
-    Wizard -->|account / channels| Client
+    Wizard -->|"account / channels"| Client
     Post --> PostAcc
-    PostAcc -->|createPost / deletePost / post| Client
-    Account -->|upload_asset (primário)| Tus
-    Client -->|POST GraphQL| GQL
-    GQL -.->|fallback URL assinada HMAC| Ctrl
-    Account -->|posts (30 dias + metrics)| Client
-    PostAcc -->|agrega por dia| Stats
+    PostAcc -->|"createPost / deletePost / post"| Client
+    Account -->|"upload_asset (primário)"| Tus
+    Client -->|"POST GraphQL"| GQL
+    GQL -.->|"fallback URL assinada HMAC"| Ctrl
+    Account -->|"posts (30 dias + metrics)"| Client
+    PostAcc -->|"agrega por dia"| Stats
 ```
 
 ### 1. Conexão e Descoberta de Canais (`wizard.social.account`)
