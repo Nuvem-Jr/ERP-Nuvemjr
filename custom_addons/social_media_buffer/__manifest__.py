@@ -19,6 +19,11 @@
         "views/social_post_views.xml",
         "wizards/wizard_social_account.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "social_media_buffer/static/src/xml/statistics_dashboard_pt_br.xml",
+        ],
+    },
     "external_dependencies": {
         "python": [
             "requests",

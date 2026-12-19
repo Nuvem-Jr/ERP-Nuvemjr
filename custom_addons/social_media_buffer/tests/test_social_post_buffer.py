@@ -350,3 +350,7 @@ class TestSocialPostBuffer(HttpCase):
         self.assertEqual(dashboard["kpis"]["followers"], 1680)
         self.assertEqual(dashboard["kpis"]["impressions"], 800)
         self.assertEqual(len(dashboard["top_posts"]), 2)
+        non_zero_series = [
+            pt for pt in dashboard["series"] if pt["impressions"] or pt["engagement"]
+        ]
+        self.assertEqual(len(non_zero_series), 2)

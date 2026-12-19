@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Nuvem Jr.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t
+        t-name="social_media_buffer.StatisticsDashboardPtBr"
+        t-inherit="social_media_base.StatisticsDashboard"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//div[hasclass('o_social_statistics_header')]//h1" position="replace">
+            <h1>Estatísticas</h1>
+        </xpath>
+        <xpath expr="//p[hasclass('o_social_statistics_subtitle')]" position="replace">
+            <p class="o_social_statistics_subtitle">
+                Desempenho das contas e de suas publicações.
+            </p>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_period')]/button[1]" position="replace">
+            <button
+                t-att-class="{'active': this.state.period === 7}"
+                t-on-click="() => this.setPeriod(7)"
+            >7 dias</button>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_period')]/button[2]" position="replace">
+            <button
+                t-att-class="{'active': this.state.period === 30}"
+                t-on-click="() => this.setPeriod(30)"
+            >30 dias</button>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_period')]/button[3]" position="replace">
+            <button
+                t-att-class="{'active': this.state.period === 90}"
+                t-on-click="() => this.setPeriod(90)"
+            >90 dias</button>
+        </xpath>
+        <xpath expr="//select[hasclass('o_social_account_filter')]/option[@value='']" position="replace">
+            <option value="">Todas as contas</option>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_statistics_controls')]/button" position="replace">
+            <button
+                class="btn btn-secondary"
+                t-on-click="() => this.openDetailed()"
+            >Visão detalhada</button>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_statistics_loading')]" position="replace">
+            <div t-if="this.state.loading" class="o_social_statistics_loading">
+                Carregando…
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_statistics_error')]//button" position="replace">
+            <button
+                class="btn btn-secondary btn-sm"
+                t-on-click="() => this.retry()"
+            >Tentar novamente</button>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_kpis')]/div[1]/span" position="replace">
+            <span class="o_social_kpi_label">Seguidores</span>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_kpis')]/div[2]/span" position="replace">
+            <span class="o_social_kpi_label">Impressões</span>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_kpis')]/div[3]/span" position="replace">
+            <span class="o_social_kpi_label">Engajamento</span>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_kpis')]/div[4]/span" position="replace">
+            <span class="o_social_kpi_label">Posts</span>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_chart_card')]//h2[@t-if]" position="replace">
+            <h2 t-if="chartKey === 'impressions'">Impressões</h2>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_chart_card')]//h2[@t-else]" position="replace">
+            <h2 t-else="">Taxa de engajamento</h2>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_chart_card')]//span[hasclass('o_social_card_hint')]" position="replace">
+            <span class="o_social_card_hint">
+                <t t-if="chartKey === 'impressions'">Por dia</t>
+                <t t-else="">(likes + comentários + compartilhamentos + cliques) / impressões</t>
+            </span>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_chart_card')]/p[hasclass('o_social_statistics_empty')]" position="replace">
+            <p t-else="" class="o_social_statistics_empty">
+                Sem números para este período.
+            </p>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_statistics_empty_card')]" position="replace">
+            <div t-else="" class="o_social_statistics_empty_card">
+                <p class="mb-1">Sem estatísticas para este período ainda.</p>
+                <p class="mb-3">
+                    Publique um post ou escolha um período maior.
+                </p>
+                <button
+                    t-if="this.state.period &lt; 90"
+                    class="btn btn-secondary btn-sm"
+                    t-on-click="() => this.setPeriod(90)"
+                >Mostrar últimos 90 dias</button>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_top_posts')]//span[hasclass('o_social_card_hint')]" position="replace">
+            <span class="o_social_card_hint">Por impressões</span>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_top_posts')]//thead/tr" position="replace">
+            <tr>
+                <th>Post</th>
+                <th>Data</th>
+                <th class="text-end">Likes</th>
+                <th class="text-end">Comentários</th>
+                <th class="text-end">Impressões</th>
+            </tr>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_top_posts')]/p[hasclass('o_social_statistics_empty')]" position="replace">
+            <p t-else="" class="o_social_statistics_empty">
+                Nenhum post com métricas para este período.
+            </p>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_breakdown')]//h2" position="replace">
+            <h2>Detalhamento por conta</h2>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_breakdown')]//span[hasclass('o_social_card_hint')]" position="replace">
+            <span class="o_social_card_hint">
+                Seguidores e impressões no período
+            </span>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_breakdown')]//thead/tr" position="replace">
+            <tr>
+                <th>Conta</th>
+                <th class="text-end">Seguidores</th>
+                <th class="text-end">Impressões</th>
+                <th class="text-end">Engajamento</th>
+            </tr>
+        </xpath>
+        <xpath expr="//div[hasclass('o_social_breakdown')]/p[hasclass('o_social_statistics_empty')]" position="replace">
+            <p t-else="" class="o_social_statistics_empty">
+                Nenhuma conta retornou números para este período.
+            </p>
+        </xpath>
+        <xpath expr="//p[hasclass('o_social_statistics_note')]" position="replace">
+            <p class="o_social_statistics_note">
+                Os números são coletados pelas verificações automáticas e pelo
+                botão Atualizar de cada conta.
+            </p>
+        </xpath>
+    </t>
+</templates>
