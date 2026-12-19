@@ -183,3 +183,38 @@
   border-top: 2px solid transparent;
   border-image: var(--nuvem-gradient) 1;
 }
+
+/* Botão de Sair no header (logout do Google OAuth / Cloudflare Pages) */
+.nuvemjr-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--nuvem-white);
+  opacity: 0.85;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition: color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.nuvemjr-logout-btn:hover,
+.nuvemjr-logout-btn:focus {
+  color: var(--nuvem-yellow);
+  border-color: var(--nuvem-yellow);
+  opacity: 1;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .nuvemjr-logout-label {
+    display: none;
+  }
+
+  .nuvemjr-logout-btn {
+    padding: 0.35rem;
+    border-color: transparent;
+  }
+}

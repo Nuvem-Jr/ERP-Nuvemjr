@@ -7,6 +7,12 @@ const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 const GOOGLE_USERINFO_URL = "https://openidconnect.googleapis.com/v1/userinfo";
 
+const PUBLIC_ASSETS = new Set([
+  "/assets/appsmenu_bg.png",
+  "/assets/wordmark_white.png",
+  "/assets/favicon.png",
+]);
+
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
@@ -206,49 +212,78 @@ function renderLoginPage(nextPath, errorMsg = "", status = 200) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Acesso — Documentação do ERP Nuvem Jr.</title>
+  <title>Login — Documentação do ERP Nuvem Jr.</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --nuvem-white: #FFFFFF;
+      --nuvem-black: #000000;
+      --nuvem-pink: #F52A95;
+      --nuvem-surface-card: #181A20;
+      --nuvem-border-subtle: #27272A;
+      --nuvem-muted: #A1A1AA;
+    }
     * { box-sizing: border-box; }
     body {
       font-family: "Poppins", system-ui, -apple-system, sans-serif;
-      background: #0b1220;
-      color: #f8fafc;
+      background-color: var(--nuvem-black);
+      background-image: url("/assets/appsmenu_bg.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--nuvem-white);
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
+      min-height: 100dvh;
       margin: 0;
-      padding: 1rem;
+      padding: 1.5rem 1rem;
     }
     .card {
-      background: #111c33;
-      border: 1px solid #1e2e4f;
-      padding: 2.25rem 2rem;
-      border-radius: 14px;
+      background-color: var(--nuvem-surface-card);
+      border: 1px solid var(--nuvem-border-subtle);
+      border-radius: 24px;
+      padding: clamp(1.75rem, 3.5vw, 2.25rem);
       width: 100%;
-      max-width: 400px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      max-width: 28rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       text-align: center;
     }
-    h1 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin: 0 0 0.5rem;
+    .card-header {
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--nuvem-border-subtle);
     }
-    p {
-      font-size: 0.9rem;
-      line-height: 1.5;
-      color: #94a3b8;
-      margin: 0 0 1.75rem;
+    .wordmark {
+      max-height: 38px;
+      width: auto;
+      display: inline-block;
+    }
+    .slogan {
+      color: var(--nuvem-pink);
+      font-family: "Sora", "Poppins", sans-serif;
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin: 0.65rem 0 0;
+    }
+    .description {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--nuvem-muted);
+      margin: 0 0 1.65rem;
     }
     .error {
-      background: rgba(127, 29, 29, 0.6);
+      background: rgba(127, 29, 29, 0.55);
       border: 1px solid #991b1b;
       color: #fecaca;
       padding: 0.75rem 0.9rem;
       border-radius: 8px;
       font-size: 0.85rem;
-      line-height: 1.4;
+      line-height: 1.45;
       margin-bottom: 1.25rem;
       text-align: left;
     }
@@ -258,39 +293,56 @@ function renderLoginPage(nextPath, errorMsg = "", status = 200) {
       justify-content: center;
       gap: 0.65rem;
       width: 100%;
-      padding: 0.8rem 1rem;
+      min-height: 46px;
+      padding: 0.75rem 1.1rem;
       border-radius: 8px;
-      background: #ffffff;
-      color: #0f172a;
+      background-color: var(--nuvem-pink);
+      border: 1px solid var(--nuvem-pink);
+      color: var(--nuvem-white);
+      font-family: "Poppins", sans-serif;
       font-size: 0.95rem;
       font-weight: 600;
       text-decoration: none;
-      transition: background 0.15s ease, transform 0.1s ease;
+      transition: opacity 0.15s ease, transform 0.1s ease;
     }
-    .google-btn:hover { background: #e2e8f0; }
-    .google-btn:active { transform: translateY(1px); }
-    .hint {
-      font-size: 0.78rem;
-      color: #64748b;
-      margin: 1.35rem 0 0;
+    .google-btn:hover,
+    .google-btn:focus-visible {
+      opacity: 0.92;
+    }
+    .google-btn:active {
+      transform: translateY(1px);
+    }
+    .google-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
   <main class="card">
-    <h1>Documentação do ERP Nuvem Jr.</h1>
-    <p>Entre com sua conta Google institucional ou com um e-mail externo autorizado.</p>
+    <div class="card-header">
+      <img class="wordmark" src="/assets/wordmark_white.png" alt="Nuvem Jr." />
+      <p class="slogan">Viva o novo. Experimente o inusitado!</p>
+    </div>
+    <p class="description">Entre com sua conta Google institucional ou com um e-mail externo autorizado para acessar o portal de documentação do ERP.</p>
     ${errorMsg ? `<div class="error" role="alert">${escapeHtml(errorMsg)}</div>` : ""}
     <a class="google-btn" href="${escapeHtml(startUrl)}">
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-        <path fill="#FBBC05" d="M5.27 14.29A7.18 7.18 0 0 1 4.9 12c0-.8.14-1.57.37-2.29V6.62H1.29A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/>
-        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-      </svg>
-      Entrar com Google
+      <span class="google-icon" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.27 14.29A7.18 7.18 0 0 1 4.9 12c0-.8.14-1.57.37-2.29V6.62H1.29A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+      </span>
+      Login com Google
     </a>
-    <p class="hint">Para encerrar sua sessão depois, acesse <code>/_auth/logout</code>.</p>
   </main>
 </body>
 </html>`;
@@ -321,6 +373,10 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const isHttps = url.protocol === "https:";
   const callbackUrl = `${url.origin}/_auth/callback`;
+
+  if (PUBLIC_ASSETS.has(url.pathname)) {
+    return next();
+  }
 
   if (url.pathname === "/_auth/logout") {
     return redirect("/_auth/login", [
