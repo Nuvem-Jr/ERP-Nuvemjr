@@ -34,12 +34,12 @@ Registramos aqui as decisões técnicas e de governança mais relevantes do **ER
 
 ---
 
-## ADR-003: Portal de documentação fora da VPS (MkDocs Material + Cloudflare Pages)
+## ADR-003: Portal de documentação fora da VPS (MkDocs Material + Cloudflare Pages + Google OAuth)
 
 - **Status:** Aceita
-- **Contexto:** Se a documentação estivesse hospedada dentro da mesma VPS do Odoo, qualquer queda do servidor, erro de proxy ou manutenção de emergência deixaria a Direx sem acesso justamente aos guias de contingência (*O que fazer se o ERP cair*, inventário do cofre e fluxo de chamados).
-- **Decisão:** Publicar a documentação estática com **MkDocs Material** no **Cloudflare Pages** a partir da branch `main` do repositório, protegida por **Cloudflare Access**.
-- **Consequências:** O portal permanece disponível e independente da saúde da VPS, com deploy automático a cada commit na `main` e sem custo adicional de servidor. Exige apenas manter o controle de e-mails autorizados no Cloudflare Access.
+- **Contexto:** Se a documentação estivesse hospedada dentro da mesma VPS do Odoo, qualquer queda do servidor, erro de proxy ou manutenção de emergência deixaria a Direx sem acesso justamente aos guias de contingência (*O que fazer se o ERP cair*, inventário do cofre e fluxo de chamados). Além disso, o plano gratuito do Cloudflare Zero Trust (Access) limita a 50 usuários autenticados, teto que a Nuvem Jr. ultrapassaria em menos de um ano considerando membros, trainees, conselheiros e equipe técnica externa.
+- **Decisão:** Publicar a documentação estática com **MkDocs Material** no **Cloudflare Pages** a partir da branch `main` do repositório, protegida por um middleware (`functions/_middleware.js`) com **Google OAuth 2.0 (PKCE)** direto contra o Google — sem depender da VPS do Odoo. Internos entram com `@nuvemjr.com.br` (`ALLOWED_DOMAINS`) e externos autorizados entram pela lista `ALLOWED_EMAILS`.
+- **Consequências:** O portal continua no ar mesmo se a VPS cair, aceita usuários ilimitados sem custo extra e reaproveita o Login com Google que a EJ já usa. A revogação de internos acontece ao suspender a conta no Google Workspace; a de externos, ao remover o e-mail de `ALLOWED_EMAILS` no Cloudflare Pages (sessões ativas expiram em até 8 horas).
 
 ---
 

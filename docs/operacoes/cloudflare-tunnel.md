@@ -101,7 +101,46 @@ Quando a Nuvem Jr. realizar a virada dos domínios temporários para o domínio 
 - [ ] No **Cloudflare Zero Trust → Tunnels**, configurar o *Public Hostname* `erp.nuvemjr.com.br` apontando para `http://127.0.0.1:8069`.
 - [ ] Na zona `nuvemjr.com.br` (**Rules → Transform Rules → Modify Request Header**), criar a regra que define `X-Forwarded-Host = http.host` para `erp.nuvemjr.com.br`.
 - [ ] No **Cloudflare Pages** (`erp-nuvemjr-docs`), associar o domínio customizado `docs.nuvemjr.com.br` e confirmar o registro DNS `CNAME` proxied na zona `nuvemjr.com.br`.
-- [ ] No **Cloudflare Access**, replicar/atualizar as aplicações protegidas e as políticas de e-mails liberados para `docs.nuvemjr.com.br` (e quaisquer rotas restritas em `*.nuvemjr.com.br`).
+- [ ] No **Google Cloud Console**, adicionar `https://docs.nuvemjr.com.br/_auth/callback` nos *Authorized redirect URIs* do cliente OAuth usado pela documentação (e remover a URI temporária após validar o acesso).
+- [ ] No **Cloudflare Pages** (`erp-nuvemjr-docs` → **Settings → Variables and Secrets**), confirmar as variáveis de autenticação (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET`, `ALLOWED_DOMAINS` e `ALLOWED_EMAILS`) e desativar eventual aplicação do Cloudflare Access no domínio do MkDocs para não duplicar login.
 - [ ] No Odoo (`?debug=1` → Parâmetros do Sistema), atualizar `web.base.url` para `https://erp.nuvemjr.com.br` e confirmar `web.base.url.freeze = True`.
 - [ ] No **Google Cloud Console** (cliente OAuth do Login com Google), adicionar `https://erp.nuvemjr.com.br/auth_oauth/signin` nos *Authorized redirect URIs* e remover as URIs temporárias após validar o acesso.
 - [ ] Testar login, carregamento de assets/CSS, geração de links em e-mails e desativar/redirecionar as rotas temporárias de `*.vitorkunz.com.br`.
+
+---
+
+## 4. Controle de acesso do portal de documentação (`functions/_middleware.js`)
+
+O portal MkDocs no **Cloudflare Pages** usa `functions/_middleware.js` com **Google OAuth 2.0 (PKCE)** direto contra o Google, sem depender da VPS do Odoo e sem esbarrar no limite de 50 usuários do Cloudflare Access Free (veja a [ADR-003](../arquitetura/decisoes-arquiteturais.md)).
+
+### Configuração no Google Cloud Console
+
+1. Use um cliente OAuth do tipo **Web application** (pode ser dedicado à documentação ou o mesmo projeto do Google Cloud, mantendo a tela de consentimento em modo **External** e publicada com apenas os escopos básicos `openid email profile`, que não exigem verificação do Google).
+2. Em **Authorized redirect URIs**, cadastre a URL exata de callback do domínio da documentação:
+   - `https://<dominio-da-doc>/_auth/callback` (ex.: `https://docs.nuvemjr.com.br/_auth/callback`)
+   - Se usar previews do Cloudflare Pages com domínio fixo de homologação, adicione também a URI correspondente.
+
+### Variáveis e segredos no Cloudflare Pages
+
+Em **Workers & Pages → `erp-nuvemjr-docs` → Settings → Variables and Secrets**, configure em **Production** (e **Preview**, se usado):
+
+| Variável | Tipo | Valor / Exemplo |
+| --- | --- | --- |
+| `GOOGLE_CLIENT_ID` | Plaintext ou Secret | Client ID do cliente OAuth no Google Cloud Console. |
+| `GOOGLE_CLIENT_SECRET` | Secret (criptografado) | Client Secret do cliente OAuth. |
+| `SESSION_SECRET` | Secret (criptografado) | String aleatória com pelo menos 32 caracteres (ex.: gerada com `[Convert]::ToBase64String((1..48 | ForEach-Object { Get-Random -Maximum 256 }))` no PowerShell). |
+| `ALLOWED_DOMAINS` | Plaintext | `nuvemjr.com.br` (múltiplos domínios podem ser separados por vírgula). |
+| `ALLOWED_EMAILS` | Plaintext | Lista de e-mails Google externos autorizados, separados por vírgula (ex.: `dev1@ejparceira.com.br,contador@gmail.com`). |
+
+### Como liberar e revogar acesso de externos
+
+- **Membro interno (`@nuvemjr.com.br`):** entra direto com o botão **Entrar com Google**. O middleware exige `email_verified = true` e valida o domínio hospedado (`hd`). Ao suspender a conta no Google Workspace, novos logins param imediatamente (sessões já abertas expiram em até 8 horas).
+- **Externo (EJ parceira, devs, contador):** adicione o e-mail da conta Google dele em `ALLOWED_EMAILS` e dispare um novo deploy (ou salve a variável e rode *Retry deployment* no Cloudflare Pages). Para revogar, remova o e-mail da variável e republique.
+- **Desativar login duplo:** se o domínio da documentação já tiver uma aplicação em **Zero Trust → Access controls → Applications**, remova ou desative-a após confirmar que o middleware está ativo.
+
+### Checklist rápido de validação (aba anônima)
+
+1. Acessar `https://<dominio-da-doc>/search/search_index.json` redireciona (`302`) para `/_auth/login` sem expor o índice de busca.
+2. Entrar com uma conta Google `@nuvemjr.com.br` ou listada em `ALLOWED_EMAILS` libera o portal.
+3. Entrar com uma conta Google fora das regras exibe HTTP `403` com mensagem de acesso negado.
+4. Acessar `/_auth/logout` limpa o cookie e volta para `/_auth/login`.
