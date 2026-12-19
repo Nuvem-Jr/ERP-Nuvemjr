@@ -1,7 +1,7 @@
 # Roadmap do ERP Nuvem Jr.
 
 > Fonte: [Notion: Roadmap Odoo Community](https://puffy-nerine-153.notion.site/Roadmap-Odoo-Community-9b413b772d6483a9b70101e1b974aaf4)  
-> Última sincronização automática: **17/12/2026 14:08 (BRT)**
+> Última sincronização automática: **19/12/2026 13:22 (BRT)**
 
 Esta página é sincronizada automaticamente a cada hora com o banco `Public Roadmap` no Notion.
 Para reportar um bug ou sugerir uma funcionalidade, use os formulários em [Chamados e governança](diretoria/chamados-e-governanca.md).
@@ -47,6 +47,7 @@ Para reportar um bug ou sugerir uma funcionalidade, use os formulários em [Cham
 | --- | --- | --- | --- | --- | --- |
 | Acesso de Vendos na pagina Inicial | — | Outros, Sites, Configurações | P2 | Bug | — |
 | Configurar monitoramento de uptime e alertas de falha | 17/03/2027 | Outros, Configurações | P4 | Infraestrutura / Operação | Configurar checagem periódica de disponibilidade HTTP/HTTPS em https://erp.nuvemjr.com.br/web/login (ex.: UptimeRobot ou Cloudflare Health Checks) e alertas automáticos para quedas do serviço, falhas de backup ou erros de sincronização. |
+| Pagina de Login do Portal de Documentação | — | — | — | — | — |
 
 ---
 
@@ -70,6 +71,7 @@ Para reportar um bug ou sugerir uma funcionalidade, use os formulários em [Cham
 | Migrar anexos históricos do Odoo Online para o Google Drive e validar vínculos | 26/02/2027 | Faturamento | P3 | Dados / Migração | Executar carga dos anexos históricos extraídos do Odoo Online (NFs, contratos, boletos e comprovantes de despesas) para as pastas do Shared Drive via nuvemjr_gdrive_documents, garantindo vínculo correto com clientes, faturas e despesas sem binários no ir.attachment |
 | Configurar geração de QR Code do Pix nas faturas (PDF e Portal) | 02/03/2027 | Vendas, Faturamento, Sites | P3 | Melhoria | Configurar chave Pix no diário/conta bancária da Nuvem Jr., gerar payload BR Code (EMV + CRC16) com valor e txid da fatura, exibir QR Code e Pix Copia e Cola no PDF (report_invoice_document) e Portal (/my/invoices) e validar leitura em app bancário real. |
 | Executar carga final de Cutover (ClickUp + Odoo Online), auditoria DRE e sanitização | 24/03/2027 | CRM, Faturamento, Projetos, Vendas, Outros, Configurações, Recrutamento | P3 | Dados / Migração | Janela de congelamento de dados: rodar carga final idempotente do ClickUp e Odoo Online no VPS, validar paridade financeira (verify_financial_parity.py) com divergência R$ 0,00 na DRE, arquivar usuários [Teste] e remover registros [Exemplo]. |
+| (Sem título) | — | — | — | — | — |
 
 ---
 
