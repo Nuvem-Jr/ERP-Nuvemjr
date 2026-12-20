@@ -1,6 +1,6 @@
 # Integração Social Media (Buffer API)
 
-Este documento descreve a arquitetura, o fluxo de dados, os contornos de compatibilidade com o Odoo 20 e a operação técnica do módulo próprio [`custom_addons/social_media_buffer`](https://github.com/vitorkunz/ERP-Nuvemjr/tree/main/custom_addons/social_media_buffer).
+Este documento descreve a arquitetura, o fluxo de dados, os contornos de compatibilidade com o Odoo 20 e a operação técnica do módulo próprio [`custom_addons/social_media_buffer`](https://github.com/Nuvem-Jr/ERP-Nuvemjr/tree/main/custom_addons/social_media_buffer).
 
 ---
 

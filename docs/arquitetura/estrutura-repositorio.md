@@ -27,7 +27,7 @@ O repositório centraliza toda a configuração como código do **ERP Nuvem Jr.*
 
 ## Regra de `addons_path` (`odoo.conf.example`)
 
-No Odoo, a diretiva `addons_path` define **todas** as pastas onde o servidor procura módulos instaláveis. Conforme o [modelo de configuração](https://github.com/vitorkunz/ERP-Nuvemjr/blob/main/odoo.conf.example), o `addons_path` deve listar explicitamente, separados por vírgula:
+No Odoo, a diretiva `addons_path` define **todas** as pastas onde o servidor procura módulos instaláveis. Conforme o [modelo de configuração](https://github.com/Nuvem-Jr/ERP-Nuvemjr/blob/main/odoo.conf.example), o `addons_path` deve listar explicitamente, separados por vírgula:
 
 1. A pasta padrão de addons do **Odoo 20.0** (`server/odoo/addons`);
 2. `custom_addons/` (módulos da Nuvem Jr.);

@@ -10,7 +10,7 @@ Este runbook mostra como subir um ambiente local ou de homologação do **Odoo 2
 ## 1. Pré-requisitos
 
 - **Odoo 20.0 Community** e **PostgreSQL** instalados localmente.
-- Repositório `vitorkunz/ERP-Nuvemjr` clonado.
+- Repositório `Nuvem-Jr/ERP-Nuvemjr` clonado.
 - Acesso ao cofre institucional caso precise de credenciais de homologação (nunca grave senhas no Git).
 
 ---
