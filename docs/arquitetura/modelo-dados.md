@@ -27,37 +27,37 @@ O diagrama abaixo exibe as entidades catalogadas e os relacionamentos declarados
 erDiagram
     Cargo {
         string nome "name"
-        fk diretoria FK "department_id"
+        ref diretoria FK "department_id"
         int qtd_membros "no_of_employee"
         bool ativo "active"
     }
     Diretoria {
         string nome "name"
         string nome_completo "complete_name"
-        fk diretoria_pai FK "parent_id"
+        ref diretoria_pai FK "parent_id"
         string slug_horizonte "horizonte_external_slug"
         bool ativo "active"
     }
     Membro {
         string nome "name"
         string cargo_titulo "job_title"
-        fk cargo FK "job_id"
-        fk diretoria FK "department_id"
-        fk gestor FK "parent_id"
+        ref cargo FK "job_id"
+        ref diretoria FK "department_id"
+        ref gestor FK "parent_id"
         string email_trabalho "work_email"
         bool ativo "active"
     }
     MembroProjeto {
-        fk projeto FK "project_id"
-        fk diretoria FK "department_id"
-        fk cargo FK "job_id"
+        ref projeto FK "project_id"
+        ref diretoria FK "department_id"
+        ref cargo FK "job_id"
         enum papel "role"
         date data_inicio "date_start"
         date data_fim "date_end"
         bool ativo "active"
     }
     CheckinKPI {
-        fk kpi FK "node_id"
+        ref kpi FK "node_id"
         float valor "value"
         text nota "note"
         datetime data_registro "recorded_at"
@@ -84,10 +84,10 @@ erDiagram
     ItemEstrategico {
         string titulo "name"
         enum tipo "node_type"
-        fk item_pai FK "parent_id"
+        ref item_pai FK "parent_id"
         enum status "status"
         int ano_efetivo "effective_year"
-        fk ciclo_efetivo FK "effective_cycle_id"
+        ref ciclo_efetivo FK "effective_cycle_id"
         rel diretorias "department_ids"
         bool transversal "is_transversal"
         rel valores_alinhados "aligned_value_ids"
@@ -105,7 +105,7 @@ erDiagram
     ValorFundamental {
         string nome "name"
         text descricao "description"
-        fk era FK "era_id"
+        ref era FK "era_id"
         int qtd_alinhados "aligned_count"
     }
     EtapaProjeto {
@@ -122,16 +122,16 @@ erDiagram
     }
     MarcoProjeto {
         string nome "name"
-        fk projeto FK "project_id"
+        ref projeto FK "project_id"
         date prazo "deadline"
         bool atingido "is_reached"
         date data_conclusao "reached_date"
     }
     Projeto {
         string nome "name"
-        fk etapa FK "stage_id"
+        ref etapa FK "stage_id"
         enum status_saude "last_update_status"
-        fk cliente FK "partner_id"
+        ref cliente FK "partner_id"
         date data_inicio "date_start"
         date data_fim "date"
         int qtd_marcos "milestone_count"
@@ -141,12 +141,12 @@ erDiagram
     }
     Tarefa {
         string titulo "name"
-        fk projeto FK "project_id"
-        fk etapa FK "stage_id"
+        ref projeto FK "project_id"
+        ref etapa FK "stage_id"
         enum estado "state"
         enum prioridade "priority"
         datetime prazo "date_deadline"
-        fk marco FK "milestone_id"
+        ref marco FK "milestone_id"
         bool fechada "is_closed"
         bool ativo "active"
     }
@@ -155,7 +155,7 @@ erDiagram
         bool e_empresa "is_company"
         string cidade "city"
         string website "website"
-        fk empresa_pai FK "parent_id"
+        ref empresa_pai FK "parent_id"
         bool ativo "active"
     }
     EtapaCRM {
@@ -167,8 +167,8 @@ erDiagram
     OportunidadeCRM {
         string nome "name"
         enum tipo "type"
-        fk etapa FK "stage_id"
-        fk cliente FK "partner_id"
+        ref etapa FK "stage_id"
+        ref cliente FK "partner_id"
         decimal receita_esperada "expected_revenue"
         float probabilidade "probability"
         date prazo_fechamento "date_deadline"
@@ -178,12 +178,12 @@ erDiagram
     }
     PedidoVenda {
         string codigo "name"
-        fk cliente FK "partner_id"
+        ref cliente FK "partner_id"
         enum status "state"
         datetime data_pedido "date_order"
         decimal valor_total "amount_total"
         date validade "validity_date"
-        fk oportunidade FK "opportunity_id"
+        ref oportunidade FK "opportunity_id"
         enum status_faturamento "invoice_status"
     }
     ServicoCatalogo {
@@ -211,7 +211,7 @@ erDiagram
         datetime data_fim "date_end"
         int inscritos "seats_used"
         int vagas_max "seats_max"
-        fk organizador FK "organizer_id"
+        ref organizador FK "organizer_id"
         bool ativo "active"
     }
     Pesquisa {
@@ -235,7 +235,7 @@ erDiagram
     AssinaturaRetainer {
         string nome "name"
         string codigo "code"
-        fk cliente FK "partner_id"
+        ref cliente FK "partner_id"
         date data_inicio "date_start"
         date data_fim "date"
         decimal valor_recorrente "recurring_total"
@@ -246,7 +246,7 @@ erDiagram
     ContratoRecorrente {
         string nome "name"
         string codigo "code"
-        fk cliente FK "partner_id"
+        ref cliente FK "partner_id"
         enum tipo "contract_type"
         date data_inicio "date_start"
         date data_fim "date_end"
@@ -259,7 +259,7 @@ erDiagram
         enum tipo "move_type"
         enum status "state"
         enum status_pagamento "payment_state"
-        fk parceiro FK "partner_id"
+        ref parceiro FK "partner_id"
         date data_emissao "invoice_date"
         date data_vencimento "invoice_date_due"
         date data_contabil "date"

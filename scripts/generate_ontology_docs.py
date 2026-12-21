@@ -29,7 +29,9 @@ MERMAID_TYPE_MAP = {
     "date": "date",
     "datetime": "datetime",
     "selection": "enum",
-    "many2one": "fk",
+    # NOTE: "fk"/"pk"/"uk" are reserved key tokens in Mermaid erDiagram (case-insensitive)
+    # and must not be used as attribute types.
+    "many2one": "ref",
     "one2many": "rel",
     "many2many": "rel",
 }

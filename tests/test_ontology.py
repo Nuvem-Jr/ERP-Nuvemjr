@@ -184,6 +184,20 @@ class TestProductionOntology:
         for title, _ in reg.domain_meta.values():
             assert f"## {title}" in first
 
+    def test_mermaid_er_attribute_types_avoid_reserved_key_tokens(self):
+        """Mermaid erDiagram lexes pk/fk/uk (case-insensitive) as keys, never valid as types."""
+        reg = OntologyRegistry.from_manifest(MANIFEST_PATH)
+        content = render_ontology_markdown(reg)
+        block = content.split("```mermaid\n", 1)[1].split("```", 1)[0]
+        reserved = {"pk", "fk", "uk"}
+        for line in block.splitlines():
+            parts = line.strip().split()
+            # attribute lines look like: <type> <name> [KEY] "comment"
+            if len(parts) >= 3 and parts[-1].startswith('"') and not line.strip().endswith("{"):
+                if "--" in line:
+                    continue
+                assert parts[0].lower() not in reserved, f"Reserved type in: {line}"
+
 
 class TestRegistryValidationErrors:
     def test_rejects_duplicate_aliases_across_entities(self, tmp_path: Path):
