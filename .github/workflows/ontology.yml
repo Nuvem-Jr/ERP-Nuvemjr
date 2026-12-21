@@ -1,0 +1,42 @@
+name: Validate Ontology & Docs
+
+on:
+  pull_request:
+    paths:
+      - "ontology/**"
+      - "custom_addons/**"
+      - "mcp_server/ontology.py"
+      - "scripts/validate_ontology.py"
+      - "scripts/generate_ontology_docs.py"
+      - "tests/test_ontology.py"
+      - "docs/arquitetura/modelo-dados.md"
+      - ".github/workflows/ontology.yml"
+  push:
+    branches: [main]
+    paths:
+      - "ontology/**"
+      - "mcp_server/ontology.py"
+      - "scripts/validate_ontology.py"
+      - "scripts/generate_ontology_docs.py"
+      - "docs/arquitetura/modelo-dados.md"
+
+jobs:
+  validate-ontology:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ontology dependencies
+        run: pip install -r ontology/requirements.txt
+
+      - name: Validate ontology against Odoo 20.0 schema snapshot and docs freshness
+        run: python scripts/validate_ontology.py --check-docs
+
+      - name: Run ontology unit tests
+        run: pytest tests/test_ontology.py -v

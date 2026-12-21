@@ -13,10 +13,22 @@ O repositório centraliza toda a configuração como código do **ERP Nuvem Jr.*
 │   │                               # catálogo de serviços, templates de proposta, contratos, DRE e fluxo [Exemplo])
 │   ├── nuvemjr_horizonte/          # Módulo de visão estratégica e hierarquia de metas (OKRs/iniciativas)
 │   └── social_media_buffer/        # Conector GraphQL/tus para Buffer (Instagram Feed/Reels/Stories, sync 30d e estatísticas)
+├── ontology/
+│   ├── manifest.yaml               # Manifesto da camada semântica (subsets de visibilidade e domínios)
+│   ├── domains/*.yaml              # Entidades, aliases PT-BR, campos e filtros canônicos por domínio
+│   ├── snapshots/odoo_schema.json  # Snapshot somente de metadados do Odoo 20.0 (validado em CI)
+│   └── requirements.txt            # Dependências leves da ontologia (pydantic, pyyaml, httpx, pytest)
+├── mcp_server/
+│   └── ontology.py                 # Carregador/registro tipado Pydantic v2 (base para o futuro servidor MCP)
 ├── vendor/                         # Módulos externos (OCA e MuK) fixados para Odoo 20.0
 ├── scripts/
+│   ├── export_odoo_schema.py       # Exporta metadados do Odoo (odoo-bin ou /json/2) para odoo_schema.json
+│   ├── validate_ontology.py        # Valida drift da ontologia, subsets, links docs/ e frescor do ER
+│   ├── generate_ontology_docs.py   # Gera docs/arquitetura/modelo-dados.md (Mermaid ER + dicionário PT-BR)
 │   ├── *.sh                        # Operação na VPS Ubuntu (instalação/update, odoo.conf, Cloudflare Tunnel, backup)
 │   └── *.ps1                       # Operação local no Windows (serviço, update, Cloudflare Tunnel)
+├── tests/
+│   └── test_ontology.py            # Testes unitários da ontologia, subsets, aliases e detector de drift
 ├── docs/                           # Fontes Markdown do portal de documentação (MkDocs Material)
 ├── mkdocs.yml                      # Configuração do portal MkDocs Material e árvore de navegação
 ├── requirements-docs.txt           # Dependências Python para gerar/servir a documentação

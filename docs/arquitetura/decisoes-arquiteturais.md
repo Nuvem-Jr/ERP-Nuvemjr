@@ -52,6 +52,15 @@ Registramos aqui as decisões técnicas e de governança mais relevantes do **ER
 
 ---
 
+## ADR-005: Camada semântica (ontologia) em YAML tipado com Pydantic v2
+
+- **Status:** Aceita
+- **Contexto:** A Nuvem Jr. planeja expor consultas somente leitura do ERP via servidor MCP (e gerar um dicionário de dados e diagrama ER vivos no portal de documentação). Uma abordagem formal com **LinkML** traria metadados extras em `annotations:` sem tipagem nativa para conceitos específicos do Odoo (`odoo_model`, `odoo_field`, `default_domain`, `max_limit`), além de adicionar dependências pesadas (`linkml`, `rdflib`, `sqlalchemy`) ao CI e ao build do Cloudflare Pages e elevar a curva de aprendizado nas transições anuais de gestão.
+- **Decisão:** Adotar **Plain YAML + Pydantic v2** (`ontology/manifest.yaml`, `ontology/domains/*.yaml` e `mcp_server/ontology.py`) como fonte única de verdade semântica do ERP, validada em CI contra um snapshot somente de metadados do Odoo 20.0 (`ontology/snapshots/odoo_schema.json`). A governança de acesso é explícita por subsets: `member_public` (todos os membros internos, incluindo Trainees), `effective_member` (membros efetivos; inclui `crm.lead`, `crm.stage`, `sale.order` e `survey.survey`) e `restricted_finance` (`contract.contract`, `sale.subscription`, `account.move`). Os modelos `hr.employee` (dados sensíveis de RH) e `hr.appraisal` (isolamento por avaliador/avaliado) ficam explicitamente fora da v1 sob chave compartilhada. A página `docs/arquitetura/modelo-dados.md` (diagrama ER Mermaid + dicionário PT-BR) é gerada por `scripts/generate_ontology_docs.py` e versionada no Git, mantendo `requirements-docs.txt` enxuto.
+- **Consequências:** Baixa barreira de entrada para futuras equipes de desenvolvimento, validação forte dos campos específicos do Odoo, zero impacto no tempo de build do Cloudflare Pages e contrato explícito e revisável em PR sobre quais dados podem ser expostos a agentes de IA. Caso no futuro seja necessária exportação formal em RDF/OWL/JSON-LD, a estrutura YAML enxuta pode ser convertida mecanicamente para LinkML.
+
+---
+
 ## ADR-005: Conector de Social Media via API do Buffer (`social_media_buffer`) em vez de OAuth direto da Meta
 
 - **Status:** Aceita

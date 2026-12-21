@@ -1,0 +1,270 @@
+domain: finance
+title: "Financeiro & Contratos (Restrito)"
+description: >-
+  Contratos recorrentes, assinaturas/retainers e faturas/lançamentos contábeis.
+  Pertencem ao subset `restricted_finance`: documentados para integridade do ER
+  e detecção de drift em CI, mas nunca expostos em `member_public`.
+
+entities:
+  ContratoRecorrente:
+    odoo_model: contract.contract
+    subset: restricted_finance
+    description: "Contratos recorrentes geridos pelo módulo OCA Contract."
+    aliases: [contrato, contratos, contrato recorrente, contratos recorrentes]
+    max_limit: 50
+    default_order: "date_start desc, id desc"
+    docs:
+      - modulos/nuvemjr_marketing_agency.md
+    fields:
+      nome:
+        odoo_field: name
+        type: char
+        description: "Título/descrição do contrato."
+        default: true
+        filterable: true
+        groupable: false
+      codigo:
+        odoo_field: code
+        type: char
+        description: "Código identificador do contrato."
+        default: true
+        filterable: true
+        groupable: true
+      cliente:
+        odoo_field: partner_id
+        type: many2one
+        relation: ClienteContato
+        description: "Cliente ou fornecedor do contrato."
+        default: true
+        filterable: true
+        groupable: true
+      tipo:
+        odoo_field: contract_type
+        type: selection
+        description: "Direção do contrato (venda ou compra)."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          sale: "Venda"
+          purchase: "Compra"
+      data_inicio:
+        odoo_field: date_start
+        type: date
+        description: "Data de início da vigência."
+        default: true
+        filterable: true
+        groupable: true
+      data_fim:
+        odoo_field: date_end
+        type: date
+        description: "Data de término da vigência."
+        default: false
+        filterable: true
+        groupable: true
+      proxima_fatura:
+        odoo_field: recurring_next_date
+        type: date
+        description: "Data prevista da próxima recorrência."
+        default: false
+        filterable: true
+        groupable: true
+      periodicidade:
+        odoo_field: recurring_rule_type
+        type: selection
+        description: "Frequência de faturamento do contrato."
+        default: false
+        filterable: true
+        groupable: true
+        enum_values:
+          daily: "Diária"
+          weekly: "Semanal"
+          monthly: "Mensal"
+          monthlylastday: "Mensal (último dia)"
+          quarterly: "Trimestral"
+          semesterly: "Semestral"
+          yearly: "Anual"
+      ativo:
+        odoo_field: active
+        type: boolean
+        description: "Indica se o contrato está ativo."
+        default: false
+        filterable: true
+        groupable: true
+
+  AssinaturaRetainer:
+    odoo_model: sale.subscription
+    subset: restricted_finance
+    description: "Assinaturas e retainers recorrentes de clientes (OCA subscription_oca)."
+    aliases: [assinatura, assinaturas, retainer, retainers, recorrencia]
+    max_limit: 50
+    default_order: "id desc"
+    docs:
+      - modulos/nuvemjr_marketing_agency.md
+    fields:
+      nome:
+        odoo_field: name
+        type: char
+        description: "Nome da assinatura/retainer."
+        default: true
+        filterable: true
+        groupable: false
+      codigo:
+        odoo_field: code
+        type: char
+        description: "Referência da assinatura."
+        default: true
+        filterable: true
+        groupable: true
+      cliente:
+        odoo_field: partner_id
+        type: many2one
+        relation: ClienteContato
+        description: "Cliente assinante."
+        default: true
+        filterable: true
+        groupable: true
+      data_inicio:
+        odoo_field: date_start
+        type: date
+        description: "Data de início da assinatura."
+        default: true
+        filterable: true
+        groupable: true
+      data_fim:
+        odoo_field: date
+        type: date
+        description: "Data de encerramento prevista."
+        default: false
+        filterable: true
+        groupable: true
+      valor_recorrente:
+        odoo_field: recurring_total
+        type: monetary
+        description: "Valor recorrente periódico."
+        default: true
+        filterable: true
+        groupable: false
+      em_andamento:
+        odoo_field: in_progress
+        type: boolean
+        description: "Indica se a assinatura está vigente."
+        default: true
+        filterable: true
+        groupable: true
+      para_renovar:
+        odoo_field: to_renew
+        type: boolean
+        description: "Indica se a assinatura está marcada para renovação."
+        default: false
+        filterable: true
+        groupable: true
+      ativo:
+        odoo_field: active
+        type: boolean
+        description: "Indica se o registro está ativo."
+        default: false
+        filterable: true
+        groupable: true
+
+  FaturaLancamento:
+    odoo_model: account.move
+    subset: restricted_finance
+    description: "Faturas de clientes, contas a pagar e lançamentos contábeis."
+    aliases: [fatura, faturas, nota fiscal, notas fiscais, lancamento, lancamentos, conta receber, conta pagar, financeiro]
+    max_limit: 50
+    default_order: "date desc, id desc"
+    docs:
+      - modulos/nuvemjr_marketing_agency.md
+    fields:
+      numero:
+        odoo_field: name
+        type: char
+        description: "Número da fatura ou lançamento."
+        default: true
+        filterable: true
+        groupable: false
+      tipo:
+        odoo_field: move_type
+        type: selection
+        description: "Tipo de documento contábil/fiscal."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          entry: "Lançamento Contábil"
+          out_invoice: "Fatura de Cliente"
+          out_refund: "Nota de Crédito de Cliente"
+          in_invoice: "Conta de Fornecedor"
+          in_refund: "Nota de Crédito de Fornecedor"
+          out_receipt: "Recibo de Venda"
+          in_receipt: "Recibo de Compra"
+      status:
+        odoo_field: state
+        type: selection
+        description: "Situação de validação do lançamento."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          draft: "Rascunho"
+          posted: "Lançado"
+          cancel: "Cancelado"
+      status_pagamento:
+        odoo_field: payment_state
+        type: selection
+        description: "Estado de liquidação financeira."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          not_paid: "Não Pago"
+          in_payment: "Em Pagamento"
+          paid: "Pago"
+          partial: "Parcial"
+          reversed: "Estornado"
+          blocked: "Bloqueado"
+          invoicing_legacy: "Legado"
+      parceiro:
+        odoo_field: partner_id
+        type: many2one
+        relation: ClienteContato
+        description: "Cliente ou fornecedor associado."
+        default: true
+        filterable: true
+        groupable: true
+      data_emissao:
+        odoo_field: invoice_date
+        type: date
+        description: "Data de emissão da fatura."
+        default: false
+        filterable: true
+        groupable: true
+      data_vencimento:
+        odoo_field: invoice_date_due
+        type: date
+        description: "Data de vencimento."
+        default: true
+        filterable: true
+        groupable: true
+      data_contabil:
+        odoo_field: date
+        type: date
+        description: "Data contábil do lançamento."
+        default: false
+        filterable: true
+        groupable: true
+      valor_total:
+        odoo_field: amount_total
+        type: monetary
+        description: "Valor total do documento."
+        default: true
+        filterable: true
+        groupable: false
+      saldo_em_aberto:
+        odoo_field: amount_residual
+        type: monetary
+        description: "Saldo ainda não pago."
+        default: false
+        filterable: true
+        groupable: false

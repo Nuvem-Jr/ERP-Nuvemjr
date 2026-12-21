@@ -1,0 +1,392 @@
+domain: strategy
+title: "Estratégia & OKRs (Horizonte)"
+description: >-
+  Identidade organizacional (Eras, Missão e Valores), ciclos trimestrais,
+  árvore em cascata de Objetivos/KRs/KPIs e histórico de check-ins do módulo
+  `nuvemjr_horizonte`.
+
+entities:
+  EraEstrategica:
+    odoo_model: horizonte.era
+    subset: member_public
+    description: "Era estratégica e missão organizacional vigente em um intervalo de anos."
+    aliases: [era, eras, missao, identidade estrategica]
+    max_limit: 20
+    default_order: "start_year desc"
+    docs:
+      - modulos/nuvemjr_horizonte.md
+    fields:
+      nome:
+        odoo_field: name
+        type: char
+        description: "Nome da Era estratégica."
+        default: true
+        filterable: true
+        groupable: true
+      ano_inicio:
+        odoo_field: start_year
+        type: integer
+        description: "Ano inicial de vigência."
+        default: true
+        filterable: true
+        groupable: true
+      ano_fim:
+        odoo_field: end_year
+        type: integer
+        description: "Ano final de vigência (vazio indica Era ativa)."
+        default: true
+        filterable: true
+        groupable: true
+      atual:
+        odoo_field: is_current
+        type: boolean
+        description: "Indica se esta é a Era estratégica atual."
+        default: true
+        filterable: true
+        groupable: true
+      missao_titulo:
+        odoo_field: mission_title
+        type: text
+        description: "Declaração principal da missão."
+        default: true
+        filterable: true
+        groupable: false
+      missao_contexto:
+        odoo_field: mission_description
+        type: text
+        description: "Contexto e detalhamento da missão."
+        default: false
+        filterable: false
+        groupable: false
+      valores:
+        odoo_field: value_ids
+        type: one2many
+        relation: ValorFundamental
+        description: "Valores fundamentais vinculados à Era."
+        default: false
+        filterable: false
+        groupable: false
+
+  ValorFundamental:
+    odoo_model: horizonte.value
+    subset: member_public
+    description: "Valor fundamental da cultura e identidade da Nuvem Jr."
+    aliases: [valor, valores, valor fundamental, cultura]
+    max_limit: 50
+    default_order: "sequence asc, id asc"
+    docs:
+      - modulos/nuvemjr_horizonte.md
+    fields:
+      nome:
+        odoo_field: name
+        type: char
+        description: "Nome do valor fundamental."
+        default: true
+        filterable: true
+        groupable: true
+      descricao:
+        odoo_field: description
+        type: text
+        description: "Explicação do valor."
+        default: true
+        filterable: false
+        groupable: false
+      era:
+        odoo_field: era_id
+        type: many2one
+        relation: EraEstrategica
+        description: "Era estratégica à qual o valor pertence."
+        default: true
+        filterable: true
+        groupable: true
+      qtd_alinhados:
+        odoo_field: aligned_count
+        type: integer
+        description: "Quantidade de objetivos, KRs ou KPIs alinhados ao valor."
+        default: true
+        filterable: false
+        groupable: false
+
+  CicloEstrategico:
+    odoo_model: horizonte.cycle
+    subset: member_public
+    description: "Ciclo trimestral de acompanhamento estratégico (ex.: 2026-Q1)."
+    aliases: [ciclo, ciclos, trimestre, trimestres, quarter]
+    max_limit: 40
+    default_order: "year desc, quarter desc"
+    docs:
+      - modulos/nuvemjr_horizonte.md
+    fields:
+      codigo:
+        odoo_field: code
+        type: char
+        description: "Código do ciclo trimestral (ex.: 2026-Q1)."
+        default: true
+        filterable: true
+        groupable: true
+      ano:
+        odoo_field: year
+        type: integer
+        description: "Ano do ciclo."
+        default: true
+        filterable: true
+        groupable: true
+      trimestre:
+        odoo_field: quarter
+        type: selection
+        description: "Número do trimestre no ano."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          "1": "1º Trimestre (Q1)"
+          "2": "2º Trimestre (Q2)"
+          "3": "3º Trimestre (Q3)"
+          "4": "4º Trimestre (Q4)"
+      data_inicio:
+        odoo_field: start_date
+        type: date
+        description: "Data de início do trimestre."
+        default: true
+        filterable: true
+        groupable: true
+      data_fim:
+        odoo_field: end_date
+        type: date
+        description: "Data de término do trimestre."
+        default: true
+        filterable: true
+        groupable: true
+      atual:
+        odoo_field: is_current
+        type: boolean
+        description: "Indica se a data atual está dentro deste trimestre."
+        default: false
+        filterable: false
+        groupable: false
+      tempo_decorrido_pct:
+        odoo_field: elapsed_ratio
+        type: float
+        description: "Percentual de tempo decorrido do ciclo."
+        default: false
+        filterable: false
+        groupable: false
+
+  ItemEstrategico:
+    odoo_model: horizonte.node
+    subset: member_public
+    description: "Nó estratégico da árvore de planejamento: Objetivo Anual, Resultado-Chave (KR) ou KPI."
+    aliases: [okr, okrs, meta, metas, objetivo, objetivos, kr, krs, kpi, kpis, indicador, indicadores, estrategia]
+    max_limit: 100
+    default_order: "effective_year desc, sequence asc, id asc"
+    docs:
+      - modulos/nuvemjr_horizonte.md
+    fields:
+      titulo:
+        odoo_field: name
+        type: char
+        description: "Título do Objetivo, KR ou KPI."
+        default: true
+        filterable: true
+        groupable: false
+      tipo:
+        odoo_field: node_type
+        type: selection
+        description: "Tipo do nó na hierarquia estratégica."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          objective: "Objetivo Anual"
+          key_result: "Resultado-Chave (KR)"
+          kpi: "KPI / Indicador"
+      item_pai:
+        odoo_field: parent_id
+        type: many2one
+        relation: ItemEstrategico
+        description: "Objetivo ou KR pai na cascata estratégica."
+        default: false
+        filterable: true
+        groupable: true
+      status:
+        odoo_field: status
+        type: selection
+        description: "Status atual de acompanhamento."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          not_started: "Não Iniciado"
+          on_track: "No Ritmo"
+          at_risk: "Em Risco"
+          off_track: "Fora do Ritmo"
+          done: "Concluído"
+      ano_efetivo:
+        odoo_field: effective_year
+        type: integer
+        description: "Ano efetivo herdado da hierarquia."
+        default: true
+        filterable: true
+        groupable: true
+      ciclo_efetivo:
+        odoo_field: effective_cycle_id
+        type: many2one
+        relation: CicloEstrategico
+        description: "Ciclo trimestral efetivo herdado da hierarquia."
+        default: true
+        filterable: true
+        groupable: true
+      diretorias:
+        odoo_field: department_ids
+        type: many2many
+        relation: Diretoria
+        description: "Diretorias responsáveis pelo item."
+        default: false
+        filterable: true
+        groupable: true
+      transversal:
+        odoo_field: is_transversal
+        type: boolean
+        description: "Indica se o item é transversal a todas as diretorias."
+        default: false
+        filterable: true
+        groupable: true
+      valores_alinhados:
+        odoo_field: aligned_value_ids
+        type: many2many
+        relation: ValorFundamental
+        description: "Valores fundamentais alinhados ao item."
+        default: false
+        filterable: true
+        groupable: true
+      unidade:
+        odoo_field: unit
+        type: char
+        description: "Unidade de medida do KPI (ex.: R$, %, projetos)."
+        default: false
+        filterable: false
+        groupable: false
+      linha_base:
+        odoo_field: baseline
+        type: float
+        description: "Valor inicial de referência do KPI."
+        default: false
+        filterable: true
+        groupable: false
+      valor_meta:
+        odoo_field: target_value
+        type: float
+        description: "Valor alvo do KPI."
+        default: true
+        filterable: true
+        groupable: false
+      valor_atual:
+        odoo_field: current_value
+        type: float
+        description: "Último valor aferido do KPI."
+        default: true
+        filterable: true
+        groupable: false
+      progresso_pct:
+        odoo_field: progress
+        type: float
+        description: "Progresso percentual calculado (0 a 100%)."
+        default: true
+        filterable: true
+        groupable: false
+      ritmo_esperado_pct:
+        odoo_field: expected_pace
+        type: float
+        description: "Ritmo esperado no período considerando o tempo decorrido."
+        default: false
+        filterable: true
+        groupable: false
+      em_risco:
+        odoo_field: is_at_risk
+        type: boolean
+        description: "Flag automática indicando desvio de ritmo."
+        default: true
+        filterable: true
+        groupable: true
+      ultimo_checkin:
+        odoo_field: last_checkin_date
+        type: datetime
+        description: "Data/hora do último check-in registrado."
+        default: false
+        filterable: true
+        groupable: true
+      qtd_checkins:
+        odoo_field: checkin_count
+        type: integer
+        description: "Total de check-ins registrados."
+        default: false
+        filterable: true
+        groupable: false
+      fonte_indicador:
+        odoo_field: auto_metric
+        type: selection
+        description: "Origem de atualização do KPI (manual ou consulta automática Odoo)."
+        default: false
+        filterable: true
+        groupable: true
+        enum_values:
+          manual: "Manual (Check-ins)"
+          sale_revenue: "Vendas Confirmadas — R$"
+          sale_count: "Pedidos Confirmados — Qtd"
+          invoiced_revenue: "Receita Faturada — R$"
+          crm_won_revenue: "Negócios Ganhos — R$"
+          crm_won_count: "Negócios Ganhos — Qtd"
+          crm_leads_count: "Novos Leads — Qtd"
+          projects_active: "Projetos Ativos — Qtd"
+          hr_active_members: "Membros Efetivos Ativos — Qtd"
+
+  CheckinKPI:
+    odoo_model: horizonte.metric.update
+    subset: member_public
+    description: "Registro histórico de aferição (check-in) de um KPI."
+    aliases: [checkin, checkins, afericao, afericoes, medicao, historico kpi]
+    max_limit: 100
+    default_order: "recorded_at desc, id desc"
+    docs:
+      - modulos/nuvemjr_horizonte.md
+    fields:
+      kpi:
+        odoo_field: node_id
+        type: many2one
+        relation: ItemEstrategico
+        description: "KPI ao qual o check-in pertence."
+        default: true
+        filterable: true
+        groupable: true
+      valor:
+        odoo_field: value
+        type: float
+        description: "Valor aferido no check-in."
+        default: true
+        filterable: true
+        groupable: false
+      nota:
+        odoo_field: note
+        type: text
+        description: "Contexto ou justificativa do valor registrado."
+        default: true
+        filterable: false
+        groupable: false
+      data_registro:
+        odoo_field: recorded_at
+        type: datetime
+        description: "Data e hora do check-in."
+        default: true
+        filterable: true
+        groupable: true
+      origem:
+        odoo_field: source
+        type: selection
+        description: "Origem do check-in."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          manual: "Manual"
+          odoo_query: "Automático (Odoo)"
+          import: "Importação JSON"

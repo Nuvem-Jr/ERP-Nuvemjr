@@ -1,0 +1,34 @@
+version: "1.0.0"
+odoo_version: "20.0"
+name: "Ontologia do ERP Nuvem Jr."
+description: >-
+  Camada semântica versionada em YAML tipado (Pydantic v2) que mapeia o
+  vocabulário de negócio em PT-BR da Nuvem Jr. aos modelos, campos, enums e
+  relacionamentos verificados do Odoo 20.0 Community.
+
+subsets:
+  member_public:
+    audience: "Todos os membros internos (incluindo Trainees)"
+    description: >-
+      Dados institucionais e operacionais amplamente acessíveis na EJ, sem
+      informações financeiras restritas, dados pessoais sensíveis de RH ou
+      avaliações individuais.
+  effective_member:
+    audience: "Membros efetivos (Assessores, Gerentes e Diretoria; exceto Trainees)"
+    description: >-
+      Dados comerciais e de pesquisa restritos aos papéis operacionais efetivos,
+      alinhados às regras de acesso do Odoo (res.users.role).
+  restricted_finance:
+    audience: "Administrativo-Financeiro, Diretoria Executiva, Contador e Conselheiro"
+    description: >-
+      Contratos recorrentes, assinaturas/retainers e lançamentos financeiros.
+      Documentados na ontologia para integridade do ER e validação de drift, mas
+      nunca expostos no subset member_public.
+
+domains:
+  - domains/organization.yaml
+  - domains/strategy.yaml
+  - domains/projects.yaml
+  - domains/commercial.yaml
+  - domains/marketing.yaml
+  - domains/finance.yaml

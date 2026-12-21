@@ -1,0 +1,321 @@
+domain: commercial
+title: "Comercial & Clientes"
+description: >-
+  Catálogo de serviços e contatos públicos (`member_public`), além do funil de
+  oportunidades CRM e pedidos de venda (`effective_member`, não expostos para
+  Trainees conforme os papéis do Odoo).
+
+entities:
+  ServicoCatalogo:
+    odoo_model: product.template
+    subset: member_public
+    description: "Serviços e produtos comercializados pela Nuvem Jr."
+    aliases: [servico, servicos, produto, produtos, catalogo, portfolio]
+    max_limit: 100
+    default_order: "name asc"
+    default_domain:
+      - ["sale_ok", "=", true]
+    docs:
+      - diretoria/guia-comercial.md
+    fields:
+      nome:
+        odoo_field: name
+        type: char
+        description: "Nome do serviço no catálogo."
+        default: true
+        filterable: true
+        groupable: false
+      codigo:
+        odoo_field: default_code
+        type: char
+        description: "Código interno de referência."
+        default: true
+        filterable: true
+        groupable: true
+      tipo:
+        odoo_field: type
+        type: selection
+        description: "Tipo do item (serviço, bem ou combo)."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          consu: "Produto / Consumível"
+          service: "Serviço"
+          combo: "Combo"
+      preco_lista:
+        odoo_field: list_price
+        type: float
+        description: "Preço base de referência."
+        default: true
+        filterable: true
+        groupable: false
+      ativo:
+        odoo_field: active
+        type: boolean
+        description: "Indica se o serviço está ativo no catálogo."
+        default: false
+        filterable: true
+        groupable: true
+
+  ClienteContato:
+    odoo_model: res.partner
+    subset: member_public
+    description: "Cadastro básico público de empresas, clientes e parceiros (sem dados bancários ou fiscais restritos)."
+    aliases: [cliente, clientes, contato, contatos, empresa, empresas, parceiro, parceiros]
+    max_limit: 50
+    default_order: "name asc"
+    docs:
+      - diretoria/guia-comercial.md
+    fields:
+      nome:
+        odoo_field: name
+        type: char
+        description: "Nome ou razão social do contato/empresa."
+        default: true
+        filterable: true
+        groupable: false
+      e_empresa:
+        odoo_field: is_company
+        type: boolean
+        description: "Indica se o registro representa uma pessoa jurídica."
+        default: true
+        filterable: true
+        groupable: true
+      cidade:
+        odoo_field: city
+        type: char
+        description: "Cidade do contato/cliente."
+        default: true
+        filterable: true
+        groupable: true
+      website:
+        odoo_field: website
+        type: char
+        description: "Site institucional do cliente."
+        default: false
+        filterable: true
+        groupable: false
+      empresa_pai:
+        odoo_field: parent_id
+        type: many2one
+        relation: ClienteContato
+        description: "Empresa principal vinculada (para contatos de pessoas físicas)."
+        default: false
+        filterable: true
+        groupable: true
+      ativo:
+        odoo_field: active
+        type: boolean
+        description: "Indica se o contato está ativo."
+        default: false
+        filterable: true
+        groupable: true
+
+  EtapaCRM:
+    odoo_model: crm.stage
+    subset: effective_member
+    description: "Etapas do funil comercial no CRM."
+    aliases: [etapa crm, etapas crm, fase funil, funil]
+    max_limit: 30
+    default_order: "sequence asc, id asc"
+    docs:
+      - diretoria/guia-comercial.md
+    fields:
+      nome:
+        odoo_field: name
+        type: char
+        description: "Nome da etapa do funil."
+        default: true
+        filterable: true
+        groupable: true
+      sequencia:
+        odoo_field: sequence
+        type: integer
+        description: "Ordem da etapa no pipeline."
+        default: true
+        filterable: true
+        groupable: true
+      ganho:
+        odoo_field: is_won
+        type: boolean
+        description: "Indica se a etapa representa negócio ganho."
+        default: true
+        filterable: true
+        groupable: true
+      recolhida:
+        odoo_field: fold
+        type: boolean
+        description: "Indica se a etapa aparece recolhida no Kanban."
+        default: false
+        filterable: true
+        groupable: true
+
+  OportunidadeCRM:
+    odoo_model: crm.lead
+    subset: effective_member
+    description: "Leads e oportunidades comerciais no pipeline do CRM."
+    aliases: [oportunidade, oportunidades, lead, leads, negocio, negocios, prospeccao, crm]
+    max_limit: 50
+    default_order: "id desc"
+    docs:
+      - diretoria/guia-comercial.md
+    fields:
+      nome:
+        odoo_field: name
+        type: char
+        description: "Título da oportunidade ou lead."
+        default: true
+        filterable: true
+        groupable: false
+      tipo:
+        odoo_field: type
+        type: selection
+        description: "Classificação entre lead e oportunidade."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          lead: "Lead"
+          opportunity: "Oportunidade"
+      etapa:
+        odoo_field: stage_id
+        type: many2one
+        relation: EtapaCRM
+        description: "Etapa atual no funil de vendas."
+        default: true
+        filterable: true
+        groupable: true
+      cliente:
+        odoo_field: partner_id
+        type: many2one
+        relation: ClienteContato
+        description: "Cliente ou prospect associado."
+        default: true
+        filterable: true
+        groupable: true
+      receita_esperada:
+        odoo_field: expected_revenue
+        type: monetary
+        description: "Receita estimada da oportunidade."
+        default: true
+        filterable: true
+        groupable: false
+      probabilidade:
+        odoo_field: probability
+        type: float
+        description: "Probabilidade estimada de fechamento (%)."
+        default: false
+        filterable: true
+        groupable: false
+      prazo_fechamento:
+        odoo_field: date_deadline
+        type: date
+        description: "Previsão de fechamento."
+        default: false
+        filterable: true
+        groupable: true
+      status_ganho:
+        odoo_field: won_status
+        type: selection
+        description: "Situação comercial (em aberto, ganho ou perdido)."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          won: "Ganho"
+          lost: "Perdido"
+          pending: "Em Aberto"
+      data_fechamento:
+        odoo_field: date_closed
+        type: datetime
+        description: "Data/hora em que o negócio foi fechado."
+        default: false
+        filterable: true
+        groupable: true
+      ativo:
+        odoo_field: active
+        type: boolean
+        description: "Indica se a oportunidade está ativa."
+        default: false
+        filterable: true
+        groupable: true
+
+  PedidoVenda:
+    odoo_model: sale.order
+    subset: effective_member
+    description: "Propostas comerciais e pedidos de venda confirmados."
+    aliases: [pedido, pedidos, venda, vendas, proposta, propostas, orcamento, orcamentos]
+    max_limit: 50
+    default_order: "date_order desc, id desc"
+    docs:
+      - diretoria/guia-comercial.md
+    fields:
+      codigo:
+        odoo_field: name
+        type: char
+        description: "Número/referência da proposta ou pedido."
+        default: true
+        filterable: true
+        groupable: false
+      cliente:
+        odoo_field: partner_id
+        type: many2one
+        relation: ClienteContato
+        description: "Cliente da proposta/pedido."
+        default: true
+        filterable: true
+        groupable: true
+      status:
+        odoo_field: state
+        type: selection
+        description: "Estado do orçamento ou pedido de venda."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          draft: "Orçamento"
+          sent: "Proposta Enviada"
+          sale: "Pedido Confirmado"
+          cancel: "Cancelado"
+      data_pedido:
+        odoo_field: date_order
+        type: datetime
+        description: "Data da proposta ou confirmação."
+        default: true
+        filterable: true
+        groupable: true
+      valor_total:
+        odoo_field: amount_total
+        type: monetary
+        description: "Valor total do pedido."
+        default: true
+        filterable: true
+        groupable: false
+      validade:
+        odoo_field: validity_date
+        type: date
+        description: "Data de validade da proposta."
+        default: false
+        filterable: true
+        groupable: true
+      oportunidade:
+        odoo_field: opportunity_id
+        type: many2one
+        relation: OportunidadeCRM
+        description: "Oportunidade de origem no CRM."
+        default: false
+        filterable: true
+        groupable: true
+      status_faturamento:
+        odoo_field: invoice_status
+        type: selection
+        description: "Situação de faturamento do pedido."
+        default: false
+        filterable: true
+        groupable: true
+        enum_values:
+          upselling: "Upselling"
+          invoiced: "Faturado"
+          to invoice: "A Faturar"
+          "no": "Nada a Faturar"

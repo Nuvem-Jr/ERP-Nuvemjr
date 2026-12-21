@@ -1,0 +1,308 @@
+domain: marketing
+title: "Marketing, Social Media & Eventos"
+description: >-
+  Contas sociais integradas via Buffer (excluindo tokens/segredos de API),
+  publicações agendadas/publicadas, eventos e pesquisas.
+
+entities:
+  ContaSocial:
+    odoo_model: social.account
+    subset: member_public
+    description: "Contas de redes sociais gerenciadas pela Nuvem Jr. (apenas metadados e métricas públicas, sem tokens OAuth)."
+    aliases: [conta social, contas sociais, rede social, redes sociais, canal social, perfil social]
+    max_limit: 30
+    default_order: "name asc"
+    docs:
+      - diretoria/guia-marketing-social-media.md
+      - arquitetura/integracao-social-media-buffer.md
+    fields:
+      nome:
+        odoo_field: name
+        type: char
+        description: "Nome da conta social."
+        default: true
+        filterable: true
+        groupable: false
+      usuario:
+        odoo_field: username
+        type: char
+        description: "Handle/usuário na rede social."
+        default: true
+        filterable: true
+        groupable: false
+      plataforma:
+        odoo_field: media_type
+        type: selection
+        description: "Tipo de plataforma conectada."
+        default: true
+        filterable: false
+        groupable: false
+        enum_values:
+          buffer: "Buffer"
+          facebook: "Facebook"
+          instagram: "Instagram"
+          linkedin: "LinkedIn"
+          tiktok: "TikTok"
+          x: "X"
+          youtube: "YouTube"
+      servico_buffer:
+        odoo_field: buffer_service
+        type: selection
+        description: "Rede de destino quando gerenciada pelo conector Buffer."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          instagram: "Instagram"
+          facebook: "Facebook"
+          linkedin: "LinkedIn"
+          twitter: "X / Twitter"
+          tiktok: "TikTok"
+          threads: "Threads"
+          youtube: "YouTube"
+          pinterest: "Pinterest"
+          bluesky: "Bluesky"
+          mastodon: "Mastodon"
+          googlebusiness: "Google Business"
+          other: "Outro"
+      seguidores:
+        odoo_field: follower_count
+        type: integer
+        description: "Número de seguidores sincronizado."
+        default: true
+        filterable: true
+        groupable: false
+      engajamento:
+        odoo_field: engagement
+        type: float
+        description: "Taxa de engajamento registrada."
+        default: false
+        filterable: true
+        groupable: false
+      impressoes:
+        odoo_field: impression_count
+        type: integer
+        description: "Total de impressões registradas."
+        default: false
+        filterable: true
+        groupable: false
+      ultima_atualizacao:
+        odoo_field: last_update_account
+        type: datetime
+        description: "Data/hora da última sincronização da conta."
+        default: false
+        filterable: true
+        groupable: true
+      qtd_posts:
+        odoo_field: post_count
+        type: integer
+        description: "Quantidade de publicações associadas à conta."
+        default: false
+        filterable: false
+        groupable: false
+      ativo:
+        odoo_field: active
+        type: boolean
+        description: "Indica se a conta está ativa."
+        default: false
+        filterable: true
+        groupable: true
+
+  PostSocial:
+    odoo_model: social.post
+    subset: member_public
+    description: "Publicações e rascunhos de conteúdo para redes sociais."
+    aliases: [post, posts, publicacao, publicacoes, conteudo social, postagem, postagens]
+    max_limit: 50
+    default_order: "send_post_date desc, id desc"
+    docs:
+      - diretoria/guia-marketing-social-media.md
+      - arquitetura/integracao-social-media-buffer.md
+    fields:
+      mensagem:
+        odoo_field: message
+        type: text
+        description: "Legenda/texto da publicação."
+        default: true
+        filterable: true
+        groupable: false
+      status:
+        odoo_field: state
+        type: selection
+        description: "Estado de publicação do post."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          draft: "Rascunho"
+          planned: "Agendado"
+          publishing: "Publicando"
+          partially_published: "Parcialmente Publicado"
+          published: "Publicado"
+          cancelled: "Cancelado"
+      data_agendamento:
+        odoo_field: send_post_date
+        type: datetime
+        description: "Data e hora previstas para envio."
+        default: true
+        filterable: true
+        groupable: true
+      data_publicacao:
+        odoo_field: published_date
+        type: datetime
+        description: "Data e hora efetivas de publicação."
+        default: true
+        filterable: true
+        groupable: true
+      contas:
+        odoo_field: account_ids
+        type: many2many
+        relation: ContaSocial
+        description: "Contas sociais de destino da publicação."
+        default: false
+        filterable: true
+        groupable: true
+      curtidas:
+        odoo_field: count_post_likes
+        type: integer
+        description: "Total de curtidas consolidadas."
+        default: false
+        filterable: false
+        groupable: false
+      comentarios:
+        odoo_field: count_post_comments
+        type: integer
+        description: "Total de comentários consolidados."
+        default: false
+        filterable: false
+        groupable: false
+      cliques:
+        odoo_field: count_post_clicks
+        type: integer
+        description: "Total de cliques consolidados."
+        default: false
+        filterable: false
+        groupable: false
+      ativo:
+        odoo_field: active
+        type: boolean
+        description: "Indica se o post está ativo."
+        default: false
+        filterable: true
+        groupable: true
+
+  Evento:
+    odoo_model: event.event
+    subset: member_public
+    description: "Eventos institucionais, workshops e capacitações organizados pela Nuvem Jr."
+    aliases: [evento, eventos, workshop, workshops, capacitacao, capacitacoes]
+    max_limit: 50
+    default_order: "date_begin desc"
+    docs:
+      - diretoria/guia-marketing-social-media.md
+    fields:
+      nome:
+        odoo_field: name
+        type: char
+        description: "Nome do evento."
+        default: true
+        filterable: true
+        groupable: false
+      data_inicio:
+        odoo_field: date_begin
+        type: datetime
+        description: "Data e hora de início."
+        default: true
+        filterable: true
+        groupable: true
+      data_fim:
+        odoo_field: date_end
+        type: datetime
+        description: "Data e hora de término."
+        default: true
+        filterable: true
+        groupable: true
+      inscritos:
+        odoo_field: seats_used
+        type: integer
+        description: "Quantidade de inscrições confirmadas."
+        default: true
+        filterable: false
+        groupable: false
+      vagas_max:
+        odoo_field: seats_max
+        type: integer
+        description: "Capacidade máxima de inscritos."
+        default: false
+        filterable: true
+        groupable: false
+      organizador:
+        odoo_field: organizer_id
+        type: many2one
+        relation: ClienteContato
+        description: "Entidade organizadora do evento."
+        default: false
+        filterable: true
+        groupable: true
+      ativo:
+        odoo_field: active
+        type: boolean
+        description: "Indica se o evento está ativo."
+        default: false
+        filterable: true
+        groupable: true
+
+  Pesquisa:
+    odoo_model: survey.survey
+    subset: effective_member
+    description: "Pesquisas de satisfação, NPS, formulários e avaliações institucionais."
+    aliases: [pesquisa, pesquisas, formulario, formularios, nps, questionario, questionarios]
+    max_limit: 50
+    default_order: "id desc"
+    docs:
+      - diretoria/guia-marketing-social-media.md
+    fields:
+      titulo:
+        odoo_field: title
+        type: char
+        description: "Título da pesquisa."
+        default: true
+        filterable: true
+        groupable: false
+      tipo:
+        odoo_field: survey_type
+        type: selection
+        description: "Tipo de pesquisa ou formulário."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          survey: "Pesquisa"
+          live_session: "Sessão ao Vivo"
+          assessment: "Avaliação / Quiz"
+          custom: "Personalizada"
+          recruitment: "Recrutamento"
+      modo_acesso:
+        odoo_field: access_mode
+        type: selection
+        description: "Quem pode responder à pesquisa."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          public: "Público"
+          token: "Convidados (Token)"
+      qtd_respostas:
+        odoo_field: answer_count
+        type: integer
+        description: "Total de respostas recebidas."
+        default: true
+        filterable: false
+        groupable: false
+      ativo:
+        odoo_field: active
+        type: boolean
+        description: "Indica se a pesquisa está ativa."
+        default: false
+        filterable: true
+        groupable: true

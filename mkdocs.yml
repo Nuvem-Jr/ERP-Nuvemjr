@@ -75,6 +75,7 @@ nav:
       - Entendendo o Odoo & OCA: arquitetura/entendendo-odoo.md
       - Visão Geral: arquitetura/visao-geral.md
       - Estrutura do Repositório: arquitetura/estrutura-repositorio.md
+      - Modelo de Dados (Ontologia): arquitetura/modelo-dados.md
       - Dependências OCA & MuK: arquitetura/dependencias-oca.md
       - Decisões Arquiteturais (ADRs): arquitetura/decisoes-arquiteturais.md
       - Integração Social Media (Buffer): arquitetura/integracao-social-media-buffer.md

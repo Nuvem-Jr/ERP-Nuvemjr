@@ -1,0 +1,224 @@
+domain: organization
+title: "Organização & Pessoas"
+description: >-
+  Estrutura organizacional da Nuvem Jr. (diretorias, cargos, diretório público
+  de membros e alocação em equipes de projeto). Utiliza exclusivamente
+  `hr.employee.public` para evitar exposição de dados sensíveis de RH.
+
+entities:
+  Diretoria:
+    odoo_model: hr.department
+    subset: member_public
+    description: "Diretorias e áreas organizacionais da Nuvem Jr."
+    aliases: [diretoria, diretorias, departamento, departamentos, area, areas, setor]
+    max_limit: 50
+    default_order: "name asc"
+    docs:
+      - diretoria/guia-gestao-de-pessoas.md
+    fields:
+      nome:
+        odoo_field: name
+        type: char
+        description: "Nome da diretoria."
+        default: true
+        filterable: true
+        groupable: true
+      nome_completo:
+        odoo_field: complete_name
+        type: char
+        description: "Caminho hierárquico completo da diretoria."
+        default: false
+        filterable: false
+        groupable: false
+      diretoria_pai:
+        odoo_field: parent_id
+        type: many2one
+        relation: Diretoria
+        description: "Diretoria superior na hierarquia organizacional."
+        default: false
+        filterable: true
+        groupable: true
+      slug_horizonte:
+        odoo_field: horizonte_external_slug
+        type: char
+        description: "Identificador estável usado para sincronização com snapshots do Horizonte."
+        default: false
+        filterable: true
+        groupable: true
+      ativo:
+        odoo_field: active
+        type: boolean
+        description: "Indica se a diretoria está ativa."
+        default: true
+        filterable: true
+        groupable: true
+
+  Cargo:
+    odoo_model: hr.job
+    subset: member_public
+    description: "Cargos e funções da estrutura da Empresa Júnior (Assessor, Gerente, Diretor, Trainee, etc.)."
+    aliases: [cargo, cargos, funcao, funcoes, vaga, vagas]
+    max_limit: 50
+    default_order: "name asc"
+    docs:
+      - diretoria/guia-gestao-de-pessoas.md
+    fields:
+      nome:
+        odoo_field: name
+        type: char
+        description: "Título do cargo."
+        default: true
+        filterable: true
+        groupable: true
+      diretoria:
+        odoo_field: department_id
+        type: many2one
+        relation: Diretoria
+        description: "Diretoria à qual o cargo pertence."
+        default: true
+        filterable: true
+        groupable: true
+      qtd_membros:
+        odoo_field: no_of_employee
+        type: integer
+        description: "Quantidade atual de membros ocupando o cargo."
+        default: true
+        filterable: false
+        groupable: false
+      ativo:
+        odoo_field: active
+        type: boolean
+        description: "Indica se o cargo está ativo."
+        default: false
+        filterable: true
+        groupable: true
+
+  Membro:
+    odoo_model: hr.employee.public
+    subset: member_public
+    description: "Diretório público de membros da Nuvem Jr. (sem dados pessoais privados de RH)."
+    aliases: [membro, membros, pessoa, pessoas, colaborador, colaboradores, equipe, time]
+    max_limit: 100
+    default_order: "name asc"
+    docs:
+      - diretoria/guia-gestao-de-pessoas.md
+    fields:
+      nome:
+        odoo_field: name
+        type: char
+        description: "Nome completo do membro."
+        default: true
+        filterable: true
+        groupable: true
+      cargo_titulo:
+        odoo_field: job_title
+        type: char
+        description: "Título exibido do cargo."
+        default: true
+        filterable: true
+        groupable: true
+      cargo:
+        odoo_field: job_id
+        type: many2one
+        relation: Cargo
+        description: "Cargo estrutural do membro na EJ."
+        default: false
+        filterable: true
+        groupable: true
+      diretoria:
+        odoo_field: department_id
+        type: many2one
+        relation: Diretoria
+        description: "Diretoria atual do membro."
+        default: true
+        filterable: true
+        groupable: true
+      gestor:
+        odoo_field: parent_id
+        type: many2one
+        relation: Membro
+        description: "Gestor direto do membro."
+        default: false
+        filterable: true
+        groupable: true
+      email_trabalho:
+        odoo_field: work_email
+        type: char
+        description: "E-mail institucional do membro."
+        default: true
+        filterable: true
+        groupable: false
+      ativo:
+        odoo_field: active
+        type: boolean
+        description: "Indica se o membro está ativo."
+        default: false
+        filterable: true
+        groupable: true
+
+  MembroProjeto:
+    odoo_model: nuvemjr.project.member
+    subset: member_public
+    description: "Alocação de membros em projetos de consultoria, distinguindo Coordenadores e Projetistas."
+    aliases: [membro projeto, alocacao, alocacoes, equipe projeto, projetista, projetistas, coordenador projeto]
+    max_limit: 100
+    default_order: "role asc, id desc"
+    docs:
+      - diretoria/guia-projetos.md
+      - modulos/nuvemjr_marketing_agency.md
+    fields:
+      projeto:
+        odoo_field: project_id
+        type: many2one
+        relation: Projeto
+        description: "Projeto no qual o membro está alocado."
+        default: true
+        filterable: true
+        groupable: true
+      diretoria:
+        odoo_field: department_id
+        type: many2one
+        relation: Diretoria
+        description: "Diretoria de origem do membro."
+        default: true
+        filterable: false
+        groupable: false
+      cargo:
+        odoo_field: job_id
+        type: many2one
+        relation: Cargo
+        description: "Cargo do membro na EJ."
+        default: false
+        filterable: false
+        groupable: false
+      papel:
+        odoo_field: role
+        type: selection
+        description: "Papel desempenhado pelo membro no projeto."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          coordenador: "Coordenador do Projeto"
+          projetista: "Projetista"
+      data_inicio:
+        odoo_field: date_start
+        type: date
+        description: "Data de entrada na equipe do projeto."
+        default: false
+        filterable: true
+        groupable: true
+      data_fim:
+        odoo_field: date_end
+        type: date
+        description: "Data de encerramento da participação no projeto."
+        default: false
+        filterable: true
+        groupable: true
+      ativo:
+        odoo_field: active
+        type: boolean
+        description: "Indica se a alocação está ativa."
+        default: true
+        filterable: true
+        groupable: true

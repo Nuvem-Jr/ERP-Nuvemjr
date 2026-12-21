@@ -1,0 +1,316 @@
+domain: projects
+title: "Projetos & Entregas"
+description: >-
+  Projetos de consultoria em marketing, etapas, tarefas operacionais e marcos
+  (milestones). Filtra modelos/templates por padrão para retornar apenas
+  projetos reais.
+
+entities:
+  EtapaProjeto:
+    odoo_model: project.project.stage
+    subset: member_public
+    description: "Etapas do fluxo de vida de um projeto."
+    aliases: [etapa projeto, etapas projeto, status projeto]
+    max_limit: 30
+    default_order: "sequence asc, id asc"
+    docs:
+      - diretoria/guia-projetos.md
+    fields:
+      nome:
+        odoo_field: name
+        type: char
+        description: "Nome da etapa do projeto."
+        default: true
+        filterable: true
+        groupable: true
+      sequencia:
+        odoo_field: sequence
+        type: integer
+        description: "Ordem da etapa no quadro."
+        default: true
+        filterable: true
+        groupable: true
+      recolhida:
+        odoo_field: fold
+        type: boolean
+        description: "Indica se a etapa aparece recolhida no Kanban."
+        default: false
+        filterable: true
+        groupable: true
+      ativo:
+        odoo_field: active
+        type: boolean
+        description: "Indica se a etapa está ativa."
+        default: false
+        filterable: true
+        groupable: true
+
+  Projeto:
+    odoo_model: project.project
+    subset: member_public
+    description: "Projetos ativos ou concluídos da Nuvem Jr. (exclui templates por padrão)."
+    aliases: [projeto, projetos, entrega, entregas, consultoria]
+    max_limit: 50
+    default_order: "id desc"
+    default_domain:
+      - ["is_template", "=", false]
+    docs:
+      - diretoria/guia-projetos.md
+      - modulos/nuvemjr_marketing_agency.md
+    fields:
+      nome:
+        odoo_field: name
+        type: char
+        description: "Nome do projeto."
+        default: true
+        filterable: true
+        groupable: false
+      etapa:
+        odoo_field: stage_id
+        type: many2one
+        relation: EtapaProjeto
+        description: "Etapa atual do projeto."
+        default: true
+        filterable: true
+        groupable: true
+      status_saude:
+        odoo_field: last_update_status
+        type: selection
+        description: "Status de saúde da última atualização do projeto."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          on_track: "No Ritmo"
+          at_risk: "Em Risco"
+          off_track: "Fora do Ritmo"
+          on_hold: "Em Espera"
+          to_define: "A Definir"
+          done: "Concluído"
+      cliente:
+        odoo_field: partner_id
+        type: many2one
+        relation: ClienteContato
+        description: "Cliente vinculado ao projeto."
+        default: true
+        filterable: true
+        groupable: true
+      data_inicio:
+        odoo_field: date_start
+        type: date
+        description: "Data de início prevista."
+        default: true
+        filterable: true
+        groupable: true
+      data_fim:
+        odoo_field: date
+        type: date
+        description: "Data prevista de conclusão."
+        default: true
+        filterable: true
+        groupable: true
+      qtd_marcos:
+        odoo_field: milestone_count
+        type: integer
+        description: "Quantidade total de marcos do projeto."
+        default: false
+        filterable: false
+        groupable: false
+      qtd_marcos_concluidos:
+        odoo_field: milestone_count_reached
+        type: integer
+        description: "Quantidade de marcos atingidos."
+        default: false
+        filterable: false
+        groupable: false
+      equipe:
+        odoo_field: nuvemjr_member_ids
+        type: one2many
+        relation: MembroProjeto
+        description: "Membros alocados na equipe do projeto."
+        default: false
+        filterable: false
+        groupable: false
+      ativo:
+        odoo_field: active
+        type: boolean
+        description: "Indica se o projeto está ativo (não arquivado)."
+        default: false
+        filterable: true
+        groupable: true
+
+  EtapaTarefa:
+    odoo_model: project.task.type
+    subset: member_public
+    description: "Colunas/etapas usadas nos quadros Kanban de tarefas."
+    aliases: [etapa tarefa, etapas tarefa, coluna tarefa, colunas tarefa]
+    max_limit: 50
+    default_order: "sequence asc, id asc"
+    docs:
+      - diretoria/guia-projetos.md
+    fields:
+      nome:
+        odoo_field: name
+        type: char
+        description: "Nome da etapa da tarefa."
+        default: true
+        filterable: true
+        groupable: true
+      sequencia:
+        odoo_field: sequence
+        type: integer
+        description: "Ordem da etapa no quadro."
+        default: true
+        filterable: true
+        groupable: true
+      recolhida:
+        odoo_field: fold
+        type: boolean
+        description: "Indica se a coluna aparece recolhida no Kanban."
+        default: false
+        filterable: true
+        groupable: true
+      projetos:
+        odoo_field: project_ids
+        type: many2many
+        relation: Projeto
+        description: "Projetos que utilizam esta etapa."
+        default: false
+        filterable: true
+        groupable: true
+
+  MarcoProjeto:
+    odoo_model: project.milestone
+    subset: member_public
+    description: "Marcos (milestones) e entregas-chave dentro de um projeto."
+    aliases: [marco, marcos, milestone, milestones]
+    max_limit: 100
+    default_order: "deadline asc, id asc"
+    docs:
+      - diretoria/guia-projetos.md
+    fields:
+      nome:
+        odoo_field: name
+        type: char
+        description: "Nome do marco."
+        default: true
+        filterable: true
+        groupable: false
+      projeto:
+        odoo_field: project_id
+        type: many2one
+        relation: Projeto
+        description: "Projeto ao qual o marco pertence."
+        default: true
+        filterable: true
+        groupable: true
+      prazo:
+        odoo_field: deadline
+        type: date
+        description: "Data limite do marco."
+        default: true
+        filterable: true
+        groupable: true
+      atingido:
+        odoo_field: is_reached
+        type: boolean
+        description: "Indica se o marco foi concluído."
+        default: true
+        filterable: true
+        groupable: true
+      data_conclusao:
+        odoo_field: reached_date
+        type: date
+        description: "Data efetiva de conclusão do marco."
+        default: false
+        filterable: true
+        groupable: true
+
+  Tarefa:
+    odoo_model: project.task
+    subset: member_public
+    description: "Tarefas operacionais dentro dos projetos da Nuvem Jr."
+    aliases: [tarefa, tarefas, task, tasks, atividade, atividades, demanda, demandas]
+    max_limit: 100
+    default_order: "date_deadline asc, priority desc, id desc"
+    docs:
+      - diretoria/guia-projetos.md
+    fields:
+      titulo:
+        odoo_field: name
+        type: char
+        description: "Título da tarefa."
+        default: true
+        filterable: true
+        groupable: false
+      projeto:
+        odoo_field: project_id
+        type: many2one
+        relation: Projeto
+        description: "Projeto ao qual a tarefa pertence."
+        default: true
+        filterable: true
+        groupable: true
+      etapa:
+        odoo_field: stage_id
+        type: many2one
+        relation: EtapaTarefa
+        description: "Etapa atual no quadro Kanban."
+        default: true
+        filterable: true
+        groupable: true
+      estado:
+        odoo_field: state
+        type: selection
+        description: "Estado operacional da tarefa."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          01_in_progress: "Em Andamento"
+          02_changes_requested: "Alterações Solicitadas"
+          03_approved: "Aprovada"
+          1_done: "Concluída"
+          1_canceled: "Cancelada"
+          04_waiting_normal: "Aguardando"
+      prioridade:
+        odoo_field: priority
+        type: selection
+        description: "Nível de prioridade da tarefa."
+        default: true
+        filterable: true
+        groupable: true
+        enum_values:
+          "0": "Baixa"
+          "1": "Média"
+          "2": "Alta"
+          "3": "Urgente"
+      prazo:
+        odoo_field: date_deadline
+        type: datetime
+        description: "Prazo de entrega da tarefa."
+        default: true
+        filterable: true
+        groupable: true
+      marco:
+        odoo_field: milestone_id
+        type: many2one
+        relation: MarcoProjeto
+        description: "Marco relacionado à tarefa."
+        default: false
+        filterable: true
+        groupable: true
+      fechada:
+        odoo_field: is_closed
+        type: boolean
+        description: "Indica se a tarefa está em estado finalizado."
+        default: false
+        filterable: false
+        groupable: false
+      ativo:
+        odoo_field: active
+        type: boolean
+        description: "Indica se a tarefa está ativa."
+        default: false
+        filterable: true
+        groupable: true
