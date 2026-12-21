@@ -82,6 +82,7 @@ nav:
       - Visão Geral: modulos/index.md
       - Agência de Marketing (Core): modulos/nuvemjr_marketing_agency.md
       - Horizonte (Estratégia & OKRs): modulos/nuvemjr_horizonte.md
+      - Social Media (Buffer): modulos/social_media_buffer.md
   - Operações & VPS:
       - Setup Local & Homologação: operacoes/setup-local.md
       - Deploy e Rollback: operacoes/deploy-e-rollback.md

@@ -2,6 +2,8 @@
 
 Este documento descreve a arquitetura, o fluxo de dados, os contornos de compatibilidade com o Odoo 20 e a operação técnica do módulo próprio [`custom_addons/social_media_buffer`](https://github.com/Nuvem-Jr/ERP-Nuvemjr/tree/main/custom_addons/social_media_buffer).
 
+Para a ficha técnica completa de modelos, campos e permissões, veja [`social_media_buffer` em Módulos Customizados](../modulos/social_media_buffer.md). Para o passo a passo de uso pela equipe, consulte o [Guia de Marketing](../diretoria/guia-marketing-social-media.md).
+
 ---
 
 ## Por que usar o Buffer em vez do OAuth direto da Meta?
@@ -103,8 +105,10 @@ custom_addons/social_media_buffer/
 │   └── social_post_account.py         # buffer_post_status, buffer_follows_count e ciclo de vida
 ├── security/
 │   └── ir.access.csv                  # Permissões Odoo 20 para linhas do wizard
-├── static/description/
-│   └── icon.png                       # Ícone do card Buffer
+├── static/
+│   ├── description/icon.png           # Ícone do card Buffer
+│   └── src/xml/
+│       └── statistics_dashboard_pt_br.xml  # Extensão QWeb PT-BR do painel de Estatísticas
 ├── tests/
 │   ├── test_buffer_client.py          # Testes unitários do cliente GraphQL/tus/parsers
 │   ├── test_wizard_buffer.py          # Testes do wizard de descoberta e vínculo
@@ -121,7 +125,7 @@ custom_addons/social_media_buffer/
 
 ## Contornos de Compatibilidade (Odoo 20 + OCA)
 
-Sem alterar código Python em `vendor/`, o módulo contorna cinco incompatibilidades encontradas no ambiente Odoo 20.0 + `oca_social`:
+Sem alterar código Python em `vendor/`, o módulo contorna seis incompatibilidades encontradas no ambiente Odoo 20.0 + `oca_social`:
 
 | Problema encontrado | Onde ocorre | Como `social_media_buffer` resolve |
 | :--- | :--- | :--- |
@@ -129,6 +133,7 @@ Sem alterar código Python em `vendor/`, o módulo contorna cinco incompatibilid
 | `ir.config_parameter.get_param/set_param` removidos | Odoo 20 + `social_media_base/tools.py` | Usa `get_str()`/`set_str()` em todo o módulo e implementa `_buffer_media_token()` compatível com o mesmo HMAC-SHA256. |
 | `TypeError: unsupported operand type(s) for +: 'dict' and 'list'` | `social_media_linkedin` e `social_media_x` em `_fields_account_url()` | Sobrescreve `_get_web_url()` diretamente para contas `buffer`. |
 | `engagement` sempre `0.0000` em contas não-X | `social_media_x` sobrescreve `_compute_engagement()` sem `super()` (e carrega alfabeticamente depois de `social_media_buffer`) | Recalcula e grava `interactions_count` e `engagement` explicitamente em `_refresh_account_statistics()`. |
+| Gráficos de Estatísticas zerados (`date:day` em tupla) | `social_media_base/models/social_account_statistics.py` (`str(day)[:10]`) | Desempacota `raw_day[0]` da tupla `('2026-12-04', '04 dez. 2026')` retornada por `formatted_read_group("date:day")` e reconstrói `data["series"]` em `models/social_account_statistics.py`. |
 | KPI `Posts` mostra apenas `social.post` criados no Odoo | `social.account.statistics.get_dashboard_data()` e `social.account._compute_post_count()` | Soma publicações `social.post.account` importadas (`post_id = False`, `state = 'posted'`). |
 
 ---
@@ -136,6 +141,7 @@ Sem alterar código Python em `vendor/`, o módulo contorna cinco incompatibilid
 ## Traduções (`pt_BR`)
 
 - **`custom_addons/social_media_buffer/i18n/pt_BR.po`**: 100% traduzido e versionado no repositório principal.
+- **`custom_addons/social_media_buffer/static/src/xml/statistics_dashboard_pt_br.xml`**: extensão QWeb carregada em `web.assets_backend` que garante todo o painel de **Estatísticas** em PT-BR (incluindo o cabeçalho `Post` no lugar de `Publicar`) independentemente dos arquivos `.po` em `vendor/`.
 - **`vendor/oca_social/social_media_base/i18n/pt_BR.po`** (396 entradas) e **`vendor/oca_social/social_media_calendar/i18n/pt_BR.po`** (8 entradas): criados para traduzir as telas base e o calendário editorial mantendo termos de marketing em inglês (`Social Media`, `Dashboard`, `Posts`, `Story`, `Reels`, `Feed`, `Likes`, `Top posts`) e o botão `Post` como **Postar**.
 
 !!! warning "Atenção ao atualizar `vendor/oca_social`"
