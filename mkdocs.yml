@@ -34,8 +34,9 @@ theme:
 extra_css:
   - stylesheets/extra.css
 
-extra_javascript:
-  - javascripts/logout.js
+# Re-enable together with AUTH_ENABLED = true in functions/_middleware.js
+# extra_javascript:
+#   - javascripts/logout.js
 
 plugins:
   - search

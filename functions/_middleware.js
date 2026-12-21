@@ -1,3 +1,5 @@
+const AUTH_ENABLED = false; // Set to true to re-enable Google OAuth authentication
+
 const SESSION_COOKIE_NAME = "nuvem_docs_session";
 const OAUTH_COOKIE_NAME = "nuvem_docs_oauth";
 const SESSION_TTL_SECONDS = 60 * 60 * 8; // 8 horas
@@ -371,6 +373,14 @@ function redirect(location, cookies = []) {
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
+
+  if (!AUTH_ENABLED) {
+    if (url.pathname.startsWith("/_auth/")) {
+      return redirect("/");
+    }
+    return next();
+  }
+
   const isHttps = url.protocol === "https:";
   const callbackUrl = `${url.origin}/_auth/callback`;
 
